@@ -31,13 +31,17 @@ function effectiveSquad(base,poolRows,plan=workingPlan()){
 }
 function render(latest,review,pool){
  latest=window.FPLExecutedPlan?.effectiveData(latest,pool)||latest;
- const host=q('#dc-team-view');if(!host||review?.status!=='SUCCESS')return;
+ const host=q('#dc-team-view');if(!host)return;
+ if(review?.status!=='SUCCESS'||(review.next_gw&&Number(review.next_gw)!==Number(latest?.next_gw))){
+   host.querySelector('[data-authoritative-pick-team]')?.remove();
+   return;
+ }
  const modelIds=(review.recommended_xi_ids||[]).map(Number);if(modelIds.length!==11)return;
  const baseRows=latest?.current_squad_next5||latest?.squad_next5||latest?.current_squad||latest?.squad||[];
- const receipt=window.FPLExecutedPlan?.currentReceipt(latest),working=window.FPLWorkingPlan,selected=working?.moves?.(receipt||workingPlan())||[];
+ const receipt=window.FPLExecutedPlan?.currentReceipt(latest),working=window.FPLWorkingPlan,selected=[...(working?.moves?.(receipt)||[]),...(working?.moves?.(workingPlan())||[])];
  const hasDraft=!!working?.pending?.(baseRows,workingPlan());
  // Draft transfers inherit their outgoing player's slot; this is not a model rerun.
- const substitute=id=>{const move=(hasDraft||receipt)?selected.find(m=>Number(m.out?.player_id)===id):null;return move?Number(move.in?.player_id)||id:id};
+ const substitute=id=>{return (hasDraft||receipt)?selected.reduce((slot,move)=>Number(move.out?.player_id)===slot?Number(move.in?.player_id)||slot:slot,id):id};
  const ids=modelIds.map(substitute);
  const base=baseRows;
  const poolRows=pool?.players||[],squad=effectiveSquad(base,poolRows).map(p=>({...p,minutes_review:poolRows.find(x=>Number(x.player_id)===Number(p.player_id))?.minutes_review})),squadById=new Map(squad.map(x=>[Number(x.player_id),x]));
@@ -61,7 +65,7 @@ function render(latest,review,pool){
  if(sec.isConnected&&sec.querySelectorAll('.a99-pitch-player').length===11){host.querySelectorAll('.pitch-panel,.pitch-bench-panel,.selection-rationale').forEach(el=>{if(!sec.contains(el))el.style.display='none'});host.querySelectorAll('.pitch-impact,.captain-rationale,[data-consolidation-group="gw-selection"]').forEach(el=>el.style.removeProperty('display'));}
  document.documentElement.dataset.pickTeamAuthoritativeBuild=BUILD;
 }
-async function run(){if(loading)return loading;loading=Promise.all([get('latest.json'),get('captaincy_review.json'),get('player_pool.json')]).then(([l,r,p])=>render(l,r,p)).finally(()=>loading=null);return loading}
+async function run(){if(loading)return loading;loading=Promise.all([get('latest.json'),get('captaincy_review.json'),get('player_pool.json')]).then(([l,r,p])=>render(window.FPLCoreData||l,r,p)).finally(()=>loading=null);return loading}
 function bind(){q('#decision-nav button[data-view="team"]')?.addEventListener('click',()=>setTimeout(run,80),{passive:true});window.addEventListener('fplCoreDataReady',()=>{if(q('.dashboard-view.active')?.id==='view-team')setTimeout(run,120)},{passive:true});window.addEventListener('fplViewSettled',e=>{if(e.detail?.viewName==='team')setTimeout(run,80)},{passive:true});window.addEventListener('fplSafePlanUpdated',()=>{if(q('.dashboard-view.active')?.id==='view-team')setTimeout(run,80)},{passive:true});if(q('.dashboard-view.active')?.id==='view-team')run()}
 window.FPLPickTeamAuthoritativeTest={effectiveSquad};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
