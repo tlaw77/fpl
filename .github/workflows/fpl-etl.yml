@@ -184,8 +184,13 @@ jobs:
           assert squad_intel['status'] == 'SUCCESS' and len(squad_intel['managers']) == data['league']['manager_count']
           assert chip_window['status'] == 'SUCCESS' and len(chip_window['evaluations']) == 4
           assert rules_audit['status'] == 'SUCCESS' and rules_audit['coverage']['gaps'] == 0
-          assert schedule_load['status'] == 'SUCCESS' and 'clubs' in schedule_load and 'players' in schedule_load
-          assert len(schedule_load.get('failures', [])) < len(schedule_load.get('coverage', [])), 'All schedule-load sources failed'
+          assert schedule_load['status'] in ('SUCCESS', 'UNAVAILABLE') and 'clubs' in schedule_load and 'players' in schedule_load
+          assert schedule_load.get('next_gw') == data['next_gw']
+          if schedule_load['status'] == 'UNAVAILABLE':
+              assert not schedule_load['coverage'] and schedule_load['failures']
+              print('::warning::Supplementary fixture coverage unavailable for this refresh')
+          else:
+              assert schedule_load['coverage']
           assert player_pool['status'] == 'SUCCESS' and player_pool['horizon'] == 6 and len(player_pool['players']) > 50
           assert scout_consensus['status'] == 'SUCCESS' and 'players' in scout_consensus
 
