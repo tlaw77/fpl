@@ -1,50 +1,50 @@
 {
   "status": "SUCCESS",
-  "generated_at_utc": "2026-12-05T17:54:49.317004+00:00",
+  "generated_at_utc": "2026-12-05T23:57:50.589108+00:00",
   "version": 4,
   "current_gw": 14,
   "next_gw": 15,
   "current_action": {
-    "action": "TRANSFER",
-    "headline": "Cherki → Wirtz + Hughes → Barnes + N.Jackson → Evanilson",
-    "confidence": 77,
+    "action": "HOLD",
+    "headline": "Hold / roll",
+    "confidence": 75,
     "execution_ready": true,
     "execution_reason": "Current team-news checks completed; recheck before the deadline.",
-    "reason": "The best path uses 3 free transfers together and is 5.7 projected points ahead of rolling now across the path horizon. It clears the higher 3.5-point multi-transfer hurdle, has adaptive-rival support and costs no hit. Holding moves the bank from 3/5 to 4/5; no free transfer expires.",
+    "reason": "The leading transfer edge is 14.1 projected points over holding and does not yet clear the full evidence hurdle with sufficient agreement on that exact route. Holding moves the bank from 3/5 to 4/5; no free transfer expires. The fixture swing is broadly balanced rather than time-critical.",
     "completed_transfer": null,
     "free_transfers_remaining": 3,
     "free_transfer_cap": 5,
     "free_transfer_would_expire_on_hold": false,
     "next_transfer_hit_cost": 0,
-    "transfer_count": 3
+    "transfer_count": 0
   },
   "robustness": {
     "season_maturity_weight": 0.7,
     "single_step_leader": "Hughes → Wirtz",
-    "single_step_edge_over_hold_6gw": 14.36,
-    "multi_gw_first_action": "Cherki → Wirtz + Hughes → Barnes + N.Jackson → Evanilson",
-    "adaptive_rival_first_action": "Cherki → Wirtz + Hughes → Barnes + N.Jackson → Evanilson",
-    "exact_route_consensus_models": 2,
+    "single_step_edge_over_hold_6gw": 14.13,
+    "multi_gw_first_action": "Cherki → Wirtz",
+    "adaptive_rival_first_action": "Henderson → Wirtz + Cherki → Barnes + N.Jackson → Evanilson",
+    "exact_route_consensus_models": 1,
     "measured_leader_support_models": 1,
     "same_incoming_target_consensus_models": 2,
-    "measured_target_support_models": 1,
+    "measured_target_support_models": 2,
     "base_required_edge": 2.0,
     "required_edge": 2.0,
     "required_consensus_models": 2,
     "transfer_clears_gate": false,
-    "multi_transfer_clears_gate": true,
-    "multi_transfer_route": "Cherki → Wirtz + Hughes → Barnes + N.Jackson → Evanilson",
+    "multi_transfer_clears_gate": false,
+    "multi_transfer_route": "Henderson → Wirtz + Cherki → Barnes + N.Jackson → Evanilson",
     "multi_transfer_count": 3,
-    "multi_transfer_edge_over_roll": 5.68,
+    "multi_transfer_edge_over_roll": 5.61,
     "multi_transfer_required_edge": 3.5,
-    "active_route": "Cherki → Wirtz + Hughes → Barnes + N.Jackson → Evanilson",
-    "active_route_type": "multi_transfer",
-    "active_edge_over_hold_6gw": 5.68,
-    "active_required_edge": 3.5,
-    "active_validation_kind": "adaptive_rival",
-    "active_validation_label": "Adaptive-rival test",
-    "active_validation_clear": true,
-    "active_transfer_gate_clear": true,
+    "active_route": "Hughes → Wirtz",
+    "active_route_type": "single_transfer_challenger",
+    "active_edge_over_hold_6gw": 14.13,
+    "active_required_edge": 2.0,
+    "active_validation_kind": "model_agreement",
+    "active_validation_label": "Model agreement",
+    "active_validation_clear": false,
+    "active_transfer_gate_clear": false,
     "free_transfers_before_moves": 3,
     "free_transfers_before_decision": 3,
     "free_transfer_cap": 5,
@@ -81,28 +81,14 @@
     "primary_path_first_action": {
       "gw": 15,
       "action": "TRANSFER",
-      "route": "Cherki → Wirtz + Hughes → Barnes + N.Jackson → Evanilson",
-      "transfer_count": 3,
+      "route": "Cherki → Wirtz",
+      "transfer_count": 1,
       "transfers": [
         {
           "route": "Cherki → Wirtz",
           "out_id": 399,
           "in_id": 366,
-          "uplift": 6.88,
-          "addresses_short_term_risk": false
-        },
-        {
-          "route": "Hughes → Barnes",
-          "out_id": 212,
-          "in_id": 453,
-          "uplift": 3.76,
-          "addresses_short_term_risk": false
-        },
-        {
-          "route": "N.Jackson → Evanilson",
-          "out_id": 166,
-          "in_id": 79,
-          "uplift": 4.0,
+          "uplift": 6.85,
           "addresses_short_term_risk": false
         }
       ],
@@ -113,33 +99,33 @@
     "adaptive_path_first_action": {
       "gw": 15,
       "action": "TRANSFER",
-      "route": "Cherki → Wirtz + Hughes → Barnes + N.Jackson → Evanilson",
+      "route": "Henderson → Wirtz + Cherki → Barnes + N.Jackson → Evanilson",
       "transfer_count": 3,
       "transfers": [
         {
-          "route": "Cherki → Wirtz",
-          "out_id": 399,
+          "route": "Henderson → Wirtz",
+          "out_id": 101,
           "in_id": 366,
-          "uplift": 6.88,
+          "uplift": 6.85,
           "addresses_short_term_risk": false
         },
         {
-          "route": "Hughes → Barnes",
-          "out_id": 212,
+          "route": "Cherki → Barnes",
+          "out_id": 399,
           "in_id": 453,
-          "uplift": 3.76,
+          "uplift": 3.72,
           "addresses_short_term_risk": false
         },
         {
           "route": "N.Jackson → Evanilson",
           "out_id": 166,
           "in_id": 79,
-          "uplift": 4.0,
+          "uplift": 3.99,
           "addresses_short_term_risk": false
         }
       ],
       "hit": 0,
-      "out_id": 399,
+      "out_id": 101,
       "in_id": 366
     },
     "note": "Forward paths are planning evidence, not instructions to pre-commit future transfers. Re-optimise after each deadline and new information."
@@ -158,39 +144,39 @@
       "later_action": {
         "gw": 16,
         "action": "TRANSFER",
-        "route": "N.Jackson → Evanilson + Bogle → Muharemović",
+        "route": "Bogle → Muharemović + N.Jackson → Evanilson",
         "transfer_count": 2,
         "transfers": [
+          {
+            "route": "Bogle → Muharemović",
+            "out_id": 330,
+            "in_id": 334,
+            "uplift": 4.4,
+            "addresses_short_term_risk": false
+          },
           {
             "route": "N.Jackson → Evanilson",
             "out_id": 166,
             "in_id": 79,
             "uplift": 4.39,
             "addresses_short_term_risk": false
-          },
-          {
-            "route": "Bogle → Muharemović",
-            "out_id": 330,
-            "in_id": 334,
-            "uplift": 4.39,
-            "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
-        "out_id": 166,
-        "in_id": 79
+        "out_id": 330,
+        "in_id": 334
       },
       "transfer_count_now": 0,
       "free_transfers_before": 3,
       "free_transfers_after_deadline": 4,
       "hit_cost": 0,
-      "expected_points": 251.7,
-      "next_gw_expected_points": 59.9,
-      "next_two_gw_expected_points": 124.26,
-      "p10_points": 215.2,
-      "p90_points": 289.83,
+      "expected_points": 254.34,
+      "next_gw_expected_points": 60.63,
+      "next_two_gw_expected_points": 125.78,
+      "p10_points": 215.67,
+      "p90_points": 293.88,
       "edge_vs_roll": 0.0,
-      "ending_bank": 0.4,
+      "ending_bank": 1.7,
       "ending_free_transfers": 2,
       "actions": [
         {
@@ -200,63 +186,70 @@
         {
           "gw": 16,
           "action": "TRANSFER",
-          "route": "N.Jackson → Evanilson + Bogle → Muharemović",
+          "route": "Bogle → Muharemović + N.Jackson → Evanilson",
           "transfer_count": 2,
           "transfers": [
+            {
+              "route": "Bogle → Muharemović",
+              "out_id": 330,
+              "in_id": 334,
+              "uplift": 4.4,
+              "addresses_short_term_risk": false
+            },
             {
               "route": "N.Jackson → Evanilson",
               "out_id": 166,
               "in_id": 79,
               "uplift": 4.39,
               "addresses_short_term_risk": false
-            },
-            {
-              "route": "Bogle → Muharemović",
-              "out_id": 330,
-              "in_id": 334,
-              "uplift": 4.39,
-              "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 166,
-          "in_id": 79
+          "out_id": 330,
+          "in_id": 334
         },
         {
           "gw": 17,
           "action": "TRANSFER",
-          "route": "Hughes → Wirtz + Vuskovic → Ajer + Van Hecke → Hill",
-          "transfer_count": 3,
+          "route": "Henderson → Wirtz + Cherki → Barnes",
+          "transfer_count": 2,
           "transfers": [
             {
-              "route": "Hughes → Wirtz",
-              "out_id": 212,
+              "route": "Henderson → Wirtz",
+              "out_id": 101,
               "in_id": 366,
-              "uplift": 2.19,
+              "uplift": 2.17,
               "addresses_short_term_risk": false
             },
             {
-              "route": "Vuskovic → Ajer",
-              "out_id": 504,
-              "in_id": 87,
-              "uplift": 1.29,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Van Hecke → Hill",
-              "out_id": 112,
-              "in_id": 60,
-              "uplift": 0.88,
+              "route": "Cherki → Barnes",
+              "out_id": 399,
+              "in_id": 453,
+              "uplift": 0.67,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 212,
+          "out_id": 101,
           "in_id": 366
         },
         {
           "gw": 18,
-          "action": "ROLL"
+          "action": "TRANSFER",
+          "route": "Van Hecke → Hill",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Van Hecke → Hill",
+              "out_id": 112,
+              "in_id": 60,
+              "uplift": 0.46,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 112,
+          "in_id": 60
         }
       ]
     },
@@ -264,30 +257,30 @@
       "key": "one_now",
       "label": "Use one free transfer now",
       "available": true,
-      "recommended_path": false,
+      "recommended_path": true,
       "adaptive_support": false,
       "first_action": {
         "gw": 15,
         "action": "TRANSFER",
-        "route": "Henderson → Wirtz",
+        "route": "Cherki → Wirtz",
         "transfer_count": 1,
         "transfers": [
           {
-            "route": "Henderson → Wirtz",
-            "out_id": 101,
+            "route": "Cherki → Wirtz",
+            "out_id": 399,
             "in_id": 366,
-            "uplift": 6.88,
+            "uplift": 6.85,
             "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
-        "out_id": 101,
+        "out_id": 399,
         "in_id": 366
       },
       "later_action": {
         "gw": 16,
         "action": "TRANSFER",
-        "route": "N.Jackson → Evanilson + Bogle → Muharemović + Van Hecke → Hill",
+        "route": "N.Jackson → Evanilson + Van Hecke → Muharemović + Tzolakis → Verbruggen",
         "transfer_count": 3,
         "transfers": [
           {
@@ -298,17 +291,17 @@
             "addresses_short_term_risk": false
           },
           {
-            "route": "Bogle → Muharemović",
-            "out_id": 330,
+            "route": "Van Hecke → Muharemović",
+            "out_id": 112,
             "in_id": 334,
-            "uplift": 3.49,
+            "uplift": 3.29,
             "addresses_short_term_risk": false
           },
           {
-            "route": "Van Hecke → Hill",
-            "out_id": 112,
-            "in_id": 60,
-            "uplift": 2.65,
+            "route": "Tzolakis → Verbruggen",
+            "out_id": 572,
+            "in_id": 109,
+            "uplift": 2.53,
             "addresses_short_term_risk": false
           }
         ],
@@ -320,37 +313,37 @@
       "free_transfers_before": 3,
       "free_transfers_after_deadline": 3,
       "hit_cost": 0,
-      "expected_points": 257.28,
-      "next_gw_expected_points": 62.08,
-      "next_two_gw_expected_points": 129.66,
-      "p10_points": 220.53,
-      "p90_points": 295.14,
-      "edge_vs_roll": 5.58,
-      "ending_bank": 0.0,
+      "expected_points": 260.11,
+      "next_gw_expected_points": 62.79,
+      "next_two_gw_expected_points": 131.52,
+      "p10_points": 221.96,
+      "p90_points": 299.34,
+      "edge_vs_roll": 5.77,
+      "ending_bank": 1.8,
       "ending_free_transfers": 1,
       "actions": [
         {
           "gw": 15,
           "action": "TRANSFER",
-          "route": "Henderson → Wirtz",
+          "route": "Cherki → Wirtz",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Henderson → Wirtz",
-              "out_id": 101,
+              "route": "Cherki → Wirtz",
+              "out_id": 399,
               "in_id": 366,
-              "uplift": 6.88,
+              "uplift": 6.85,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 101,
+          "out_id": 399,
           "in_id": 366
         },
         {
           "gw": 16,
           "action": "TRANSFER",
-          "route": "N.Jackson → Evanilson + Bogle → Muharemović + Van Hecke → Hill",
+          "route": "N.Jackson → Evanilson + Van Hecke → Muharemović + Tzolakis → Verbruggen",
           "transfer_count": 3,
           "transfers": [
             {
@@ -361,17 +354,17 @@
               "addresses_short_term_risk": false
             },
             {
-              "route": "Bogle → Muharemović",
-              "out_id": 330,
+              "route": "Van Hecke → Muharemović",
+              "out_id": 112,
               "in_id": 334,
-              "uplift": 3.49,
+              "uplift": 3.29,
               "addresses_short_term_risk": false
             },
             {
-              "route": "Van Hecke → Hill",
-              "out_id": 112,
-              "in_id": 60,
-              "uplift": 2.65,
+              "route": "Tzolakis → Verbruggen",
+              "out_id": 572,
+              "in_id": 109,
+              "uplift": 2.53,
               "addresses_short_term_risk": false
             }
           ],
@@ -382,20 +375,20 @@
         {
           "gw": 17,
           "action": "TRANSFER",
-          "route": "Vuskovic → Ajer",
+          "route": "Bogle → Hill",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Vuskovic → Ajer",
-              "out_id": 504,
-              "in_id": 87,
-              "uplift": 1.14,
+              "route": "Bogle → Hill",
+              "out_id": 330,
+              "in_id": 60,
+              "uplift": 0.97,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 504,
-          "in_id": 87
+          "out_id": 330,
+          "in_id": 60
         },
         {
           "gw": 18,
@@ -407,7 +400,7 @@
               "route": "Belloumi → Barnes",
               "out_id": 286,
               "in_id": 453,
-              "uplift": 0.49,
+              "uplift": 0.44,
               "addresses_short_term_risk": false
             }
           ],
@@ -421,105 +414,123 @@
       "key": "multiple_now",
       "label": "Use multiple free transfers now",
       "available": true,
-      "recommended_path": true,
+      "recommended_path": false,
       "adaptive_support": true,
       "first_action": {
         "gw": 15,
         "action": "TRANSFER",
-        "route": "Cherki → Wirtz + Hughes → Barnes + N.Jackson → Evanilson",
+        "route": "Henderson → Wirtz + Cherki → Barnes + N.Jackson → Evanilson",
         "transfer_count": 3,
         "transfers": [
           {
-            "route": "Cherki → Wirtz",
-            "out_id": 399,
+            "route": "Henderson → Wirtz",
+            "out_id": 101,
             "in_id": 366,
-            "uplift": 6.88,
+            "uplift": 6.85,
             "addresses_short_term_risk": false
           },
           {
-            "route": "Hughes → Barnes",
-            "out_id": 212,
+            "route": "Cherki → Barnes",
+            "out_id": 399,
             "in_id": 453,
-            "uplift": 3.76,
+            "uplift": 3.72,
             "addresses_short_term_risk": false
           },
           {
             "route": "N.Jackson → Evanilson",
             "out_id": 166,
             "in_id": 79,
-            "uplift": 4.0,
+            "uplift": 3.99,
             "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
-        "out_id": 399,
+        "out_id": 101,
         "in_id": 366
       },
       "later_action": {
         "gw": 16,
         "action": "TRANSFER",
-        "route": "Bogle → Muharemović",
+        "route": "Tzolakis → Verbruggen",
         "transfer_count": 1,
         "transfers": [
           {
-            "route": "Bogle → Muharemović",
-            "out_id": 330,
-            "in_id": 334,
-            "uplift": 2.83,
+            "route": "Tzolakis → Verbruggen",
+            "out_id": 572,
+            "in_id": 109,
+            "uplift": 2.53,
             "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
-        "out_id": 330,
-        "in_id": 334
+        "out_id": 572,
+        "in_id": 109
       },
       "transfer_count_now": 3,
       "free_transfers_before": 3,
       "free_transfers_after_deadline": 1,
       "hit_cost": 0,
-      "expected_points": 257.38,
-      "next_gw_expected_points": 63.12,
-      "next_two_gw_expected_points": 129.74,
-      "p10_points": 220.96,
-      "p90_points": 296.41,
-      "edge_vs_roll": 5.68,
-      "ending_bank": 1.7,
+      "expected_points": 259.95,
+      "next_gw_expected_points": 63.82,
+      "next_two_gw_expected_points": 131.51,
+      "p10_points": 220.7,
+      "p90_points": 298.88,
+      "edge_vs_roll": 5.61,
+      "ending_bank": 1.6,
       "ending_free_transfers": 1,
       "actions": [
         {
           "gw": 15,
           "action": "TRANSFER",
-          "route": "Cherki → Wirtz + Hughes → Barnes + N.Jackson → Evanilson",
+          "route": "Henderson → Wirtz + Cherki → Barnes + N.Jackson → Evanilson",
           "transfer_count": 3,
           "transfers": [
             {
-              "route": "Cherki → Wirtz",
-              "out_id": 399,
+              "route": "Henderson → Wirtz",
+              "out_id": 101,
               "in_id": 366,
-              "uplift": 6.88,
+              "uplift": 6.85,
               "addresses_short_term_risk": false
             },
             {
-              "route": "Hughes → Barnes",
-              "out_id": 212,
+              "route": "Cherki → Barnes",
+              "out_id": 399,
               "in_id": 453,
-              "uplift": 3.76,
+              "uplift": 3.72,
               "addresses_short_term_risk": false
             },
             {
               "route": "N.Jackson → Evanilson",
               "out_id": 166,
               "in_id": 79,
-              "uplift": 4.0,
+              "uplift": 3.99,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 399,
+          "out_id": 101,
           "in_id": 366
         },
         {
           "gw": 16,
+          "action": "TRANSFER",
+          "route": "Tzolakis → Verbruggen",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Tzolakis → Verbruggen",
+              "out_id": 572,
+              "in_id": 109,
+              "uplift": 2.53,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 572,
+          "in_id": 109
+        },
+        {
+          "gw": 17,
           "action": "TRANSFER",
           "route": "Bogle → Muharemović",
           "transfer_count": 1,
@@ -528,7 +539,7 @@
               "route": "Bogle → Muharemović",
               "out_id": 330,
               "in_id": 334,
-              "uplift": 2.83,
+              "uplift": 0.87,
               "addresses_short_term_risk": false
             }
           ],
@@ -537,39 +548,21 @@
           "in_id": 334
         },
         {
-          "gw": 17,
+          "gw": 18,
           "action": "TRANSFER",
-          "route": "Vuskovic → Ajer",
+          "route": "Vuskovic → Hill",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Vuskovic → Ajer",
+              "route": "Vuskovic → Hill",
               "out_id": 504,
-              "in_id": 87,
-              "uplift": 1.11,
+              "in_id": 60,
+              "uplift": 0.46,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 504,
-          "in_id": 87
-        },
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "Van Hecke → Hill",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Van Hecke → Hill",
-              "out_id": 112,
-              "in_id": 60,
-              "uplift": 0.5,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 112,
           "in_id": 60
         }
       ]
@@ -587,39 +580,39 @@
       "later_action": {
         "gw": 16,
         "action": "TRANSFER",
-        "route": "N.Jackson → Evanilson + Bogle → Muharemović",
+        "route": "Bogle → Muharemović + N.Jackson → Evanilson",
         "transfer_count": 2,
         "transfers": [
+          {
+            "route": "Bogle → Muharemović",
+            "out_id": 330,
+            "in_id": 334,
+            "uplift": 4.4,
+            "addresses_short_term_risk": false
+          },
           {
             "route": "N.Jackson → Evanilson",
             "out_id": 166,
             "in_id": 79,
             "uplift": 4.39,
             "addresses_short_term_risk": false
-          },
-          {
-            "route": "Bogle → Muharemović",
-            "out_id": 330,
-            "in_id": 334,
-            "uplift": 4.39,
-            "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
-        "out_id": 166,
-        "in_id": 79
+        "out_id": 330,
+        "in_id": 334
       },
       "transfer_count_now": 0,
       "free_transfers_before": 3,
       "free_transfers_after_deadline": 4,
       "hit_cost": 0,
-      "expected_points": 251.7,
-      "next_gw_expected_points": 59.9,
-      "next_two_gw_expected_points": 124.26,
-      "p10_points": 215.2,
-      "p90_points": 289.83,
+      "expected_points": 254.34,
+      "next_gw_expected_points": 60.63,
+      "next_two_gw_expected_points": 125.78,
+      "p10_points": 215.67,
+      "p90_points": 293.88,
       "edge_vs_roll": 0.0,
-      "ending_bank": 0.4,
+      "ending_bank": 1.7,
       "ending_free_transfers": 2,
       "actions": [
         {
@@ -629,223 +622,21 @@
         {
           "gw": 16,
           "action": "TRANSFER",
-          "route": "N.Jackson → Evanilson + Bogle → Muharemović",
+          "route": "Bogle → Muharemović + N.Jackson → Evanilson",
           "transfer_count": 2,
           "transfers": [
             {
-              "route": "N.Jackson → Evanilson",
-              "out_id": 166,
-              "in_id": 79,
-              "uplift": 4.39,
-              "addresses_short_term_risk": false
-            },
-            {
               "route": "Bogle → Muharemović",
               "out_id": 330,
               "in_id": 334,
-              "uplift": 4.39,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 166,
-          "in_id": 79
-        },
-        {
-          "gw": 17,
-          "action": "TRANSFER",
-          "route": "Hughes → Wirtz + Vuskovic → Ajer + Van Hecke → Hill",
-          "transfer_count": 3,
-          "transfers": [
-            {
-              "route": "Hughes → Wirtz",
-              "out_id": 212,
-              "in_id": 366,
-              "uplift": 2.19,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Vuskovic → Ajer",
-              "out_id": 504,
-              "in_id": 87,
-              "uplift": 1.29,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Van Hecke → Hill",
-              "out_id": 112,
-              "in_id": 60,
-              "uplift": 0.88,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 212,
-          "in_id": 366
-        },
-        {
-          "gw": 18,
-          "action": "ROLL"
-        }
-      ]
-    }
-  ],
-  "team_news_review": {
-    "status": "SUCCESS",
-    "generated_at_utc": "2026-12-05T17:53:43.983619+00:00",
-    "next_gw": 15,
-    "risks": [],
-    "expired_reviews": [],
-    "squad_players_checked": 15,
-    "reviewed_players": 0,
-    "execution_ready": true,
-    "method_note": "Official FPL availability plus dated, sourced analyst minutes scenarios. Caps are assumptions, not injury probabilities. Minimum of official availability and scenario cap avoids double counting. Missing review is not evidence of fitness.",
-    "news_feed_healthy": true,
-    "news_checked_at_utc": "2026-12-05T17:53:41.283884+00:00",
-    "news_players_checked": 17,
-    "news_query_failures": 0,
-    "first_step_sensitivity": {
-      "method": "Deterministic first-transfer comparison; hold each resulting squad for two GWs, no future transfers or Monte Carlo. Both-cleared and both-miss are hypothetical, not forecasts.",
-      "scenarios": [
-        {
-          "scenario": "review_assumptions",
-          "options": [
-            {
-              "option": "roll",
-              "route": "Roll",
-              "next_gw": 59.9,
-              "next_two_gw": 120.58
-            },
-            {
-              "option": "one_now",
-              "route": "Henderson → Wirtz",
-              "next_gw": 62.08,
-              "next_two_gw": 124.36
-            },
-            {
-              "option": "multiple_now",
-              "route": "Cherki → Wirtz + Hughes → Barnes + N.Jackson → Evanilson",
-              "next_gw": 63.12,
-              "next_two_gw": 128.1
-            },
-            {
-              "option": "staged",
-              "route": "Roll",
-              "next_gw": 59.9,
-              "next_two_gw": 120.58
-            }
-          ]
-        },
-        {
-          "scenario": "both_cleared",
-          "options": [
-            {
-              "option": "roll",
-              "route": "Roll",
-              "next_gw": 59.9,
-              "next_two_gw": 120.58
-            },
-            {
-              "option": "one_now",
-              "route": "Henderson → Wirtz",
-              "next_gw": 62.08,
-              "next_two_gw": 124.36
-            },
-            {
-              "option": "multiple_now",
-              "route": "Cherki → Wirtz + Hughes → Barnes + N.Jackson → Evanilson",
-              "next_gw": 63.12,
-              "next_two_gw": 128.1
-            },
-            {
-              "option": "staged",
-              "route": "Roll",
-              "next_gw": 59.9,
-              "next_two_gw": 120.58
-            }
-          ]
-        },
-        {
-          "scenario": "both_miss_next_gw",
-          "options": [
-            {
-              "option": "roll",
-              "route": "Roll",
-              "next_gw": 59.9,
-              "next_two_gw": 120.58
-            },
-            {
-              "option": "one_now",
-              "route": "Henderson → Wirtz",
-              "next_gw": 62.08,
-              "next_two_gw": 124.36
-            },
-            {
-              "option": "multiple_now",
-              "route": "Cherki → Wirtz + Hughes → Barnes + N.Jackson → Evanilson",
-              "next_gw": 63.12,
-              "next_two_gw": 128.1
-            },
-            {
-              "option": "staged",
-              "route": "Roll",
-              "next_gw": 59.9,
-              "next_two_gw": 120.58
-            }
-          ]
-        }
-      ]
-    }
-  },
-  "chips": {
-    "action": "HOLD",
-    "reason": "Hold chips. Best visible TC uplift is 0.0 and BB uplift is 13.9, but the first-half portfolio remains tight with 2 slack Gameweeks. Preserve option value for stronger blank/double or squad-structure windows.",
-    "best_visible_triple_captain": {},
-    "best_visible_bench_boost": {
-      "actions": [
-        {
-          "gw": 15,
-          "action": "TRANSFER",
-          "route": "Cherki → Wirtz + Hughes → Barnes + N.Jackson → Evanilson",
-          "transfer_count": 3,
-          "transfers": [
-            {
-              "route": "Cherki → Wirtz",
-              "out_id": 399,
-              "in_id": 366,
-              "uplift": 6.88,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Hughes → Barnes",
-              "out_id": 212,
-              "in_id": 453,
-              "uplift": 3.76,
+              "uplift": 4.4,
               "addresses_short_term_risk": false
             },
             {
               "route": "N.Jackson → Evanilson",
               "out_id": 166,
               "in_id": 79,
-              "uplift": 4.0,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 399,
-          "in_id": 366
-        },
-        {
-          "gw": 16,
-          "action": "TRANSFER",
-          "route": "Bogle → Muharemović",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Bogle → Muharemović",
-              "out_id": 330,
-              "in_id": 334,
-              "uplift": 2.83,
+              "uplift": 4.39,
               "addresses_short_term_risk": false
             }
           ],
@@ -856,20 +647,27 @@
         {
           "gw": 17,
           "action": "TRANSFER",
-          "route": "Vuskovic → Ajer",
-          "transfer_count": 1,
+          "route": "Henderson → Wirtz + Cherki → Barnes",
+          "transfer_count": 2,
           "transfers": [
             {
-              "route": "Vuskovic → Ajer",
-              "out_id": 504,
-              "in_id": 87,
-              "uplift": 1.11,
+              "route": "Henderson → Wirtz",
+              "out_id": 101,
+              "in_id": 366,
+              "uplift": 2.17,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Cherki → Barnes",
+              "out_id": 399,
+              "in_id": 453,
+              "uplift": 0.67,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 504,
-          "in_id": 87
+          "out_id": 101,
+          "in_id": 366
         },
         {
           "gw": 18,
@@ -881,7 +679,7 @@
               "route": "Van Hecke → Hill",
               "out_id": 112,
               "in_id": 60,
-              "uplift": 0.5,
+              "uplift": 0.46,
               "addresses_short_term_risk": false
             }
           ],
@@ -889,25 +687,227 @@
           "out_id": 112,
           "in_id": 60
         }
+      ]
+    }
+  ],
+  "team_news_review": {
+    "status": "SUCCESS",
+    "generated_at_utc": "2026-12-05T23:57:12.279670+00:00",
+    "next_gw": 15,
+    "risks": [],
+    "expired_reviews": [],
+    "squad_players_checked": 15,
+    "reviewed_players": 0,
+    "execution_ready": true,
+    "method_note": "Official FPL availability plus dated, sourced analyst minutes scenarios. Caps are assumptions, not injury probabilities. Minimum of official availability and scenario cap avoids double counting. Missing review is not evidence of fitness.",
+    "news_feed_healthy": true,
+    "news_checked_at_utc": "2026-12-05T23:57:09.594757+00:00",
+    "news_players_checked": 18,
+    "news_query_failures": 0,
+    "first_step_sensitivity": {
+      "method": "Deterministic first-transfer comparison; hold each resulting squad for two GWs, no future transfers or Monte Carlo. Both-cleared and both-miss are hypothetical, not forecasts.",
+      "scenarios": [
+        {
+          "scenario": "review_assumptions",
+          "options": [
+            {
+              "option": "roll",
+              "route": "Roll",
+              "next_gw": 60.63,
+              "next_two_gw": 122.1
+            },
+            {
+              "option": "one_now",
+              "route": "Cherki → Wirtz",
+              "next_gw": 62.79,
+              "next_two_gw": 125.86
+            },
+            {
+              "option": "multiple_now",
+              "route": "Henderson → Wirtz + Cherki → Barnes + N.Jackson → Evanilson",
+              "next_gw": 63.82,
+              "next_two_gw": 129.58
+            },
+            {
+              "option": "staged",
+              "route": "Roll",
+              "next_gw": 60.63,
+              "next_two_gw": 122.1
+            }
+          ]
+        },
+        {
+          "scenario": "both_cleared",
+          "options": [
+            {
+              "option": "roll",
+              "route": "Roll",
+              "next_gw": 60.63,
+              "next_two_gw": 122.1
+            },
+            {
+              "option": "one_now",
+              "route": "Cherki → Wirtz",
+              "next_gw": 62.79,
+              "next_two_gw": 125.86
+            },
+            {
+              "option": "multiple_now",
+              "route": "Henderson → Wirtz + Cherki → Barnes + N.Jackson → Evanilson",
+              "next_gw": 63.82,
+              "next_two_gw": 129.58
+            },
+            {
+              "option": "staged",
+              "route": "Roll",
+              "next_gw": 60.63,
+              "next_two_gw": 122.1
+            }
+          ]
+        },
+        {
+          "scenario": "both_miss_next_gw",
+          "options": [
+            {
+              "option": "roll",
+              "route": "Roll",
+              "next_gw": 60.63,
+              "next_two_gw": 122.1
+            },
+            {
+              "option": "one_now",
+              "route": "Cherki → Wirtz",
+              "next_gw": 62.79,
+              "next_two_gw": 125.86
+            },
+            {
+              "option": "multiple_now",
+              "route": "Henderson → Wirtz + Cherki → Barnes + N.Jackson → Evanilson",
+              "next_gw": 63.82,
+              "next_two_gw": 129.58
+            },
+            {
+              "option": "staged",
+              "route": "Roll",
+              "next_gw": 60.63,
+              "next_two_gw": 122.1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "chips": {
+    "action": "HOLD",
+    "reason": "Hold chips. Best visible TC uplift is 0.0 and BB uplift is 14.2, but the first-half portfolio remains tight with 2 slack Gameweeks. Preserve option value for stronger blank/double or squad-structure windows.",
+    "best_visible_triple_captain": {},
+    "best_visible_bench_boost": {
+      "actions": [
+        {
+          "gw": 15,
+          "action": "TRANSFER",
+          "route": "Cherki → Wirtz",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Cherki → Wirtz",
+              "out_id": 399,
+              "in_id": 366,
+              "uplift": 6.85,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 399,
+          "in_id": 366
+        },
+        {
+          "gw": 16,
+          "action": "TRANSFER",
+          "route": "N.Jackson → Evanilson + Van Hecke → Muharemović + Tzolakis → Verbruggen",
+          "transfer_count": 3,
+          "transfers": [
+            {
+              "route": "N.Jackson → Evanilson",
+              "out_id": 166,
+              "in_id": 79,
+              "uplift": 4.39,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Van Hecke → Muharemović",
+              "out_id": 112,
+              "in_id": 334,
+              "uplift": 3.29,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Tzolakis → Verbruggen",
+              "out_id": 572,
+              "in_id": 109,
+              "uplift": 2.53,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 166,
+          "in_id": 79
+        },
+        {
+          "gw": 17,
+          "action": "TRANSFER",
+          "route": "Bogle → Hill",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Bogle → Hill",
+              "out_id": 330,
+              "in_id": 60,
+              "uplift": 0.97,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 330,
+          "in_id": 60
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Hughes → Barnes",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hughes → Barnes",
+              "out_id": 212,
+              "in_id": 453,
+              "uplift": 0.44,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 212,
+          "in_id": 453
+        }
       ],
       "chip": "Bench Boost",
       "chip_gw": 18,
-      "expected_points": 273.58,
-      "chip_incremental_expected_points": 13.93,
-      "p10_points": 233.14,
-      "p90_points": 314.82,
-      "expected_rank_after_path": 1.45,
+      "expected_points": 274.73,
+      "chip_incremental_expected_points": 14.18,
+      "p10_points": 235.09,
+      "p90_points": 315.73,
+      "expected_rank_after_path": 1.41,
       "prob_finish_ahead_each_rival": [
-        0.643,
-        0.911,
-        0.993,
+        0.664,
+        0.925,
+        1.0,
         1.0,
         1.0,
         1.0,
         1.0,
         1.0
       ],
-      "utility_score": 271.463
+      "utility_score": 272.92
     },
     "portfolio_pressure": "tight",
     "latest_safe_start_gw": 17
