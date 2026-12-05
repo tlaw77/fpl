@@ -1,7 +1,7 @@
 {
   "status": "SUCCESS",
   "version": 2,
-  "generated_at_utc": "2026-12-05T08:56:54.172615+00:00",
+  "generated_at_utc": "2026-12-05T17:55:12.648406+00:00",
   "finalized_gameweeks": [
     1,
     2,
@@ -14,17 +14,18 @@
     9,
     10,
     11,
-    12
+    12,
+    13
   ],
-  "evaluable_gameweeks": 10,
+  "evaluable_gameweeks": 11,
   "summary": {
-    "captain_evaluable_gameweeks": 10,
-    "transfer_evaluable_gameweeks": 10,
-    "captain_best_shortlist_rate_pct": 10.0,
-    "average_captain_regret_points": 5.2,
-    "average_captain_forecast_error": -1.56,
-    "transfer_decision_best_rate_pct": 50.0,
-    "average_transfer_decision_regret_points": 2.62,
+    "captain_evaluable_gameweeks": 11,
+    "transfer_evaluable_gameweeks": 11,
+    "captain_best_shortlist_rate_pct": 9.1,
+    "average_captain_regret_points": 5.27,
+    "average_captain_forecast_error": -1.82,
+    "transfer_decision_best_rate_pct": 44.4,
+    "average_transfer_decision_regret_points": 3.44,
     "message": "Early backtest only. Treat these results as descriptive until several completed Gameweeks accumulate."
   },
   "rows": [
@@ -1272,6 +1273,131 @@
             "realized_delta_vs_hold": -2.0,
             "expected_points_6gw": 376.05,
             "expected_rank_after_horizon": 1.82,
+            "incoming_starts": true
+          }
+        ],
+        "method_note": "Uses the XI/captain frozen in the simulation at decision time and scores those exact lineups against archived all-player outcomes. No hindsight lineup optimisation is allowed."
+      }
+    },
+    {
+      "decision_archive_gw": 12,
+      "evaluated_gw": 13,
+      "captaincy": {
+        "captain": "Isak",
+        "captain_player_id": 379,
+        "captain_forecast_points": 6.39,
+        "captain_actual_points": 2.0,
+        "captain_forecast_error": -4.39,
+        "best_shortlisted_player": "Haaland",
+        "best_shortlisted_actual_points": 8.0,
+        "captain_regret_points": 6.0,
+        "captain_was_best_shortlisted": false,
+        "shortlist": [
+          {
+            "player_id": 379,
+            "player": "Isak",
+            "forecast_points": 6.39,
+            "actual_points": 2.0,
+            "forecast_error": -4.39
+          },
+          {
+            "player_id": 411,
+            "player": "Haaland",
+            "forecast_points": 6.26,
+            "actual_points": 8.0,
+            "forecast_error": 1.74
+          },
+          {
+            "player_id": 112,
+            "player": "Van Hecke",
+            "forecast_points": 6.0,
+            "actual_points": 0.0,
+            "forecast_error": -6.0
+          },
+          {
+            "player_id": 166,
+            "player": "N.Jackson",
+            "forecast_points": 4.91,
+            "actual_points": 2.0,
+            "forecast_error": -2.91
+          },
+          {
+            "player_id": 101,
+            "player": "Henderson",
+            "forecast_points": 4.35,
+            "actual_points": 2.0,
+            "forecast_error": -2.35
+          }
+        ],
+        "tc_review_status": "WATCH",
+        "tc_candidate": "Haaland",
+        "tc_candidate_actual_points": 8.0,
+        "hypothetical_extra_tc_points": 8.0
+      },
+      "transfer_decision": {
+        "authoritative_action": "HOLD",
+        "chosen_label": "HOLD",
+        "hold_realized_score": 31.0,
+        "best_transfer_route": "Hughes → Wirtz",
+        "best_transfer_realized_score": 41.0,
+        "best_transfer_delta_vs_hold": 10.0,
+        "chosen_realized_score": 31.0,
+        "decision_regret_points": 10.0,
+        "decision_was_best_available": false,
+        "routes": [
+          {
+            "route": "Hughes → Wirtz",
+            "out_player_id": 212,
+            "in_player_id": 366,
+            "hit_cost": 0.0,
+            "realized_gw_score": 41.0,
+            "realized_delta_vs_hold": 10.0,
+            "expected_points_6gw": 371.74,
+            "expected_rank_after_horizon": 2.14,
+            "incoming_starts": true
+          },
+          {
+            "route": "Cherki → Wirtz",
+            "out_player_id": 399,
+            "in_player_id": 366,
+            "hit_cost": 0.0,
+            "realized_gw_score": 41.0,
+            "realized_delta_vs_hold": 10.0,
+            "expected_points_6gw": 371.66,
+            "expected_rank_after_horizon": 2.14,
+            "incoming_starts": true
+          },
+          {
+            "route": "Belloumi → Wirtz",
+            "out_player_id": 286,
+            "in_player_id": 366,
+            "hit_cost": 0.0,
+            "realized_gw_score": 39.0,
+            "realized_delta_vs_hold": 8.0,
+            "expected_points_6gw": 366.73,
+            "expected_rank_after_horizon": 2.26,
+            "incoming_starts": true
+          },
+          {
+            "route": "Henderson → Wirtz",
+            "out_player_id": 101,
+            "in_player_id": 366,
+            "hit_cost": 0.0,
+            "realized_gw_score": 39.0,
+            "realized_delta_vs_hold": 8.0,
+            "expected_points_6gw": 365.95,
+            "expected_rank_after_horizon": 2.26,
+            "incoming_starts": true
+          },
+          {
+            "route": "Bogle → Ajer",
+            "out_player_id": 330,
+            "in_player_id": 87,
+            "hit_cost": 0.0,
+            "realized_gw_score": 33.0,
+            "realized_delta_vs_hold": 2.0,
+            "expected_points_6gw": 364.71,
+            "expected_rank_after_horizon": 2.27,
             "incoming_starts": true
           }
         ],
