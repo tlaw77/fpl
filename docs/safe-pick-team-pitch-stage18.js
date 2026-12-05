@@ -39,6 +39,10 @@ function render(){if(!data)return;data=window.FPLExecutedPlan?.effectiveData(win
  previous.forEach(node=>node.remove());
  document.documentElement.dataset.safePitchBuild=BUILD}
 async function load(){if(data){data=window.FPLCoreData||data;pool=pool||window.FPLPlayerPoolData;render();return}if(loading)return;loading=true;try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),9000);const a=await fetch(`${DATA}?pitch18=${Date.now()}`,{cache:'no-store',signal:ctl.signal});if(a.ok)data=await a.json();const move=savedPlan()?.moves?.[0],base=authoritativeBase(),needsPlan=planPending(base);if(data&&((move?.in&&needsPlan)||window.FPLExecutedPlan?.currentReceipt(data))){try{const b=await fetch(`${POOL}?pitch18=${Date.now()}`,{cache:'no-store',signal:ctl.signal});if(b.ok)pool=await b.json()}catch{}}clearTimeout(t);if(data)render()}catch{}finally{loading=false}}
-function bind(){document.documentElement.dataset.pitchEnabled='1';document.querySelector('#decision-nav button[data-view="team"]')?.addEventListener('click',()=>setTimeout(load,60),{passive:true});window.addEventListener('fplSafePlanUpdated',()=>setTimeout(()=>{if(data)render()},40))}
+function bind(){document.documentElement.dataset.pitchEnabled='1';
+ const loadActiveTeam=()=>{if(document.querySelector('#view-team.active'))load()};
+ window.addEventListener('fplCoreDataReady',loadActiveTeam);
+ loadActiveTeam();
+ document.querySelector('#decision-nav button[data-view="team"]')?.addEventListener('click',()=>setTimeout(load,60),{passive:true});window.addEventListener('fplSafePlanUpdated',()=>setTimeout(()=>{if(data)render()},40))}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
 })();
