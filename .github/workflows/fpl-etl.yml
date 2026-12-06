@@ -21,6 +21,7 @@ on:
       - "market_watch.py"
       - "squad_intelligence.py"
       - "chip_window.py"
+      - "chip_sequence_review.py"
       - "rules_edge_audit.py"
       - "schedule_load.py"
       - "player_pool.py"
@@ -122,6 +123,8 @@ jobs:
         run: python chip_path_simulation_v2.py
       - name: Run bounded legal Wildcard and Free Hit squad optimiser
         run: python full_squad_chip_optimizer_v2.py
+      - name: Compare chip sequences through expiry
+        run: python chip_sequence_review.py
       - name: Synthesize authoritative decision
         run: python decision_synthesis.py
       - name: Test rule, transfer and fixture-timing logic
