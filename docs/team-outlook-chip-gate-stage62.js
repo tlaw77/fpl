@@ -14,6 +14,12 @@ function sequenceHtml(){
  const bb=r.plan.find(x=>x.chip==='Bench Boost'),wc=r.plan.find(x=>x.chip==='Wildcard');
  return `<section><h3>Chip sequence through GW${r.expiry}</h3><p>${r.remaining.length} chips · ${r.slots} deadlines left. ${esc(schedule||'Hold all visible weeks')}.</p>
  <p>Projected gain through GW${r.through}: <strong>+${r.gain} points</strong> against keeping your current squad and playing no chips. ${Object.entries(r.alternatives).map(([a,v])=>esc(a)+' now: '+v+' pts').join(' · ')}</p>
+ ${r.comparisons?`<p><strong>GW${r.next_gw}: ${r.action==='Hold'?'Hold chips':esc(r.action)}</strong> · ${r.starting_ft} free transfers available. Compared ${r.route_count} candidate transfer routes and their chip schedules.</p>
+ ${r.comparisons.map(c=>`<details><summary>${c.action==='Hold'?'Hold chips':esc(c.action)} · +${c.gain} projected points</summary>
+ <p>${c.moves.map(m=>'GW'+m.gw+' '+m.moves.map(esc).join(', ')+' ('+m.hit+' hit points)').join(' · ')||'No ordinary transfers'}</p>
+ <p>${c.plan.map(p=>'GW'+p.gw+' '+esc(p.chip)).join(' → ')||'Hold chips throughout'}</p>
+ <p>Opening squad picks held by at least half the overall top ten: ${c.elite_core.map(esc).join(', ')||'None recorded'}.
+ ${c.rival_shared!=null?`Shares ${c.rival_shared}/15 with ${esc(r.rival)}.`:''}</p></details>`).join('')}`:''}
  ${bb?`<p>GW${bb.gw} projected bench: ${bb.bench.map(esc).join(', ')} · ${bb.bench_points} points (${bb.original_bench} with your current squad).</p>`:''}
  ${wc?`<details><summary>Modelled Wildcard squad</summary>${wc.squad.map(esc).join(', ')}</details>`:''}
  <p class="outlook-note">${r.next_rank_gap!=null?`Next mini-league place: ${r.next_rank_gap} points away. `:''}Estimates use fixture and minutes projections, current prices and candidate squads. Future transfers, autosubs and rival scores can change the outcome. Check the activation assessment below before committing.</p></section>`
