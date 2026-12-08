@@ -187,7 +187,14 @@ def run():
         c['gap_to_leader'] = round(leader['captaincy_score'] - c['captaincy_score'], 3)
 
     confidence = max(45, min(90, round(58 + edge * 9 + max(0, .9 - leader['projection_cv']) * 18)))
+    # Publish comparable scores for transfers confirmed between scheduled refreshes.
+    projections = {}
+    for p in pool_rows + squad:
+        mean, cv = calibrated_expected_gw(p, gw, lo, hi, sm, mm, current_gw=current_gw)
+        score = cm.captain_score(p, mean, cv, cm.first_fixture(p, gw))
+        projections[pid(p)] = {'expected_points': mean, 'captaincy_score': score}
     output = {
+        'transfer_projections': projections,
         'status': 'SUCCESS',
         'generated_at_utc': datetime.now(timezone.utc).isoformat(),
         'version': 3,

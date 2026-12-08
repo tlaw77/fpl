@@ -21,7 +21,7 @@ function displayedReview(host){
  const authoritative=host.querySelector('[data-authoritative-pick-team]');
  const cards=authoritative?authoritative.querySelectorAll('.a99-pitch-player'):host.querySelectorAll('.fpl-pitch .pitch-player-card');
  const players=[...cards].map(card=>({player_id:Number(card.dataset.playerId||0),player:card.querySelector('.a99-player-name strong')?.textContent||playerLabel(card.querySelector('.pitch-name'))}));
- return players.length?forXI(data,players):null;
+ return players.length?forXI(authoritative?.pickTeamReview||data,players):null;
 }
 window.FPLCaptaincyForXI=forXI;
 

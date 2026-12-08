@@ -29,6 +29,28 @@ function effectiveSquad(base,poolRows,plan=workingPlan()){
  if(!api?.pending?.(rows,plan))return rows.map(x=>({...x}));
  return api.apply(rows,[...(poolRows||[]),...rows],plan);
 }
+function optimizeTransfers(review,squad){
+ const scores=review.transfer_projections;
+ if(!scores||squad.length!==15||squad.some(p=>!scores[p.player_id]))return null;
+ const ranked=squad.map(p=>({...p,...scores[p.player_id]})).sort((a,b)=>b.expected_points-a.expected_points);
+ const position=pos=>ranked.filter(p=>p.position===pos);
+ let best=[],total=-Infinity;
+ for(let defenders=3;defenders<=5;defenders++){
+   for(let mids=2;mids<=5;mids++){
+     const forwards=10-defenders-mids;
+     if(forwards<1||forwards>3)continue;
+     const xi=[...position('GKP').slice(0,1),...position('DEF').slice(0,defenders),...position('MID').slice(0,mids),...position('FWD').slice(0,forwards)];
+     const sum=xi.reduce((points,p)=>points+p.expected_points,0);
+     if(xi.length===11&&sum>total){best=xi;total=sum}
+   }
+ }
+ if(!best.length)return null;
+ const bench=ranked.filter(p=>!best.includes(p)).sort((a,b)=>Number(a.position==='GKP')-Number(b.position==='GKP'));
+ const shortlist=[...best].sort((a,b)=>b.captaincy_score-a.captaincy_score);
+ return {...review,recommended_xi_ids:best.map(p=>p.player_id),bench_order_ids:bench.map(p=>p.player_id),xi_projection:best,
+   selection_rationale:bench.map(p=>({...p,reasons:['Highest projected legal XI selected from the updated squad.']})),
+   captain:shortlist[0],vice_captain:shortlist[1],shortlist,confidence:null,score_edge_to_second:shortlist[0].captaincy_score-shortlist[1].captaincy_score};
+}
 function render(latest,review,pool){
  latest=window.FPLExecutedPlan?.effectiveData(latest,pool)||latest;
  const host=q('#dc-team-view');if(!host)return;
@@ -42,9 +64,13 @@ function render(latest,review,pool){
  const hasDraft=!!working?.pending?.(baseRows,workingPlan());
  // Draft transfers inherit their outgoing player's slot; this is not a model rerun.
  const substitute=id=>{return (hasDraft||receipt)?selected.reduce((slot,move)=>Number(move.out?.player_id)===slot?Number(move.in?.player_id)||slot:slot,id):id};
- const ids=modelIds.map(substitute);
+
  const base=baseRows;
  const poolRows=pool?.players||[],squad=effectiveSquad(base,poolRows).map(p=>({...p,minutes_review:poolRows.find(x=>Number(x.player_id)===Number(p.player_id))?.minutes_review})),squadById=new Map(squad.map(x=>[Number(x.player_id),x]));
+ const modelSquad=new Set([...modelIds,...(review.bench_order_ids||[]).map(Number)]);
+ const optimized=squad.some(p=>!modelSquad.has(Number(p.player_id)))?optimizeTransfers(review,squad):null;
+ if(optimized)review=optimized;
+ const ids=optimized?review.recommended_xi_ids:modelIds.map(substitute);
  const xi=ids.map(id=>squadById.get(id)).filter(Boolean),old=host.querySelector('[data-authoritative-pick-team]');
  // A model XI can contain a proposed transfer that the user has not selected. In that
  // case leave the client-side squad view authoritative instead of creating a 16-player
@@ -58,8 +84,8 @@ function render(latest,review,pool){
  const cap=squadById.get(capId)||review.captain||{},vc=squadById.get(vcId)||review.vice_captain||{},expMap=exposureMap(latest);
  const benchValue=bench.reduce((s,p)=>s+n(p?.price),0),bank=n(latest?.current_bank??latest?.me?.bank),reasonByPlayer=new Map((review?.selection_rationale||[]).map(r=>[String(r.player||'').trim().toLowerCase(),r]));
  old?.remove();
- const sec=document.createElement('section');sec.className='a99-card';sec.dataset.authoritativePickTeam='1';
- sec.innerHTML=`<div class="a99-head"><div><p class="eyebrow">${receipt?'PICK TEAM · CONFIRMED SQUAD':hasDraft?'PICK TEAM · WORKING DRAFT':'PICK TEAM · AUTHORITATIVE'}</p><h2>${esc(formation)} · GW${esc(review.next_gw||latest?.next_gw||'—')}</h2><p>${esc(cap.player||'—')} captain · ${esc(vc.player||'—')} vice</p></div><span>${receipt?'UPDATED SQUAD':hasDraft?'DRAFT XI':'MODEL XI'}</span></div>${hasDraft?'<div class="a99-transfer-context"><strong>Working transfer draft</strong><span>Your chosen incoming players inherit outgoing players\' squad slots. This is not a recalculated model XI.</span></div>':''}${transferContext(latest)}<div class="a99-pitch"><div class="a99-pitch-lines"></div>${row('GK',by.GKP,capId,vcId,expMap)}${row('DEF',by.DEF,capId,vcId,expMap)}${row('MID',by.MID,capId,vcId,expMap)}${row('FWD',by.FWD,capId,vcId,expMap)}</div><div class="a99-legend"><span>🛡 shield</span><span>• neutral</span><span>🎯 leverage</span><span>EO relative to your league</span></div><div class="a99-bench"><div class="a99-bench-head"><div><p class="a99-label">BENCH · TAP FOR WHY</p><small>Selection reasoning is layered into each player</small></div><span>£${benchValue.toFixed(1)}m bench · £${bank.toFixed(1)}m bank</span></div>${bench.map(p=>benchTile(p,reasonByPlayer.get(String(p?.player||'').trim().toLowerCase()))).join('')}</div><details class="a99-explain"><summary>Captaincy summary</summary><div class="a99-explain-body">${captainRationale(captainReview)}</div></details><details><summary>Why this is authoritative</summary><p>The calibrated model XI is the starting point. Working transfers replace outgoing players in their squad slots for a draft preview. Model reasoning remains provisional until recalculated.</p></details>`;
+ const sec=document.createElement('section');sec.className='a99-card';sec.dataset.authoritativePickTeam='1';sec.pickTeamReview=review;
+ sec.innerHTML=`<div class="a99-head"><div><p class="eyebrow">${receipt?'PICK TEAM · CONFIRMED SQUAD':hasDraft?'PICK TEAM · WORKING DRAFT':'PICK TEAM · AUTHORITATIVE'}</p><h2>${esc(formation)} · GW${esc(review.next_gw||latest?.next_gw||'—')}</h2><p>${esc(cap.player||'—')} captain · ${esc(vc.player||'—')} vice</p></div><span>${receipt?'UPDATED SQUAD':hasDraft?'DRAFT XI':'MODEL XI'}</span></div>${hasDraft&&!optimized?'<div class="a99-transfer-context"><strong>Working transfer draft</strong><span>Your chosen incoming players inherit outgoing players\' squad slots. This is not a recalculated model XI.</span></div>':''}${transferContext(latest)}<div class="a99-pitch"><div class="a99-pitch-lines"></div>${row('GK',by.GKP,capId,vcId,expMap)}${row('DEF',by.DEF,capId,vcId,expMap)}${row('MID',by.MID,capId,vcId,expMap)}${row('FWD',by.FWD,capId,vcId,expMap)}</div><div class="a99-legend"><span>🛡 shield</span><span>• neutral</span><span>🎯 leverage</span><span>EO relative to your league</span></div><div class="a99-bench"><div class="a99-bench-head"><div><p class="a99-label">BENCH · TAP FOR WHY</p><small>Selection reasoning is layered into each player</small></div><span>£${benchValue.toFixed(1)}m bench · £${bank.toFixed(1)}m bank</span></div>${bench.map(p=>benchTile(p,reasonByPlayer.get(String(p?.player||'').trim().toLowerCase()))).join('')}</div><details class="a99-explain"><summary>Captaincy summary</summary><div class="a99-explain-body">${captainRationale(captainReview)}</div></details><details><summary>Why this is authoritative</summary><p>${optimized?'The updated squad was ranked using calibrated gameweek projections across every legal formation.':'Selection uses the latest available gameweek model.'}</p></details>`;
  const mode=host.querySelector('[data-global-phase-strip]');if(mode)mode.insertAdjacentElement('afterend',sec);else host.prepend(sec);
  // Only suppress stale primary selection visuals. Complementary evidence survives.
  if(sec.isConnected&&sec.querySelectorAll('.a99-pitch-player').length===11){host.querySelectorAll('.pitch-panel,.pitch-bench-panel,.selection-rationale').forEach(el=>{if(!sec.contains(el))el.style.display='none'});host.querySelectorAll('.pitch-impact,.captain-rationale,[data-consolidation-group="gw-selection"]').forEach(el=>el.style.removeProperty('display'));}
