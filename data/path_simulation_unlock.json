@@ -1,6 +1,6 @@
 {
   "status": "SUCCESS",
-  "generated_at_utc": "2026-12-11T12:17:12.054736+00:00",
+  "generated_at_utc": "2026-12-12T06:05:29.971297+00:00",
   "engine_version": 7,
   "planner": "bounded same-deadline multi-transfer beam search + GW-specific shared-outcome Monte Carlo + live FT state + season calibration + shared captaincy + deadline-aware sampling + enabling-downgrade retention",
   "projection_model": "season-maturity calibrated + shared captaincy model",
@@ -12,12 +12,12 @@
     18
   ],
   "beam_width": 18,
-  "iterations": 1600,
+  "iterations": 2200,
   "iteration_policy": {
     "layer": "path",
-    "deadline_phase": "approaching",
-    "hours_to_deadline": 25.24,
-    "iterations": 1600,
+    "deadline_phase": "deadline_day",
+    "hours_to_deadline": 7.44,
+    "iterations": 2200,
     "policy": "lighter normal-week sampling; higher precision inside 72h/24h/6h of official FPL deadline"
   },
   "starting_free_transfers": 3,
@@ -133,8 +133,8 @@
       {
         "gw": 15,
         "action": "TRANSFER",
-        "route": "Henderson → Wirtz + Bogle → Muharemović",
-        "transfer_count": 2,
+        "route": "Henderson → Wirtz + Bogle → Muharemović + Tzolakis → Verbruggen",
+        "transfer_count": 3,
         "transfers": [
           {
             "route": "Henderson → Wirtz",
@@ -149,6 +149,13 @@
             "in_id": 334,
             "uplift": 4.36,
             "addresses_short_term_risk": false
+          },
+          {
+            "route": "Tzolakis → Verbruggen",
+            "out_id": 572,
+            "in_id": 109,
+            "uplift": 3.29,
+            "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
@@ -160,21 +167,14 @@
       {
         "gw": 16,
         "action": "TRANSFER",
-        "route": "N.Jackson → Evanilson + Tzolakis → Verbruggen",
-        "transfer_count": 2,
+        "route": "N.Jackson → Evanilson",
+        "transfer_count": 1,
         "transfers": [
           {
             "route": "N.Jackson → Evanilson",
             "out_id": 166,
             "in_id": 79,
             "uplift": 4.27,
-            "addresses_short_term_risk": false
-          },
-          {
-            "route": "Tzolakis → Verbruggen",
-            "out_id": 572,
-            "in_id": 109,
-            "uplift": 2.53,
             "addresses_short_term_risk": false
           }
         ],
@@ -187,22 +187,22 @@
       {
         "gw": 17,
         "action": "TRANSFER",
-        "route": "Cherki → Yates",
+        "route": "Cherki → George Hemmings",
         "transfer_count": 1,
         "transfers": [
           {
-            "route": "Cherki → Yates",
+            "route": "Cherki → George Hemmings",
             "out_id": 399,
-            "in_id": 489,
+            "in_id": 51,
             "uplift": 0.0,
             "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
         "out_id": 399,
-        "in_id": 489,
+        "in_id": 51,
         "enabler": true,
-        "bank_released": 3.2
+        "bank_released": 3.3
       },
       {
         "gw": 18,
@@ -214,7 +214,7 @@
             "route": "Gabriel → Ajer",
             "out_id": 4,
             "in_id": 87,
-            "uplift": -0.05,
+            "uplift": 0.01,
             "addresses_short_term_risk": false
           }
         ],
@@ -225,33 +225,33 @@
         "bank_released": 3.5
       }
     ],
-    "expected_points": 258.6,
-    "p10_points": 221.56,
-    "p90_points": 299.76,
-    "expected_rank_after_path": 1.46,
-    "prob_gain_league_place": 0.608,
+    "expected_points": 258.12,
+    "p10_points": 219.89,
+    "p90_points": 296.27,
+    "expected_rank_after_path": 1.43,
+    "prob_gain_league_place": 0.631,
     "prob_finish_ahead_each_rival": [
-      0.641,
-      0.909,
-      0.994,
+      0.658,
+      0.92,
+      0.997,
       1.0,
       1.0,
       1.0,
       1.0,
       1.0
     ],
-    "next_gw_expected_points": 61.96,
-    "next_two_gw_expected_points": 130.29,
+    "next_gw_expected_points": 62.34,
+    "next_two_gw_expected_points": 130.84,
     "ending_bank": 7.4,
     "ending_free_transfers": 1,
     "first_transfer_incoming_starts": true,
-    "first_deadline_transfer_count": 2,
-    "utility_score": 257.226,
+    "first_deadline_transfer_count": 3,
+    "utility_score": 256.755,
     "contains_enabler": true,
     "unlock_sequence": {
       "enabler_gw": 17,
-      "enabler_route": "Cherki → Yates",
-      "bank_released": 3.2,
+      "enabler_route": "Cherki → George Hemmings",
+      "bank_released": 3.3,
       "follow_up_gw": 18,
       "follow_up_route": "Gabriel → Ajer",
       "completed_unlock": true
@@ -263,8 +263,8 @@
         {
           "gw": 15,
           "action": "TRANSFER",
-          "route": "Henderson → Wirtz + Bogle → Muharemović",
-          "transfer_count": 2,
+          "route": "Henderson → Wirtz + Bogle → Muharemović + Tzolakis → Verbruggen",
+          "transfer_count": 3,
           "transfers": [
             {
               "route": "Henderson → Wirtz",
@@ -279,6 +279,13 @@
               "in_id": 334,
               "uplift": 4.36,
               "addresses_short_term_risk": false
+            },
+            {
+              "route": "Tzolakis → Verbruggen",
+              "out_id": 572,
+              "in_id": 109,
+              "uplift": 3.29,
+              "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
@@ -290,8 +297,8 @@
         {
           "gw": 16,
           "action": "TRANSFER",
-          "route": "N.Jackson → Evanilson + Tzolakis → Verbruggen",
-          "transfer_count": 2,
+          "route": "N.Jackson → Evanilson",
+          "transfer_count": 1,
           "transfers": [
             {
               "route": "N.Jackson → Evanilson",
@@ -299,13 +306,6 @@
               "in_id": 79,
               "uplift": 4.27,
               "addresses_short_term_risk": false
-            },
-            {
-              "route": "Tzolakis → Verbruggen",
-              "out_id": 572,
-              "in_id": 109,
-              "uplift": 2.53,
-              "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
@@ -317,149 +317,20 @@
         {
           "gw": 17,
           "action": "TRANSFER",
-          "route": "Cherki → Yates",
+          "route": "Cherki → George Hemmings",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Cherki → Yates",
+              "route": "Cherki → George Hemmings",
               "out_id": 399,
-              "in_id": 489,
+              "in_id": 51,
               "uplift": 0.0,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 399,
-          "in_id": 489,
-          "enabler": true,
-          "bank_released": 3.2
-        },
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "Gabriel → Ajer",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Ajer",
-              "out_id": 4,
-              "in_id": 87,
-              "uplift": -0.05,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 87,
-          "enabler": true,
-          "bank_released": 3.5
-        }
-      ],
-      "expected_points": 258.6,
-      "p10_points": 221.56,
-      "p90_points": 299.76,
-      "expected_rank_after_path": 1.46,
-      "prob_gain_league_place": 0.608,
-      "prob_finish_ahead_each_rival": [
-        0.641,
-        0.909,
-        0.994,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 61.96,
-      "next_two_gw_expected_points": 130.29,
-      "ending_bank": 7.4,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 2,
-      "utility_score": 257.226,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 17,
-        "enabler_route": "Cherki → Yates",
-        "bank_released": 3.2,
-        "follow_up_gw": 18,
-        "follow_up_route": "Gabriel → Ajer",
-        "completed_unlock": true
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 15,
-          "action": "TRANSFER",
-          "route": "Hughes → Wirtz",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Hughes → Wirtz",
-              "out_id": 212,
-              "in_id": 366,
-              "uplift": 7.45,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 212,
-          "in_id": 366,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 16,
-          "action": "TRANSFER",
-          "route": "N.Jackson → Evanilson + Bogle → Muharemović + Tzolakis → Verbruggen",
-          "transfer_count": 3,
-          "transfers": [
-            {
-              "route": "N.Jackson → Evanilson",
-              "out_id": 166,
-              "in_id": 79,
-              "uplift": 4.33,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Bogle → Muharemović",
-              "out_id": 330,
-              "in_id": 334,
-              "uplift": 4.16,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Tzolakis → Verbruggen",
-              "out_id": 572,
-              "in_id": 109,
-              "uplift": 2.53,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 166,
-          "in_id": 79,
-          "enabler": false,
-          "bank_released": 0.3
-        },
-        {
-          "gw": 17,
-          "action": "TRANSFER",
-          "route": "Cherki → Hughes",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Cherki → Hughes",
-              "out_id": 399,
-              "in_id": 212,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 399,
-          "in_id": 212,
+          "in_id": 51,
           "enabler": true,
           "bank_released": 3.3
         },
@@ -473,7 +344,7 @@
               "route": "Gabriel → Ajer",
               "out_id": 4,
               "in_id": 87,
-              "uplift": -0.05,
+              "uplift": 0.01,
               "addresses_short_term_risk": false
             }
           ],
@@ -484,33 +355,162 @@
           "bank_released": 3.5
         }
       ],
-      "expected_points": 258.5,
-      "p10_points": 221.52,
-      "p90_points": 299.32,
-      "expected_rank_after_path": 1.45,
-      "prob_gain_league_place": 0.613,
+      "expected_points": 258.12,
+      "p10_points": 219.89,
+      "p90_points": 296.27,
+      "expected_rank_after_path": 1.43,
+      "prob_gain_league_place": 0.631,
       "prob_finish_ahead_each_rival": [
-        0.647,
-        0.911,
-        0.993,
+        0.658,
+        0.92,
+        0.997,
         1.0,
         1.0,
         1.0,
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 61.82,
-      "next_two_gw_expected_points": 130.16,
-      "ending_bank": 6.8,
+      "next_gw_expected_points": 62.34,
+      "next_two_gw_expected_points": 130.84,
+      "ending_bank": 7.4,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 257.166,
+      "first_deadline_transfer_count": 3,
+      "utility_score": 256.755,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 17,
-        "enabler_route": "Cherki → Hughes",
+        "enabler_route": "Cherki → George Hemmings",
         "bank_released": 3.3,
+        "follow_up_gw": 18,
+        "follow_up_route": "Gabriel → Ajer",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 15,
+          "action": "TRANSFER",
+          "route": "Cherki → Wirtz + Bogle → Muharemović + Tzolakis → Verbruggen",
+          "transfer_count": 3,
+          "transfers": [
+            {
+              "route": "Cherki → Wirtz",
+              "out_id": 399,
+              "in_id": 366,
+              "uplift": 7.45,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Bogle → Muharemović",
+              "out_id": 330,
+              "in_id": 334,
+              "uplift": 4.36,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Tzolakis → Verbruggen",
+              "out_id": 572,
+              "in_id": 109,
+              "uplift": 3.29,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 399,
+          "in_id": 366,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 16,
+          "action": "TRANSFER",
+          "route": "N.Jackson → Evanilson",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "N.Jackson → Evanilson",
+              "out_id": 166,
+              "in_id": 79,
+              "uplift": 4.27,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 166,
+          "in_id": 79,
+          "enabler": false,
+          "bank_released": 0.3
+        },
+        {
+          "gw": 17,
+          "action": "TRANSFER",
+          "route": "Isak → Barry",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Isak → Barry",
+              "out_id": 379,
+              "in_id": 249,
+              "uplift": -0.21,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 379,
+          "in_id": 249,
+          "enabler": true,
+          "bank_released": 3.5
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Gabriel → Ajer",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Ajer",
+              "out_id": 4,
+              "in_id": 87,
+              "uplift": 0.01,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 87,
+          "enabler": true,
+          "bank_released": 3.5
+        }
+      ],
+      "expected_points": 257.91,
+      "p10_points": 219.78,
+      "p90_points": 297.42,
+      "expected_rank_after_path": 1.44,
+      "prob_gain_league_place": 0.623,
+      "prob_finish_ahead_each_rival": [
+        0.65,
+        0.917,
+        0.996,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 62.34,
+      "next_two_gw_expected_points": 130.84,
+      "ending_bank": 10.2,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 3,
+      "utility_score": 256.494,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 17,
+        "enabler_route": "Isak → Barry",
+        "bank_released": 3.5,
         "follow_up_gw": 18,
         "follow_up_route": "Gabriel → Ajer",
         "completed_unlock": true
@@ -575,22 +575,22 @@
         {
           "gw": 17,
           "action": "TRANSFER",
-          "route": "Cherki → Yates",
+          "route": "Cherki → George Hemmings",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Cherki → Yates",
+              "route": "Cherki → George Hemmings",
               "out_id": 399,
-              "in_id": 489,
+              "in_id": 51,
               "uplift": 0.0,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 399,
-          "in_id": 489,
+          "in_id": 51,
           "enabler": true,
-          "bank_released": 3.2
+          "bank_released": 3.3
         },
         {
           "gw": 18,
@@ -602,7 +602,7 @@
               "route": "Gabriel → Ajer",
               "out_id": 4,
               "in_id": 87,
-              "uplift": -0.05,
+              "uplift": 0.01,
               "addresses_short_term_risk": false
             }
           ],
@@ -613,15 +613,15 @@
           "bank_released": 3.5
         }
       ],
-      "expected_points": 258.7,
-      "p10_points": 220.99,
-      "p90_points": 299.07,
+      "expected_points": 257.67,
+      "p10_points": 221.39,
+      "p90_points": 298.06,
       "expected_rank_after_path": 1.49,
-      "prob_gain_league_place": 0.601,
+      "prob_gain_league_place": 0.595,
       "prob_finish_ahead_each_rival": [
-        0.632,
-        0.887,
-        0.991,
+        0.624,
+        0.888,
+        0.995,
         1.0,
         1.0,
         1.0,
@@ -629,17 +629,17 @@
         1.0
       ],
       "next_gw_expected_points": 61.96,
-      "next_two_gw_expected_points": 130.07,
-      "ending_bank": 7.0,
+      "next_two_gw_expected_points": 130.1,
+      "ending_bank": 7.1,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": true,
       "first_deadline_transfer_count": 2,
-      "utility_score": 257.079,
+      "utility_score": 256.2,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 17,
-        "enabler_route": "Cherki → Yates",
-        "bank_released": 3.2,
+        "enabler_route": "Cherki → George Hemmings",
+        "bank_released": 3.3,
         "follow_up_gw": 18,
         "follow_up_route": "Gabriel → Ajer",
         "completed_unlock": true
@@ -650,394 +650,7 @@
         {
           "gw": 15,
           "action": "TRANSFER",
-          "route": "Henderson → Wirtz",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Henderson → Wirtz",
-              "out_id": 101,
-              "in_id": 366,
-              "uplift": 7.45,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 101,
-          "in_id": 366,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 16,
-          "action": "TRANSFER",
-          "route": "N.Jackson → Evanilson + Van Hecke → Muharemović + Tzolakis → Verbruggen",
-          "transfer_count": 3,
-          "transfers": [
-            {
-              "route": "N.Jackson → Evanilson",
-              "out_id": 166,
-              "in_id": 79,
-              "uplift": 4.33,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Van Hecke → Muharemović",
-              "out_id": 112,
-              "in_id": 334,
-              "uplift": 3.8,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Tzolakis → Verbruggen",
-              "out_id": 572,
-              "in_id": 109,
-              "uplift": 2.53,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 166,
-          "in_id": 79,
-          "enabler": false,
-          "bank_released": 0.3
-        },
-        {
-          "gw": 17,
-          "action": "TRANSFER",
-          "route": "Cherki → Yates",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Cherki → Yates",
-              "out_id": 399,
-              "in_id": 489,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 399,
-          "in_id": 489,
-          "enabler": true,
-          "bank_released": 3.2
-        },
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "Gabriel → Ajer",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Ajer",
-              "out_id": 4,
-              "in_id": 87,
-              "uplift": -0.05,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 87,
-          "enabler": true,
-          "bank_released": 3.5
-        }
-      ],
-      "expected_points": 258.09,
-      "p10_points": 221.34,
-      "p90_points": 298.92,
-      "expected_rank_after_path": 1.48,
-      "prob_gain_league_place": 0.595,
-      "prob_finish_ahead_each_rival": [
-        0.626,
-        0.897,
-        0.994,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 61.82,
-      "next_two_gw_expected_points": 130.41,
-      "ending_bank": 7.9,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 256.614,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 17,
-        "enabler_route": "Cherki → Yates",
-        "bank_released": 3.2,
-        "follow_up_gw": 18,
-        "follow_up_route": "Gabriel → Ajer",
-        "completed_unlock": true
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 15,
-          "action": "TRANSFER",
-          "route": "Henderson → Wirtz + Cherki → Barnes",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Henderson → Wirtz",
-              "out_id": 101,
-              "in_id": 366,
-              "uplift": 7.45,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Cherki → Barnes",
-              "out_id": 399,
-              "in_id": 453,
-              "uplift": 4.08,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 101,
-          "in_id": 366,
-          "enabler": false,
-          "bank_released": 1.1
-        },
-        {
-          "gw": 16,
-          "action": "TRANSFER",
-          "route": "N.Jackson → Evanilson + Van Hecke → Muharemović",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "N.Jackson → Evanilson",
-              "out_id": 166,
-              "in_id": 79,
-              "uplift": 4.19,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Van Hecke → Muharemović",
-              "out_id": 112,
-              "in_id": 334,
-              "uplift": 3.26,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 166,
-          "in_id": 79,
-          "enabler": false,
-          "bank_released": 0.3
-        },
-        {
-          "gw": 17,
-          "action": "TRANSFER",
-          "route": "Isak → Barry",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Isak → Barry",
-              "out_id": 379,
-              "in_id": 249,
-              "uplift": -0.47,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 379,
-          "in_id": 249,
-          "enabler": true,
-          "bank_released": 3.5
-        },
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "Gabriel → Ajer",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Ajer",
-              "out_id": 4,
-              "in_id": 87,
-              "uplift": -0.05,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 87,
-          "enabler": true,
-          "bank_released": 3.5
-        }
-      ],
-      "expected_points": 258.07,
-      "p10_points": 221.21,
-      "p90_points": 298.29,
-      "expected_rank_after_path": 1.49,
-      "prob_gain_league_place": 0.587,
-      "prob_finish_ahead_each_rival": [
-        0.613,
-        0.904,
-        0.989,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 63.08,
-      "next_two_gw_expected_points": 130.13,
-      "ending_bank": 9.5,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 2,
-      "utility_score": 256.53,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 17,
-        "enabler_route": "Isak → Barry",
-        "bank_released": 3.5,
-        "follow_up_gw": 18,
-        "follow_up_route": "Gabriel → Ajer",
-        "completed_unlock": true
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 15,
-          "action": "TRANSFER",
-          "route": "Henderson → Wirtz + Bogle → Muharemović + Cherki → Barnes",
-          "transfer_count": 3,
-          "transfers": [
-            {
-              "route": "Henderson → Wirtz",
-              "out_id": 101,
-              "in_id": 366,
-              "uplift": 7.45,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Bogle → Muharemović",
-              "out_id": 330,
-              "in_id": 334,
-              "uplift": 4.36,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Cherki → Barnes",
-              "out_id": 399,
-              "in_id": 453,
-              "uplift": 3.37,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 101,
-          "in_id": 366,
-          "enabler": false,
-          "bank_released": 1.1
-        },
-        {
-          "gw": 16,
-          "action": "TRANSFER",
-          "route": "N.Jackson → Evanilson",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "N.Jackson → Evanilson",
-              "out_id": 166,
-              "in_id": 79,
-              "uplift": 3.81,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 166,
-          "in_id": 79,
-          "enabler": false,
-          "bank_released": 0.3
-        },
-        {
-          "gw": 17,
-          "action": "TRANSFER",
-          "route": "Isak → Barry",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Isak → Barry",
-              "out_id": 379,
-              "in_id": 249,
-              "uplift": -0.47,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 379,
-          "in_id": 249,
-          "enabler": true,
-          "bank_released": 3.5
-        },
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "Gabriel → Ajer",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Ajer",
-              "out_id": 4,
-              "in_id": 87,
-              "uplift": -0.05,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 87,
-          "enabler": true,
-          "bank_released": 3.5
-        }
-      ],
-      "expected_points": 258.07,
-      "p10_points": 221.21,
-      "p90_points": 298.29,
-      "expected_rank_after_path": 1.49,
-      "prob_gain_league_place": 0.587,
-      "prob_finish_ahead_each_rival": [
-        0.613,
-        0.904,
-        0.989,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 63.08,
-      "next_two_gw_expected_points": 130.13,
-      "ending_bank": 9.0,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": false,
-      "first_deadline_transfer_count": 3,
-      "utility_score": 256.53,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 17,
-        "enabler_route": "Isak → Barry",
-        "bank_released": 3.5,
-        "follow_up_gw": 18,
-        "follow_up_route": "Gabriel → Ajer",
-        "completed_unlock": true
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 15,
-          "action": "TRANSFER",
-          "route": "Cherki → Wirtz + Hughes → Barnes",
+          "route": "Cherki → Wirtz + Bogle → Muharemović",
           "transfer_count": 2,
           "transfers": [
             {
@@ -1048,10 +661,10 @@
               "addresses_short_term_risk": false
             },
             {
-              "route": "Hughes → Barnes",
-              "out_id": 212,
-              "in_id": 453,
-              "uplift": 4.08,
+              "route": "Bogle → Muharemović",
+              "out_id": 330,
+              "in_id": 334,
+              "uplift": 4.36,
               "addresses_short_term_risk": false
             }
           ],
@@ -1064,21 +677,21 @@
         {
           "gw": 16,
           "action": "TRANSFER",
-          "route": "N.Jackson → Evanilson + Van Hecke → Muharemović",
+          "route": "N.Jackson → Evanilson + Dubravka → Verbruggen",
           "transfer_count": 2,
           "transfers": [
             {
               "route": "N.Jackson → Evanilson",
               "out_id": 166,
               "in_id": 79,
-              "uplift": 4.19,
+              "uplift": 4.27,
               "addresses_short_term_risk": false
             },
             {
-              "route": "Van Hecke → Muharemović",
-              "out_id": 112,
-              "in_id": 334,
-              "uplift": 3.26,
+              "route": "Dubravka → Verbruggen",
+              "out_id": 497,
+              "in_id": 109,
+              "uplift": 2.91,
               "addresses_short_term_risk": false
             }
           ],
@@ -1098,7 +711,7 @@
               "route": "Isak → Barry",
               "out_id": 379,
               "in_id": 249,
-              "uplift": -0.47,
+              "uplift": -0.21,
               "addresses_short_term_risk": false
             }
           ],
@@ -1118,7 +731,7 @@
               "route": "Gabriel → Ajer",
               "out_id": 4,
               "in_id": 87,
-              "uplift": -0.05,
+              "uplift": 0.01,
               "addresses_short_term_risk": false
             }
           ],
@@ -1129,28 +742,28 @@
           "bank_released": 3.5
         }
       ],
-      "expected_points": 258.07,
-      "p10_points": 221.21,
-      "p90_points": 298.29,
-      "expected_rank_after_path": 1.49,
-      "prob_gain_league_place": 0.587,
+      "expected_points": 257.34,
+      "p10_points": 219.57,
+      "p90_points": 297.21,
+      "expected_rank_after_path": 1.47,
+      "prob_gain_league_place": 0.604,
       "prob_finish_ahead_each_rival": [
-        0.613,
-        0.904,
-        0.989,
+        0.631,
+        0.909,
+        0.995,
         1.0,
         1.0,
         1.0,
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 63.08,
-      "next_two_gw_expected_points": 130.13,
-      "ending_bank": 8.8,
+      "next_gw_expected_points": 61.96,
+      "next_two_gw_expected_points": 130.46,
+      "ending_bank": 9.4,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": true,
       "first_deadline_transfer_count": 2,
-      "utility_score": 256.53,
+      "utility_score": 255.837,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 17,
@@ -1227,7 +840,7 @@
               "route": "Isak → Barry",
               "out_id": 379,
               "in_id": 249,
-              "uplift": -0.47,
+              "uplift": -0.21,
               "addresses_short_term_risk": false
             }
           ],
@@ -1247,7 +860,7 @@
               "route": "Gabriel → Ajer",
               "out_id": 4,
               "in_id": 87,
-              "uplift": -0.05,
+              "uplift": 0.01,
               "addresses_short_term_risk": false
             }
           ],
@@ -1258,15 +871,15 @@
           "bank_released": 3.5
         }
       ],
-      "expected_points": 258.05,
-      "p10_points": 220.76,
-      "p90_points": 297.98,
-      "expected_rank_after_path": 1.51,
-      "prob_gain_league_place": 0.589,
+      "expected_points": 257.46,
+      "p10_points": 220.34,
+      "p90_points": 297.1,
+      "expected_rank_after_path": 1.52,
+      "prob_gain_league_place": 0.58,
       "prob_finish_ahead_each_rival": [
-        0.618,
-        0.886,
-        0.989,
+        0.611,
+        0.878,
+        0.994,
         1.0,
         1.0,
         1.0,
@@ -1274,12 +887,12 @@
         1.0
       ],
       "next_gw_expected_points": 61.96,
-      "next_two_gw_expected_points": 130.07,
+      "next_two_gw_expected_points": 130.1,
       "ending_bank": 9.9,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": true,
       "first_deadline_transfer_count": 2,
-      "utility_score": 256.394,
+      "utility_score": 255.769,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 17,
@@ -1295,19 +908,19 @@
         {
           "gw": 15,
           "action": "TRANSFER",
-          "route": "Hughes → Wirtz",
+          "route": "Henderson → Wirtz",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Hughes → Wirtz",
-              "out_id": 212,
+              "route": "Henderson → Wirtz",
+              "out_id": 101,
               "in_id": 366,
               "uplift": 7.45,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 212,
+          "out_id": 101,
           "in_id": 366,
           "enabler": false,
           "bank_released": 0.0
@@ -1315,28 +928,28 @@
         {
           "gw": 16,
           "action": "TRANSFER",
-          "route": "N.Jackson → Evanilson + Bogle → Muharemović + Van Hecke → Ajer",
+          "route": "N.Jackson → Evanilson + Van Hecke → Muharemović + Tzolakis → Verbruggen",
           "transfer_count": 3,
           "transfers": [
             {
               "route": "N.Jackson → Evanilson",
               "out_id": 166,
               "in_id": 79,
-              "uplift": 4.33,
+              "uplift": 4.34,
               "addresses_short_term_risk": false
             },
             {
-              "route": "Bogle → Muharemović",
-              "out_id": 330,
-              "in_id": 334,
-              "uplift": 4.16,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Van Hecke → Ajer",
+              "route": "Van Hecke → Muharemović",
               "out_id": 112,
-              "in_id": 87,
-              "uplift": 2.35,
+              "in_id": 334,
+              "uplift": 3.8,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Tzolakis → Verbruggen",
+              "out_id": 572,
+              "in_id": 109,
+              "uplift": 2.91,
               "addresses_short_term_risk": false
             }
           ],
@@ -1344,57 +957,444 @@
           "out_id": 166,
           "in_id": 79,
           "enabler": false,
-          "bank_released": 0.9
+          "bank_released": 0.3
         },
         {
           "gw": 17,
           "action": "TRANSFER",
-          "route": "Cherki → Hughes",
+          "route": "Cherki → George Hemmings",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Cherki → Hughes",
+              "route": "Cherki → George Hemmings",
               "out_id": 399,
-              "in_id": 212,
+              "in_id": 51,
               "uplift": 0.0,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 399,
-          "in_id": 212,
+          "in_id": 51,
           "enabler": true,
           "bank_released": 3.3
         },
         {
           "gw": 18,
           "action": "TRANSFER",
-          "route": "Gabriel → Mendy",
+          "route": "Gabriel → Ajer",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Gabriel → Mendy",
+              "route": "Gabriel → Ajer",
               "out_id": 4,
-              "in_id": 586,
-              "uplift": -0.17,
+              "in_id": 87,
+              "uplift": 0.01,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 4,
-          "in_id": 586,
+          "in_id": 87,
           "enabler": true,
-          "bank_released": 4.0
+          "bank_released": 3.5
         }
       ],
-      "expected_points": 257.85,
-      "p10_points": 220.66,
-      "p90_points": 297.71,
-      "expected_rank_after_path": 1.51,
-      "prob_gain_league_place": 0.586,
+      "expected_points": 257.2,
+      "p10_points": 219.69,
+      "p90_points": 297.31,
+      "expected_rank_after_path": 1.48,
+      "prob_gain_league_place": 0.593,
       "prob_finish_ahead_each_rival": [
-        0.619,
-        0.88,
+        0.628,
+        0.9,
+        0.995,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 61.83,
+      "next_two_gw_expected_points": 130.58,
+      "ending_bank": 7.9,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 255.664,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 17,
+        "enabler_route": "Cherki → George Hemmings",
+        "bank_released": 3.3,
+        "follow_up_gw": 18,
+        "follow_up_route": "Gabriel → Ajer",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 15,
+          "action": "TRANSFER",
+          "route": "Henderson → Wirtz",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Henderson → Wirtz",
+              "out_id": 101,
+              "in_id": 366,
+              "uplift": 7.45,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 101,
+          "in_id": 366,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 16,
+          "action": "TRANSFER",
+          "route": "N.Jackson → Evanilson + Van Hecke → Muharemović + Dubravka → Verbruggen",
+          "transfer_count": 3,
+          "transfers": [
+            {
+              "route": "N.Jackson → Evanilson",
+              "out_id": 166,
+              "in_id": 79,
+              "uplift": 4.34,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Van Hecke → Muharemović",
+              "out_id": 112,
+              "in_id": 334,
+              "uplift": 3.8,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Dubravka → Verbruggen",
+              "out_id": 497,
+              "in_id": 109,
+              "uplift": 2.91,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 166,
+          "in_id": 79,
+          "enabler": false,
+          "bank_released": 0.3
+        },
+        {
+          "gw": 17,
+          "action": "TRANSFER",
+          "route": "Cherki → George Hemmings",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Cherki → George Hemmings",
+              "out_id": 399,
+              "in_id": 51,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 399,
+          "in_id": 51,
+          "enabler": true,
+          "bank_released": 3.3
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Gabriel → Ajer",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Ajer",
+              "out_id": 4,
+              "in_id": 87,
+              "uplift": 0.01,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 87,
+          "enabler": true,
+          "bank_released": 3.5
+        }
+      ],
+      "expected_points": 257.2,
+      "p10_points": 219.69,
+      "p90_points": 297.31,
+      "expected_rank_after_path": 1.48,
+      "prob_gain_league_place": 0.593,
+      "prob_finish_ahead_each_rival": [
+        0.628,
+        0.9,
+        0.995,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 61.83,
+      "next_two_gw_expected_points": 130.58,
+      "ending_bank": 7.1,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 255.664,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 17,
+        "enabler_route": "Cherki → George Hemmings",
+        "bank_released": 3.3,
+        "follow_up_gw": 18,
+        "follow_up_route": "Gabriel → Ajer",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 15,
+          "action": "TRANSFER",
+          "route": "Cherki → Wirtz",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Cherki → Wirtz",
+              "out_id": 399,
+              "in_id": 366,
+              "uplift": 7.45,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 399,
+          "in_id": 366,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 16,
+          "action": "TRANSFER",
+          "route": "N.Jackson → Evanilson + Van Hecke → Muharemović + Tzolakis → Verbruggen",
+          "transfer_count": 3,
+          "transfers": [
+            {
+              "route": "N.Jackson → Evanilson",
+              "out_id": 166,
+              "in_id": 79,
+              "uplift": 4.34,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Van Hecke → Muharemović",
+              "out_id": 112,
+              "in_id": 334,
+              "uplift": 3.8,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Tzolakis → Verbruggen",
+              "out_id": 572,
+              "in_id": 109,
+              "uplift": 2.91,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 166,
+          "in_id": 79,
+          "enabler": false,
+          "bank_released": 0.3
+        },
+        {
+          "gw": 17,
+          "action": "TRANSFER",
+          "route": "Isak → Barry",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Isak → Barry",
+              "out_id": 379,
+              "in_id": 249,
+              "uplift": -0.21,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 379,
+          "in_id": 249,
+          "enabler": true,
+          "bank_released": 3.5
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Gabriel → Ajer",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Ajer",
+              "out_id": 4,
+              "in_id": 87,
+              "uplift": 0.01,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 87,
+          "enabler": true,
+          "bank_released": 3.5
+        }
+      ],
+      "expected_points": 256.99,
+      "p10_points": 219.26,
+      "p90_points": 296.6,
+      "expected_rank_after_path": 1.49,
+      "prob_gain_league_place": 0.593,
+      "prob_finish_ahead_each_rival": [
+        0.621,
+        0.899,
+        0.994,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 61.83,
+      "next_two_gw_expected_points": 130.58,
+      "ending_bank": 10.7,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 255.377,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 17,
+        "enabler_route": "Isak → Barry",
+        "bank_released": 3.5,
+        "follow_up_gw": 18,
+        "follow_up_route": "Gabriel → Ajer",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 15,
+          "action": "TRANSFER",
+          "route": "Henderson → Wirtz + Cherki → Barnes",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Henderson → Wirtz",
+              "out_id": 101,
+              "in_id": 366,
+              "uplift": 7.45,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Cherki → Barnes",
+              "out_id": 399,
+              "in_id": 453,
+              "uplift": 4.09,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 101,
+          "in_id": 366,
+          "enabler": false,
+          "bank_released": 1.1
+        },
+        {
+          "gw": 16,
+          "action": "TRANSFER",
+          "route": "N.Jackson → Evanilson + Van Hecke → Muharemović",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "N.Jackson → Evanilson",
+              "out_id": 166,
+              "in_id": 79,
+              "uplift": 4.19,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Van Hecke → Muharemović",
+              "out_id": 112,
+              "in_id": 334,
+              "uplift": 3.27,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 166,
+          "in_id": 79,
+          "enabler": false,
+          "bank_released": 0.3
+        },
+        {
+          "gw": 17,
+          "action": "TRANSFER",
+          "route": "Isak → Barry",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Isak → Barry",
+              "out_id": 379,
+              "in_id": 249,
+              "uplift": -0.21,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 379,
+          "in_id": 249,
+          "enabler": true,
+          "bank_released": 3.5
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Gabriel → Ajer",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Ajer",
+              "out_id": 4,
+              "in_id": 87,
+              "uplift": 0.01,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 87,
+          "enabler": true,
+          "bank_released": 3.5
+        }
+      ],
+      "expected_points": 256.98,
+      "p10_points": 220.03,
+      "p90_points": 297.42,
+      "expected_rank_after_path": 1.51,
+      "prob_gain_league_place": 0.584,
+      "prob_finish_ahead_each_rival": [
+        0.609,
+        0.894,
         0.991,
         1.0,
         1.0,
@@ -1402,20 +1402,20 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 61.82,
-      "next_two_gw_expected_points": 129.17,
-      "ending_bank": 8.1,
+      "next_gw_expected_points": 63.08,
+      "next_two_gw_expected_points": 130.16,
+      "ending_bank": 9.5,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 256.19,
+      "first_deadline_transfer_count": 2,
+      "utility_score": 255.359,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 17,
-        "enabler_route": "Cherki → Hughes",
-        "bank_released": 3.3,
+        "enabler_route": "Isak → Barry",
+        "bank_released": 3.5,
         "follow_up_gw": 18,
-        "follow_up_route": "Gabriel → Mendy",
+        "follow_up_route": "Gabriel → Ajer",
         "completed_unlock": true
       }
     },
@@ -1469,14 +1469,14 @@
               "route": "Van Hecke → Ajer",
               "out_id": 112,
               "in_id": 87,
-              "uplift": 1.69,
+              "uplift": 1.81,
               "addresses_short_term_risk": false
             },
             {
               "route": "Tzolakis → Verbruggen",
               "out_id": 572,
               "in_id": 109,
-              "uplift": 0.6,
+              "uplift": 0.84,
               "addresses_short_term_risk": false
             }
           ],
@@ -1489,33 +1489,33 @@
         {
           "gw": 18,
           "action": "TRANSFER",
-          "route": "Cherki → Yates",
+          "route": "Cherki → George Hemmings",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Cherki → Yates",
+              "route": "Cherki → George Hemmings",
               "out_id": 399,
-              "in_id": 489,
+              "in_id": 51,
               "uplift": 0.0,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 399,
-          "in_id": 489,
+          "in_id": 51,
           "enabler": true,
-          "bank_released": 3.2
+          "bank_released": 3.3
         }
       ],
-      "expected_points": 255.67,
-      "p10_points": 220.03,
-      "p90_points": 295.55,
-      "expected_rank_after_path": 1.53,
-      "prob_gain_league_place": 0.558,
+      "expected_points": 254.7,
+      "p10_points": 217.44,
+      "p90_points": 294.14,
+      "expected_rank_after_path": 1.54,
+      "prob_gain_league_place": 0.551,
       "prob_finish_ahead_each_rival": [
-        0.59,
-        0.886,
-        0.989,
+        0.588,
+        0.88,
+        0.995,
         1.0,
         1.0,
         1.0,
@@ -1523,17 +1523,17 @@
         1.0
       ],
       "next_gw_expected_points": 59.7,
-      "next_two_gw_expected_points": 126.1,
+      "next_two_gw_expected_points": 126.13,
       "ending_bank": 4.7,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 254.073,
+      "utility_score": 252.884,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 18,
-        "enabler_route": "Cherki → Yates",
-        "bank_released": 3.2,
+        "enabler_route": "Cherki → George Hemmings",
+        "bank_released": 3.3,
         "follow_up_gw": null,
         "follow_up_route": null,
         "completed_unlock": false
@@ -1589,14 +1589,14 @@
               "route": "Van Hecke → Ajer",
               "out_id": 112,
               "in_id": 87,
-              "uplift": 1.69,
+              "uplift": 1.81,
               "addresses_short_term_risk": false
             },
             {
               "route": "Dubravka → Verbruggen",
               "out_id": 497,
               "in_id": 109,
-              "uplift": 0.6,
+              "uplift": 0.84,
               "addresses_short_term_risk": false
             }
           ],
@@ -1609,33 +1609,33 @@
         {
           "gw": 18,
           "action": "TRANSFER",
-          "route": "Cherki → Yates",
+          "route": "Cherki → George Hemmings",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Cherki → Yates",
+              "route": "Cherki → George Hemmings",
               "out_id": 399,
-              "in_id": 489,
+              "in_id": 51,
               "uplift": 0.0,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 399,
-          "in_id": 489,
+          "in_id": 51,
           "enabler": true,
-          "bank_released": 3.2
+          "bank_released": 3.3
         }
       ],
-      "expected_points": 255.67,
-      "p10_points": 220.03,
-      "p90_points": 295.55,
-      "expected_rank_after_path": 1.53,
-      "prob_gain_league_place": 0.558,
+      "expected_points": 254.7,
+      "p10_points": 217.44,
+      "p90_points": 294.14,
+      "expected_rank_after_path": 1.54,
+      "prob_gain_league_place": 0.551,
       "prob_finish_ahead_each_rival": [
-        0.59,
-        0.886,
-        0.989,
+        0.588,
+        0.88,
+        0.995,
         1.0,
         1.0,
         1.0,
@@ -1643,17 +1643,17 @@
         1.0
       ],
       "next_gw_expected_points": 59.7,
-      "next_two_gw_expected_points": 126.1,
+      "next_two_gw_expected_points": 126.13,
       "ending_bank": 3.9,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 254.073,
+      "utility_score": 252.884,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 18,
-        "enabler_route": "Cherki → Yates",
-        "bank_released": 3.2,
+        "enabler_route": "Cherki → George Hemmings",
+        "bank_released": 3.3,
         "follow_up_gw": null,
         "follow_up_route": null,
         "completed_unlock": false
@@ -1716,7 +1716,7 @@
               "route": "Tzolakis → Verbruggen",
               "out_id": 572,
               "in_id": 109,
-              "uplift": 0.6,
+              "uplift": 0.84,
               "addresses_short_term_risk": false
             }
           ],
@@ -1729,33 +1729,33 @@
         {
           "gw": 18,
           "action": "TRANSFER",
-          "route": "Cherki → Yates",
+          "route": "Gabriel → Ajer",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Cherki → Yates",
-              "out_id": 399,
-              "in_id": 489,
-              "uplift": 0.0,
+              "route": "Gabriel → Ajer",
+              "out_id": 4,
+              "in_id": 87,
+              "uplift": 0.01,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 399,
-          "in_id": 489,
+          "out_id": 4,
+          "in_id": 87,
           "enabler": true,
-          "bank_released": 3.2
+          "bank_released": 3.5
         }
       ],
-      "expected_points": 255.57,
-      "p10_points": 218.34,
-      "p90_points": 295.3,
+      "expected_points": 254.6,
+      "p10_points": 217.54,
+      "p90_points": 294.08,
       "expected_rank_after_path": 1.55,
-      "prob_gain_league_place": 0.546,
+      "prob_gain_league_place": 0.55,
       "prob_finish_ahead_each_rival": [
-        0.577,
-        0.885,
-        0.99,
+        0.582,
+        0.871,
+        0.995,
         1.0,
         1.0,
         1.0,
@@ -1763,17 +1763,17 @@
         1.0
       ],
       "next_gw_expected_points": 59.7,
-      "next_two_gw_expected_points": 126.1,
-      "ending_bank": 3.5,
+      "next_two_gw_expected_points": 126.13,
+      "ending_bank": 3.7,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 253.711,
+      "utility_score": 252.747,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 18,
-        "enabler_route": "Cherki → Yates",
-        "bank_released": 3.2,
+        "enabler_route": "Gabriel → Ajer",
+        "bank_released": 3.5,
         "follow_up_gw": null,
         "follow_up_route": null,
         "completed_unlock": false
