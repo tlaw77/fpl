@@ -47,6 +47,15 @@ function affordability(ms,core=window.FPLCoreData,budget=transferBudget,catalog=
   if(!out||alreadyIn||sold.has(oi)||bought.has(ii)||proceeds===null||cost===null)return{ok:false,known:false,message:'Refresh prices and squad before choosing this route'};
   sold.add(oi);bought.add(ii);balance+=proceeds-cost;
  }
+ const counts=new Map();
+ for(const player of apply(held,catalog,{moves:ms})){
+  const club=player.club||find(catalog,player)?.club;
+  if(!club)continue;
+  const key=norm(club);
+  const count=(counts.get(key)||0)+1;
+  counts.set(key,count);
+  if(count>3)return {ok:false,known:true,message:`Too many ${club} players · maximum 3 per club`};
+ }
  const remaining=balance/10;
  return{ok:balance>=0,known:true,remaining,shortfall:Math.max(0,-remaining),message:balance<0?`£${(-remaining).toFixed(1)}m short · choose a cheaper route`:`£${remaining.toFixed(1)}m left after transfers`};
 }
