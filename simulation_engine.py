@@ -143,9 +143,13 @@ def sample_points(rng, mean, cv):
 
 
 def valid_club_limit(squad):
+    # Pool signings often carry only the club name. Resolve both representations.
+    ids = {str(p['club']).strip().casefold(): str(p['team_id'])
+           for p in squad if p.get('club') and p.get('team_id')}
     counts = {}
     for p in squad:
-        key = p.get('team_id') or p.get('club')
+        club = str(p.get('club') or '').strip().casefold()
+        key = ids.get(club) or str(p.get('team_id') or club)
         counts[key] = counts.get(key, 0) + 1
     return max(counts.values(), default=0) <= 3
 
