@@ -7,6 +7,7 @@ function group(el,hasSignal,hasPortfolio){
  if(el.matches('[data-executed-plan],[data-working-plan-banner]'))return 'decision';
  if(el.matches('[data-decision-signal]'))return 'decision';
  if(el.matches('#decision-history-panel,.history-panel,[data-tx-label="history"]'))return 'history';
+ if(el.matches('[data-strategy-review]'))return 'compare';
  if(el.matches('[data-ft-portfolio]'))return 'compare';
  if(el.matches('[data-safe-routes],[data-tx-label="routes"]'))return hasPortfolio?'obsolete':'compare';
  // These older surfaces issue independent verdicts from different snapshots or heuristic scores.
@@ -36,8 +37,76 @@ function render(){
  // The brief's legacy metrics duplicate the heuristic leader and otherwise lack a stable selector.
  if(signal)[...host.children].filter(el=>/IMPACT OF RECOMMENDED TRANSFER|WHAT THE MODEL IMPROVES/.test(q('.eyebrow',el)?.textContent||'')).forEach(el=>setGroup(el,'obsolete'));
 }
+function showStrategies(review){
+ const risk=review?.risk;
+ const view=q('#view-transfer');
+ if(!view||!risk||review.next_gw!==window.FPLCoreData?.next_gw)return;
+ const panel=document.createElement('section');
+ panel.dataset.strategyReview='1';
+ panel.className='dc-card';
+ const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+ const percent=count=>(100*count/risk.trials).toFixed(1)+'%';
+ const entries=Object.entries(risk.picks);
+ let selected='Balanced';
+ try{selected=localStorage.getItem('fplRiskPreference')||selected}catch{}
+ if(!Object.hasOwn(risk.picks,selected))selected='Balanced';
+ panel.innerHTML=`<p class="eyebrow">GW${review.next_gw}–${review.through} · Mini-league scenarios</p>
+ <h3>Choose your strategy</h3>
+ <p class="subtle">Compare projected points, first place and the risk of falling below rank ${risk.rank}. Tap a plan to inspect it.</p>
+ <div style="display:grid;grid-template-columns:1fr repeat(3,auto);gap:8px;font-size:12px;align-items:center">
+ <strong>Plan</strong><strong>Pts</strong><strong>First</strong><strong>Drop</strong>
+ ${entries.map(([name,x],i)=>`<button type="button" data-choice="${i}" style="font:inherit;font-weight:700;color:inherit;border:1px solid #49617e;border-radius:8px;text-align:left;padding:9px 5px">${escape(name)}</button><span>${x.points.toFixed(1)}</span><span>${percent(x.first)}</span><span>${percent(x.drop)}</span>`).join('')}</div>
+ <div data-strategy-detail aria-live="polite"></div>
+ <details><summary>How the odds are estimated</summary><p>${risk.count} shortlisted plans · ${risk.trials} shared simulations. Protect minimises rank loss, Balanced maximises points and Attack maximises first place at GW${review.through}. Each opponent has an assumed 50% chance of considering squad rebuilds. Both scenarios model remaining Bench Boost and Triple Captain. Rival budgets are estimates. Ordinary rival transfers and automatic substitutions are omitted. Small differences are uncertain.</p></details>`;
+ function select(name){
+  const x=risk.picks[name];
+  panel.querySelectorAll('[data-choice]').forEach((b,i)=>{
+   const active=entries[i][0]===name;
+   b.setAttribute('aria-pressed',String(active));
+   b.style.background=active?'#145e52':'#15253a';
+  });
+  const steps=[...x.plan,...x.moves].sort((a,b)=>a.gw-b.gw);
+  const items=steps.map(step=>{
+   const title=step.chip||step.moves.join(' + ');
+   const names=step.squad||step.bench;
+   const line='GW'+step.gw+' · '+escape(title);
+   return names?`<details><summary>${line}</summary><p>${names.map(escape).join(', ')}</p></details>`:`<p>${line}</p>`;
+  });
+  if(steps[0]?.gw!==review.next_gw)items.unshift('<p>GW'+review.next_gw+' · Roll</p>');
+  q('[data-strategy-detail]',panel).innerHTML=`<h3>${escape(name)} · ${x.low}–${x.high} pts</h3>
+  <p class="subtle">Middle 80% of simulated scores · ${x.hits} hit points</p>
+  ${items.join('')}
+  <p>Free transfers · ${review.starting_ft} now → ${x.after} after GW${review.next_gw} → ${x.end} after GW${review.through}</p>
+  <p>${x.shared}/15 shared with ${escape(risk.leader)}${x.elite==null?'':' · '+x.elite+' elite core picks'}</p>
+  <p>Opening XI differentials against the leader · ${x.differentials.map(escape).join(', ')||'None'}</p>
+  <p class="subtle">Scenario preview only. Check chip readiness and selling prices before committing.</p>`;
+ }
+ panel.addEventListener('click',event=>{
+  const button=event.target.closest('[data-choice]');
+  if(!button)return;
+  const name=entries[Number(button.dataset.choice)][0];
+  select(name);
+  try{localStorage.setItem('fplRiskPreference',name)}catch{}
+ });
+ select(selected);
+ q('[data-strategy-review]',view)?.remove();
+ q('#dc-transfer-view',view).before(panel);
+ render();
+}
+async function loadStrategies(){
+ try{
+  const response=await fetch('https://raw.githubusercontent.com/tlaw77/fpl/main/data/chip_sequence_review.json?t='+Date.now(),{cache:'no-store'});
+  if(response.ok)showStrategies(await response.json());
+ }catch(error){console.warn('Strategy review unavailable',error)}
+}
+
+
 function schedule(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;render()})}
-function bind(){const view=q('#view-transfer');if(!view)return;observer=new MutationObserver(schedule);observer.observe(view,{childList:true,subtree:true});['fplCoreDataReady','fplSafePlanUpdated','fplViewSettled'].forEach(ev=>window.addEventListener(ev,schedule));render()}
+function bind(){
+ window.addEventListener('fplCoreDataReady',loadStrategies);
+ if(window.FPLCoreData)loadStrategies();
+ const view=q('#view-transfer');if(!view)return;observer=new MutationObserver(schedule);observer.observe(view,{childList:true,subtree:true});['fplCoreDataReady','fplSafePlanUpdated','fplViewSettled'].forEach(ev=>window.addEventListener(ev,schedule));render()}
 window.FPLTransferLayout={group,render};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
 })();
+

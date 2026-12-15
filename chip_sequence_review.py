@@ -2,6 +2,8 @@
 from itertools import permutations, combinations
 from functools import lru_cache
 import json
+import random
+from collections import Counter
 from pathlib import Path
 
 import full_squad_chip_optimizer as opt
@@ -39,7 +41,7 @@ def evaluate():
         for g in weeks:
             total, xi, captain = opt.p.lineup_expected([players[i] for i in sorted(ids)], g, exp)
             bench = sorted(ids.difference(xi))
-            rows[g] = (total, sum(exp[g][i][0] for i in bench), exp[g][captain][0], bench)
+            rows[g] = (total, sum(exp[g][i][0] for i in bench), exp[g][captain][0], bench, xi, captain)
         return rows
 
     current = frozenset(opt.pid(p) for p in (latest.get('current_squad_next5') or latest['squad_next5']))
@@ -75,17 +77,57 @@ def evaluate():
 
     eligible = [g for g in weeks if g <= expiry]
     chips = inventory['remaining_this_half']
+    leader = min(latest.get('rivals', []), key=lambda r: r['rank'], default={})
+    leader_ids = {p['player_id'] for p in leader.get('picks', [])}
+    elite = read('elite_benchmark')
+    elite_rows = elite['template']['squad'] if elite.get('current_gw') == latest['current_gw'] else []
+    core = {p['player_id'] for p in elite_rows if p['elite_ownership_pct'] >= 50}
+
+    def legal(ids):
+        positions = Counter(players[i]['position'] for i in ids)
+        return positions == dict(GKP=2, DEF=5, MID=5, FWD=3) and opt.p.valid_club_limit([players[i] for i in ids])
+
+    # Explore alternative Wildcards with more or less exposure to the leader.
+    seed = squads[0]
+    values = {i: sum(exp[g][i][0] for g in weeks) for i in players}
+    for protect in (False, True):
+        variants = []
+        for outgoing in sorted(seed):
+            if (outgoing in leader_ids) == protect:
+                continue
+            choices = [i for i in players if i not in seed and (i in leader_ids) == protect
+                       and players[i]['position'] == players[outgoing]['position']]
+            for incoming in sorted(choices, key=lambda i: -values[i])[:8]:
+                candidate = (seed - {outgoing}) | {incoming}
+                if legal(candidate) and cost(current, candidate, current) <= round(budget['bank']*10):
+                    variants.append((values[incoming]-values[outgoing],candidate))
+        squads.extend(sq for _,sq in sorted(variants,key=lambda v:-v[0])[:4] if sq not in squads)
+
     best = {}
+    finalists = {}
+    @lru_cache(None)
+    def lineup(ids,g,chip):
+        _,_,_,bench,xi,captain = projections(ids)[g]
+        active = list(xi) + [captain]
+        if chip == 'Bench Boost':
+            active.extend(bench)
+        if chip == 'Triple Captain':
+            active.append(captain)
+        return tuple(sorted(active))
+
     def score(plan, route, wc_squad):
         ids, original = current, current
         bank, ft = round(budget['bank']*10), start_ft
         gain, lines, transactions = 0, [], []
+        lineups, hits = [], 0
         for g in weeks:
             chip = plan.get(g)
             active = ids
             hit = 0
             if chip in ('Free Hit','Wildcard'):
                 active = fh[g] if chip == 'Free Hit' else wc_squad
+                if active == ids or not legal(active):
+                    return
                 spend = cost(ids, active, original)
                 if spend > bank:
                     return
@@ -97,11 +139,11 @@ def evaluate():
                 bundle = route.get(g, ())
                 outs = {x for x,y in bundle}
                 ins = {y for x,y in bundle}
-                if not outs <= ids or ins & ids:
+                if len(outs)!=len(bundle) or len(ins)!=len(bundle) or not outs <= ids or ins & ids:
                     return
                 active = (ids-outs)|ins
                 spend = cost(ids, active, original)
-                if spend > bank or not opt.p.valid_club_limit([players[i] for i in active]):
+                if spend > bank or not legal(active):
                     return
                 bank -= spend
                 ids = active
@@ -110,7 +152,11 @@ def evaluate():
                 if bundle:
                     transactions.append(dict(gw=g, moves=[players[x]['player']+' → '+players[y]['player'] for x,y in bundle], hit=hit))
                 ft=min(paths['max_free_transfers'],max(0,ft-len(bundle))+1)
-            xi, bench, captain, subs = projections(active)[g]
+            if g == first:
+                next_ft = ft
+            lineups.append(lineup(active,g,chip))
+            hits += hit
+            xi, bench, captain, subs, _, _ = projections(active)[g]
             gain += xi - base[g][0] - hit
             if chip:
                 row = dict(gw=g, chip=chip)
@@ -119,13 +165,18 @@ def evaluate():
                     row.update(bench_points=round(bench,1),original_bench=round(base[g][1],1),bench=[players[i]['player'] for i in subs])
                 elif chip == 'Triple Captain':
                     gain += captain
-                elif chip == 'Wildcard':
+                elif chip in ('Wildcard','Free Hit'):
                     row['squad']=[players[i]['player'] for i in sorted(ids)]
                 lines.append(row)
             if g == first:
                 opening = active
         action=plan.get(first,'Hold')
         key=(round(gain,5),-int(plan.get(19)=='Free Hit'),ft,-len(plan))
+        # Retain different opening moves and Wildcard timings for the rank simulation.
+        wc_week = next((g for g,c in plan.items() if c=='Wildcard'),None)
+        signature = (action, opening, wc_week, wc_squad, next_ft)
+        if signature not in finalists or key > finalists[signature][0]:
+            finalists[signature] = (key, tuple(lineups), hits, lines, transactions, opening, next_ft)
         if action not in best or key>best[action][0]:
             best[action]=(key,lines,transactions,opening)
 
@@ -141,14 +192,99 @@ def evaluate():
     ranked = sorted(best.items(), key=lambda item: item[1][0], reverse=True)
     rivals = [r for r in strategy['managers'] if r['rank'] < me['rank']]
     target = max(rivals, key=lambda r: r['rank'], default=None)
-    elite = read('elite_benchmark')
-    elite_rows = elite['template']['squad'] if elite.get('current_gw')==latest['current_gw'] else []
     rival = next((r for r in latest['rivals'] if target and r['entry_id']==target['entry_id']), {})
     rival_ids = {p['player_id'] for p in rival.get('picks', [])}
     def exposure(ids):
         return dict(elite_core=[p['player'] for p in elite_rows if p['elite_ownership_pct']>=50 and p['player_id'] in ids],
                     rival_shared=len(ids & rival_ids) if rival_ids else None)
-    return dict(next_gw=first, expiry=expiry, remaining=chips, slots=expiry-first+1,
+    def compare():
+        # Shared draws ensure a player owned by two managers scores identically.
+        trials = 3000
+        @lru_cache(None)
+        def draws(g,i):
+            rng = random.Random(f'{first}:{g}:{i}')
+            return [opt.s.sample_points(rng,*exp[g][i]) for _ in range(trials)]
+
+        @lru_cache(None)
+        def weekly(g,line):
+            return [sum(row) for row in zip(*(draws(g,i) for i in line))]
+
+        def totals(lines):
+            return [sum(row) for row in zip(*(weekly(g,line) for g,line in zip(weeks,lines)))]
+
+        # Rival selling prices are private. Estimate buying power at market prices.
+        inventories = {m['entry_id']:m['inventory'] for m in strategy['managers']}
+        def rival_plan(r, ids, rebuild):
+            inventory = inventories.get(r['entry_id'], {})
+            remaining = inventory.get('remaining_this_half', [])
+            if not rebuild:
+                remaining = [c for c in remaining if c in ('Bench Boost','Triple Captain')]
+            funds = sum(price[i] for i in ids) + round((r.get('bank') or 0)*10)
+            options = [sq for sq in squads if legal(sq) and sum(price[i] for i in sq)<=funds]
+            best_score = -1
+            for size in range(min(len(eligible),len(remaining))+1):
+                for order in permutations(remaining,size):
+                    for dates in combinations(eligible,size):
+                        plan = dict(zip(dates,order))
+                        if plan.get(first)=='Free Hit' and inventory.get('last_free_hit_gw')==first-1:
+                            continue
+                        for wild in options if 'Wildcard' in order else [ids]:
+                            permanent = ids
+                            lines = []
+                            score = 0
+                            for g in weeks:
+                                chip = plan.get(g)
+                                if chip == 'Wildcard':
+                                    permanent = wild
+                                active = permanent
+                                if chip == 'Free Hit':
+                                    active = max([permanent,*options],key=lambda sq:projections(sq)[g][0])
+                                line = lineup(active,g,chip)
+                                lines.append(line)
+                                score += sum(exp[g][i][0] for i in line)
+                            if score > best_score:
+                                best_score, best_lines = score, lines
+            return best_lines
+
+        opponents = []
+        for r in latest['rivals']:
+            ids = frozenset(p['player_id'] for p in r['picks'])
+            if not ids <= players.keys() or len(ids)!=15:
+                return None
+            rebuilt = totals(rival_plan(r,ids,True))
+            retained = totals(rival_plan(r,ids,False))
+            # Equal scenario weights, independently sampled per rival, shared by every plan.
+            rng = random.Random(f"rival:{first}:{r['entry_id']}")
+            scores = [a if rng.random()<.5 else b for a,b in zip(rebuilt,retained)]
+            opponents.append([x+r['total_points'] for x in scores])
+        if not opponents:
+            return None
+        standings = [sorted(row, reverse=True) for row in zip(*opponents)]
+        baseline = sum(base[g][0] for g in weeks)
+        options = []
+        for key,lines,hits,plan,moves,opening,next_ft in finalists.values():
+            scores = [x-hits for x in totals(lines)]
+            ranks = Counter(1+sum(other>=me['total_points']+x for other in table)
+                            for x,table in zip(scores,standings))
+            ordered = sorted(scores)
+            options.append(dict(points=round(baseline+key[0],2),gain=round(key[0],2),
+                first=ranks[1],drop=sum(v for rank,v in ranks.items() if rank>me['rank']),
+                low=round(ordered[trials//10]),high=round(ordered[9*trials//10]),
+                moves=moves,plan=plan,after=next_ft,end=key[2],hits=hits,
+                shared=len(opening & leader_ids),elite=len(opening & core) if core else None,
+                differentials=[players[i]['player'] for i in sorted(set(lines[0])-leader_ids,key=lambda i:(-exp[first][i][0],i))]))
+        modes = dict(Protect=lambda x:(-x['drop'],x['points'],x['shared'],x['elite']),
+                     Balanced=lambda x:(x['points'],x['end'],x['elite']),
+                     Attack=lambda x:(x['first'],x['points'],-x['shared']))
+        picks = {name:max(options,key=objective) for name,objective in modes.items()}
+        for delay in (1,2) if start_ft else ():
+            recovery = [x for x in options if any(t['gw']==first and len(t['moves'])==start_ft and not t['hit'] for t in x['moves'])
+                        and any(c['chip']=='Wildcard' and c['gw']==first+delay for c in x['plan'])]
+            if recovery:
+                picks[f'Spend {start_ft} · GW{first+delay} Wildcard'] = max(recovery,key=modes['Attack'])
+        return dict(trials=trials,count=len(options),rank=me['rank'],leader=leader['team_name'],picks=picks)
+
+    return dict(source_utc=latest.get("generated_at_utc"),risk=compare(),next_gw=first, expiry=expiry, remaining=chips, slots=expiry-first+1,
                 through=weeks[-1], action=ranked[0][0], gain=round(ranked[0][1][0][0], 1),
                 starting_ft=start_ft, route_count=len(routes), rival=rival.get("team_name"),
                 comparisons=[dict(action=a,gain=round(v[0][0],1),moves=v[2],plan=v[1],**exposure(v[3])) for a,v in ranked],
