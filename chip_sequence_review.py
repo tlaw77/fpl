@@ -166,7 +166,8 @@ def evaluate():
                 elif chip == 'Triple Captain':
                     gain += captain
                 elif chip in ('Wildcard','Free Hit'):
-                    row['squad']=[players[i]['player'] for i in sorted(ids)]
+                    # A Free Hit changes this week's scored squad, not the permanent squad.
+                    row['squad']=[players[i]['player'] for i in sorted(active)]
                 lines.append(row)
             if g == first:
                 opening = active
