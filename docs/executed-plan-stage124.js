@@ -29,15 +29,15 @@ function reconcile(data){
  const receipt=read(EXECUTED_KEY);if(!isCurrentReceipt(data,receipt))return null;
  const completed=data?.decision_synthesis?.current_action?.completed_transfer;
  if(data.current_squad_source!=='local_execution_confirmation'&&(officialApplied(data,receipt)||(completed&&completed.source!=='local_execution_confirmation'&&Number(completed.event)===Number(receipt.event)&&completed.route===receipt.route))){
-  receipt.status='officially-reconciled';receipt.reconciled_at_utc=new Date().toISOString();write(EXECUTED_KEY,receipt);localStorage.removeItem(PLAN_KEY);return receipt;
+  receipt.status='officially-reconciled';receipt.reconciled_at_utc=new Date().toISOString();write(EXECUTED_KEY,receipt);if(read(PLAN_KEY)?.version!=='strategy-v1')localStorage.removeItem(PLAN_KEY);return receipt;
  }
  return receipt;
 }
-function adoptOfficialPlan(data){if(data?.current_squad_source==='local_execution_confirmation')return null;const plan=read(PLAN_KEY);if(!moves(plan).length||!officialApplied(data,plan))return null;const receipt=buildReceipt(data,plan);receipt.status='officially-reconciled';receipt.reconciled_at_utc=new Date().toISOString();write(EXECUTED_KEY,receipt);localStorage.removeItem(PLAN_KEY);return receipt}
+function adoptOfficialPlan(data){if(data?.current_squad_source==='local_execution_confirmation')return null;const plan=read(PLAN_KEY);if(plan?.version==="strategy-v1"||!moves(plan).length||!officialApplied(data,plan))return null;const receipt=buildReceipt(data,plan);receipt.status='officially-reconciled';receipt.reconciled_at_utc=new Date().toISOString();write(EXECUTED_KEY,receipt);localStorage.removeItem(PLAN_KEY);return receipt}
 let pool=null,loading=null;
 function loadPool(){if(pool)return Promise.resolve(pool);if(window.FPLPlayerPoolData){pool=window.FPLPlayerPoolData;return Promise.resolve(pool)}if(loading)return loading;loading=fetch(`${POOL_URL}?ep124=${Date.now()}`,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(x=>{pool=x;if(x)window.FPLPlayerPoolData=x;return x}).finally(()=>loading=null);return loading}
 async function confirmPlan(){
- const data=window.FPLCoreData||{},plan=read(PLAN_KEY),ms=moves(plan);if(!ms.length)return;
+ const data=window.FPLCoreData||{},plan=read(PLAN_KEY),ms=moves(plan);if(plan?.version==='strategy-v1'||!ms.length)return;
  if(!window.confirm(`Confirm these transfers were completed in FPL?\n\n${route(plan)}\n\nThis records the move in the app; it does not submit a transfer to FPL.`))return;
  const receipt=buildReceipt(data,plan);if(!write(EXECUTED_KEY,receipt))return;
  await loadPool();applyLocal(data,pool,receipt);window.dispatchEvent(new CustomEvent('fplTransferExecuted',{detail:receipt}));window.dispatchEvent(new CustomEvent('fplSafePlanUpdated',{detail:receipt}));render();
@@ -48,7 +48,12 @@ function clearLocal(){if(!window.confirm('Remove only the app confirmation? This
 function draftMismatch(data,plan){const recommended=window.FPLActiveDecisionSignal?.fromSynthesis(data?.decision_synthesis||{})?.route;return !!moves(plan).length&&!!recommended&&recommended!=='—'&&route(plan)!==recommended}
 function render(){
  const view=q('#view-transfer'),host=q('#dc-transfer-view',view);if(!view||!host)return;q('[data-executed-plan]',view)?.remove();
- const data=window.FPLCoreData||{};let receipt=reconcile(data)||adoptOfficialPlan(data);const plan=read(PLAN_KEY),ms=moves(plan);if(!receipt&&!ms.length)return;
+ const data=window.FPLCoreData||{};let receipt=reconcile(data)||adoptOfficialPlan(data);const plan=read(PLAN_KEY),ms=moves(plan);if(plan?.version==='strategy-v1'){
+ const sec=document.createElement('section');sec.className='dc-card ep124';sec.dataset.executedPlan='1';
+ sec.innerHTML='<p class="eyebrow">GW'+esc(plan.event)+' · DRAFT ONLY</p><h3>'+esc(plan.strategy)+' · '+esc(plan.chip||'Ordinary plan')+'</h3><button type="button">Open draft in Pick Team</button>';
+ sec.querySelector('button').onclick=()=>q('#decision-nav button[data-view="team"]')?.click();host.prepend(sec);return;
+ }
+ if(!receipt&&!ms.length)return;
  const sec=document.createElement('section');sec.className=`dc-card ep124 ${receipt?'confirmed':'ready'}`;sec.dataset.executedPlan='1';
  if(receipt){const synced=receipt.status==='officially-reconciled';sec.innerHTML=`<div class="ep124-head"><div><p class="eyebrow">TRANSFER RECEIPT · GW${esc(receipt.event)}</p><h3>${synced?'Transfers confirmed by FPL':'Transfers registered in this app'}</h3></div><span>${synced?'SYNCED ✓':'APPLIED LOCALLY ✓'}</span></div><strong class="ep124-route">${esc(receipt.route)}</strong><p>${synced?'The official squad now contains these moves. The temporary working plan has been cleared.':'Your effective squad, transfer bank and completed-plan state update immediately on this device. The scheduled data refresh will reconcile it with FPL automatically.'}</p><div class="ep124-stats"><span><b>${receipt.moves.length}</b> made</span><span><b>${receipt.free_transfers_remaining}</b> FT left</span><span><b>${receipt.hit_cost?`−${receipt.hit_cost}`:'0'}</b> hit</span></div>${synced?'':`<button type="button" data-ep-correct>Correct this confirmation</button>`}`}
  else {const mismatch=draftMismatch(data,plan);sec.innerHTML=`<div class="ep124-head"><div><p class="eyebrow">${mismatch?'SAVED DRAFT · DIFFERENT ROUTE':'YOUR SELECTED DRAFT'}</p><h3>Made these transfers in FPL?</h3></div><span>${ms.length} MOVE${ms.length===1?'':'S'}</span></div><strong class="ep124-route">${esc(route(plan))}</strong>${mismatch?'<p role="status"><b>This saved draft differs from the current recommendation above.</b> To use that recommendation, select “Use this route as my draft” first. The confirmation below records only the route shown here.</p>':''}<p>Confirm only after completing the moves in the official FPL app. This locks the full route as completed here and starts planning from the new squad immediately.</p><button type="button" data-ep-confirm>Confirm this saved route was made</button>`;}
@@ -58,7 +63,7 @@ function render(){
 function renderTeamStatus(){
  const host=q('#dc-team-view'),data=window.FPLCoreData||{};if(!host)return;
  const receipt=currentReceipt(data),completed=data.decision_synthesis?.current_action?.completed_transfer,done=receipt||(Number(completed?.event)===Number(data.next_gw)?completed:null),draft=read(PLAN_KEY);
- if(!done&&!moves(draft).length)return;
+ if(draft?.version==='strategy-v1'||(!done&&!moves(draft).length)){q('[data-executed-team-status]',host)?.remove();return}
  const routeText=done?.route||route(draft);
  const markup=done?`<p class="eyebrow">EXECUTED TRANSFERS · GW${esc(data.next_gw)}</p><h3>${esc(routeText)}</h3><p>Recorded as completed. These players are part of your squad; further news is for lineup selection and additional-move reviews.</p><small>${receipt?'Saved on this device; shared calculations update after the data refresh.':'Included in the shared calculation snapshot.'}</small>`:`<p class="eyebrow">DRAFT ONLY · NOT RECORDED AS EXECUTED</p><h3>${esc(routeText)}</h3><p>If you have already made these exact moves in FPL, record them here.</p><button type="button" data-team-confirm>Record these transfers as executed</button>`;
  let sec=q('[data-executed-team-status]',host);if(!sec){sec=document.createElement('section');sec.className='dc-card ep124';sec.dataset.executedTeamStatus='1';host.prepend(sec)}
