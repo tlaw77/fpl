@@ -218,6 +218,24 @@ def completed_current_transfer(latest):
     }
 
 
+def route_balance(step, latest, pool, budget):
+    """Remaining tenths of a million using sale proceeds, or None if unverified."""
+    gw = latest.get('next_gw')
+    if not gw or budget.get('next_gw') != gw or pool.get('next_gw') != gw:
+        return None
+    sales = {p['player_id']: p.get('selling_price') for p in budget.get('players', [])}
+    prices = {p['player_id']: p.get('price') for p in pool.get('players', [])}
+    try:
+        remaining = round(float(latest.get('current_bank', budget.get('bank'))) * 10)
+        for move in step.get('transfers') or [step]:
+            outgoing = move.get('out_id') or move.get('out_player_id')
+            incoming = move.get('in_id') or move.get('in_player_id')
+            remaining += round(float(sales[outgoing]) * 10) - round(float(prices[incoming]) * 10)
+        return remaining
+    except (KeyError, ValueError, TypeError):
+        return None
+
+
 def run():
     latest = load(LATEST)
     sim = load(SIM)
@@ -315,6 +333,19 @@ def run():
         and int(multi_option.get('hit_cost') or 0) == 0
         and multi_edge >= multi_hurdle
     )
+
+    budget = load(Path('data/budget_state.json')) or {}
+    blocked = None
+    if transfer_clears:
+        single_cash = route_balance(sim_top, latest, player_pool, budget)
+        if single_cash is not None and single_cash < 0:
+            blocked = sim_top
+            transfer_clears = False
+    if multi_clears:
+        multi_cash = route_balance(multi_action, latest, player_pool, budget)
+        if multi_cash is not None and multi_cash < 0:
+            blocked = multi_action
+            multi_clears = False
 
     if multi_clears and not transfer_clears:
         action = 'TRANSFER'
@@ -422,7 +453,22 @@ def run():
     risk_report['first_step_sensitivity'] = compare_first_steps(latest, player_pool, transfer_options)
     next_plan = first_action(path_top) or {}
     adaptive_plan = first_action(adaptive_top) or {}
+    if action == 'TRANSFER':
+        blocked = None
+        cash = route_balance(multi_action if multi_clears and not transfer_clears else sim_top,
+                             latest, player_pool, budget)
+        if cash is None:
+            execution_ready = False
+            execution_reason = 'Verify selling prices and bank in FPL. ' + (execution_reason or '')
+        elif cash == 0:
+            reason += ' No budget buffer. A £0.1m adverse change prevents this move.'
+    elif blocked:
+        reason = 'The projected route exceeds available funds at estimated selling prices. Recheck alternatives before committing.'
+        execution_ready = False
+        execution_reason = reason
     output = {
+        'budget_blocked': {k: blocked[k] for k in ('route','transfers','out_id','in_id','out_player_id','in_player_id') if k in blocked} if blocked else None,
+        'budget_step': {'route': sim_route, 'out_id': sim_top.get('out_player_id'), 'in_id': sim_top.get('in_player_id')} if transfer_clears else None,
         'status': 'SUCCESS',
         'generated_at_utc': datetime.now(timezone.utc).isoformat(),
         'version': 4,
