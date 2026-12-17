@@ -1,5 +1,6 @@
 import json
 import math
+from rival_rebase import rebase
 import random
 import statistics
 from copy import deepcopy
@@ -81,8 +82,8 @@ def transfer_history(entry_id):
         return []
 
 
-def rival_behaviour(rival, current_gw):
-    rows = [x for x in transfer_history(rival.get('entry_id')) if int(x.get('event') or 0) <= current_gw]
+def rival_behaviour(rival, current_gw, rebuilds=()):
+    rows = [x for x in transfer_history(rival.get('entry_id')) if 0 < int(x.get('event') or 0) <= current_gw and int(x['event']) not in rebuilds]
     events = sorted({int(x.get('event') or 0) for x in rows if int(x.get('event') or 0) > 0})
     active_events = len(events)
     counts = {}
@@ -91,9 +92,9 @@ def rival_behaviour(rival, current_gw):
         counts[ev] = counts.get(ev, 0) + 1
     hits = sum(max(0, c - 1) for c in counts.values())
     alpha, beta = 2.2, 2.2
-    action_prob = (alpha + active_events) / (alpha + beta + max(1, current_gw))
+    action_prob = (alpha + active_events) / (alpha + beta + max(1, current_gw - len(rebuilds)))
     action_prob = max(.32, min(.78, action_prob))
-    hit_prob = max(.02, min(.20, (0.3 + hits) / (3.0 + max(1, current_gw))))
+    hit_prob = max(.02, min(.20, (0.3 + hits) / (3.0 + max(1, current_gw - len(rebuilds)))))
     return {
         'observed_transfer_events': active_events,
         'observed_transfers': len(rows),
@@ -154,6 +155,11 @@ def run():
     raw = latest.get('current_squad_next5') or latest.get('squad_next5') or latest.get('squad') or []
     base_squad = [s.enrich(x, by_id, by_name) for x in raw]
     base_squad = [x for x in base_squad if x]
+    strategy = json.loads(OUT.with_name('strategy.json').read_text())
+    latest, _ = rebase(latest, strategy)
+    rebuilds = {m['entry_id']: {x['gw'] for x in m['chip_history']
+                if x['chip'] in ('Wildcard', 'Free Hit') and x['gw'] <= latest['current_gw']}
+                for m in strategy['managers']}
     rivals = s.rival_squads(latest, by_id, by_name)
     gws = [int(x) for x in (path_data.get('depth_gameweeks') or [])]
     current_gw = int(latest.get('current_gw') or max(0, (gws[0] if gws else 1) - 1))
@@ -178,7 +184,7 @@ def run():
     rival_variants = []
     base_seed = str(latest.get('generated_at_utc') or '')
     for r in rivals:
-        behaviour = rival_behaviour(r, current_gw)
+        behaviour = rival_behaviour(r, current_gw, rebuilds.get(r.get("entry_id"), set()))
         behaviour_rows.append({'entry_id': r.get('entry_id'), 'team_name': r.get('team_name'), 'rank': r.get('rank'), **behaviour})
         variants = [make_policy_variant(r, behaviour, gws, pool_rows, exp, f'{base_seed}|{r.get("entry_id")}|{k}') for k in range(POLICY_VARIANTS)]
         rival_variants.append(variants)
