@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="transfer-layout.css?v=20261024-1"/>
 </head>
 <body>
-<main class="shell"><header class="topbar"><div><p class="eyebrow">FPL DECISION CENTRE</p><h1 id="league-title">Loading…</h1><p class="subtle" id="last-updated">Loading latest decision snapshot…</p></div><div class="gw-pill" id="gw-pill">GW —</div></header><section class="kpi-grid" id="kpi-grid"></section><nav class="decision-nav" id="decision-nav" aria-label="Dashboard views"><button data-view="intel">League Intel</button><button data-view="transfer">Transfer</button><button data-view="team">Pick Team</button><button data-view="shape">Squad Strategy</button><button data-view="pool">Player Pool</button></nav><section class="dashboard-view active" id="view-transfer"><div id="dc-transfer-view"></div><div id="decision-history-panel"></div></section><section class="dashboard-view" id="view-team"><div id="dc-team-view"></div></section><section class="dashboard-view" id="view-shape"><div id="dc-shape-view"></div></section><section class="dashboard-view" id="view-pool"><div id="dc-pool-view"><section class="dc-card"><p class="eyebrow">PLAYER POOL</p><h3>Player rankings</h3><p>Model, fixtures, Scout view and market signals are combined here.</p></section></div></section><section class="dashboard-view" id="view-intel"><div id="dc-intel-view"><section class="dc-card"><p class="eyebrow">LEAGUE INTEL</p><h3>Rival intelligence</h3><p>Standings, ownership, threats and recent movement.</p></section></div></section><footer>FPL Decision Centre</footer></main>
+<main class="shell"><header class="topbar"><div><p class="eyebrow">FPL DECISION CENTRE</p><h1 id="league-title">Loading…</h1><p class="subtle" id="last-updated">Loading latest decision snapshot…</p></div><div class="gw-pill" id="gw-pill">GW —</div></header><section hidden id="gw-clock" aria-label="Gameweek deadline" style="border-left:4px solid #80e3fa;background:#122137;border-radius:12px;padding:12px 14px;margin:12px 0;line-height:1.55"><strong></strong> <strong style="display:inline-block;margin-left:6px"></strong><div></div><div class="subtle"></div><small style="color:#c6d6e8"></small></section><section class="kpi-grid" id="kpi-grid"></section><nav class="decision-nav" id="decision-nav" aria-label="Dashboard views"><button data-view="intel">League Intel</button><button data-view="transfer">Transfer</button><button data-view="team">Pick Team</button><button data-view="shape">Squad Strategy</button><button data-view="pool">Player Pool</button></nav><section class="dashboard-view active" id="view-transfer"><div id="dc-transfer-view"></div><div id="decision-history-panel"></div></section><section class="dashboard-view" id="view-team"><div id="dc-team-view"></div></section><section class="dashboard-view" id="view-shape"><div id="dc-shape-view"></div></section><section class="dashboard-view" id="view-pool"><div id="dc-pool-view"><section class="dc-card"><p class="eyebrow">PLAYER POOL</p><h3>Player rankings</h3><p>Model, fixtures, Scout view and market signals are combined here.</p></section></div></section><section class="dashboard-view" id="view-intel"><div id="dc-intel-view"><section class="dc-card"><p class="eyebrow">LEAGUE INTEL</p><h3>Rival intelligence</h3><p>Standings, ownership, threats and recent movement.</p></section></div></section><footer>FPL Decision Centre</footer></main>
 <script src="app-stage6-market.js?v=20261205-pick"></script>
 <script src="safe-journal-stage8.js?v=20260901-2149"></script>
 <script src="safe-transfer-evidence-stage9.js?v=20260827-1808"></script>
@@ -108,4 +108,45 @@
 <script src="free-transfer-portfolio-stage117.js?v=20261026-2"></script>
 <script src="between-games-watch-stage125.js?v=20260916-2"></script>
 <script src="transfer-layout.js?v=20261217-alignment"></script>
-</body></html>
+<script>
+(()=>{
+ const box=document.getElementById('gw-clock');
+ const fmt=new Intl.DateTimeFormat('en-IE',{timeZone:'Europe/Dublin',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+ let snapshot,first,request=0;
+ function draw(now=Date.now()){
+  const d=window.FPLCoreData,gw=d?.next_gw;
+  if(!gw){box.hidden=true;return}
+  box.hidden=false;
+  const ctx=d.deadline_context;
+  const end=Date.parse(d.next_deadline_utc||(ctx?.gw===gw?ctx.deadline_utc:''));
+  const left=end-now,mins=Math.floor(left/60000);
+  const duration=[mins>=1440&&Math.floor(mins/1440)+'d',mins>=60&&Math.floor(mins%1440/60)+'h',mins%60&&mins%60+'m'].filter(Boolean).join(' ');
+  const status=!Number.isFinite(end)?'Check deadline in FPL':left<=0?'Deadline passed':left<60000?'Under 1 min left':duration+' left';
+  const color=left<=3600000?'#ffa998':left<=86400000?'#ffd27a':'#80e3fa';
+  const line=Number.isFinite(end)?fmt.format(end)+' · Irish time':'Time unavailable';
+  const note=left<=0?'Changes for GW'+gw+' are locked.':!Number.isFinite(end)?'Confirm the cut-off before making changes.':'Save transfers, chips, XI and captain in FPL before the deadline.';
+  const kick=Number.isFinite(first)&&first>=end?'First kick-off · '+fmt.format(first):'';
+  const values=['GW'+gw+' deadline',status,line,kick,note];
+  values.forEach((value,i)=>{const el=box.children[i];if(el.textContent!==value)el.textContent=value;el.hidden=!value});
+  box.style.borderLeftColor=box.children[1].style.color=color;
+ }
+ async function refresh(){
+  const d=window.FPLCoreData;
+  if(!d?.next_gw||snapshot===d){draw();return}
+  snapshot=d;first=null;const id=++request;draw();
+  try{
+   const res=await fetch('https://raw.githubusercontent.com/tlaw77/fpl/main/data/player_pool.json',{cache:'default'});
+   if(!res.ok)return;
+   const pool=await res.json();
+   if(request!==id||pool.next_gw!==d.next_gw)return;
+   const times=pool.players.flatMap(p=>p.fixtures||[]).filter(f=>f.gw===d.next_gw).map(f=>Date.parse(f.kickoff_time)).filter(Number.isFinite);
+   if(times.length)first=Math.min(...times);
+   draw();
+  }catch{ /* Deadline remains available independently of fixtures. */ }
+ }
+ window.addEventListener('fplCoreDataReady',refresh);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+ setInterval(()=>{if(!document.hidden)draw()},10000);
+ refresh();
+})();
+</script></body></html>
