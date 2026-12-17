@@ -136,10 +136,10 @@ async function loadTransferBudget(){
   if(b.next_gw!==p.next_gw||!Date.parse(p.generated_at_utc))throw Error('Mismatched prices');
   transferBudget=b;quotes=p.players;quoteTime=p.generated_at_utc;marketRows=m?.players||[];
  }catch{quotes=[];transferBudget=null}
- finally{busy=false;window.dispatchEvent(new CustomEvent('fplTransferBudgetReady'))}
+ finally{busy=false;window.dispatchEvent?.(new CustomEvent('fplTransferBudgetReady'))}
 }
 window.addEventListener('fplCoreDataReady',loadTransferBudget);
-setInterval(()=>{if(!document.hidden)loadTransferBudget()},300000);
+window.setInterval?.(()=>{if(!document.hidden)loadTransferBudget()},300000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadTransferBudget()});
 loadTransferBudget();
 
