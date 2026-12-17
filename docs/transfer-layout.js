@@ -47,23 +47,28 @@ function updateAlignment(d,nav,view){
  const entries=Object.entries(review?.risk?.picks||{});
  const normal=s=>s.normalize('NFC').replace(/\s*(?:→|->)\s*/g,'→').trim().toLowerCase();
  const key=moves=>JSON.stringify(moves.map(normal).sort());
- const moves=a?.action==='TRANSFER'?(a.headline||'').split('+'):[];
+ const c=syn?.chips?.review;
+ const active=c&&c.gw===gw&&c.source_utc===d.generated_at_utc&&c.source_utc===review?.source_utc;
+ const moves=active?c.moves:a?.action==='TRANSFER'?(a.headline||'').split('+'):[];
  const ready=gw && review?.next_gw===gw && entries.length && syn?.next_gw===gw &&
-   !a?.completed_transfer && (a?.action==='HOLD'||(moves.length===a?.transfer_count && moves.every(m=>normal(m).includes('→'))));
- const chip=syn?.chips?.action;
+   !a?.completed_transfer && (!c||active) && (active||a?.action==='HOLD'||(moves.length===a?.transfer_count && moves.every(m=>normal(m).includes('→'))));
+ const chip=active?c.chip:syn?.chips?.action;
  const known=ready && !!chip;
  const matches=[];
  entries.forEach(([name,x],i)=>{
   const planned=x.moves.filter(m=>m.gw===gw).flatMap(m=>m.moves);
   const plannedChip=x.plan.find(p=>p.gw===gw && p.chip)?.chip||'HOLD';
-  const match=known && key(planned)===key(moves) &&
+  const chipSquad=x.plan.find(p=>p.gw===gw)?.squad;
+  const sameSquad=!active||!['Wildcard','Free Hit'].includes(chip)||(
+   chipSquad&&key(chipSquad)===key(c.squad.map(p=>p.name)));
+  const match=known && sameSquad && key(planned)===key(moves) &&
    normal(chip).replace(/[ _-]/g,'')===normal(plannedChip).replace(/[ _-]/g,'');
   if(match)matches.push(name);
   const badge=panel?.querySelector('[data-match="'+i+'"]');
   if(badge)badge.hidden=!match;
  });
  const label=!known?'Strategy comparison unavailable':matches.length?
-  'GW'+gw+' decision matches '+matches.length+' of '+entries.length+' plans · '+matches.join(' / '):
+  'GW'+gw+(active?' chip review matches ':' decision matches ')+matches.length+' of '+entries.length+' plans · '+matches.join(' / '):
   'No listed plan matches the GW'+gw+' decision';
  if(summary.textContent!==label)summary.textContent=label;
  summary.hidden=mode!=='decision' || !review;
