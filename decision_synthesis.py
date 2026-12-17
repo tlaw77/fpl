@@ -223,6 +223,8 @@ def route_balance(step, latest, pool, budget):
     gw = latest.get('next_gw')
     if not gw or budget.get('next_gw') != gw or pool.get('next_gw') != gw:
         return None
+    if budget.get('entry_id') and latest.get('me', {}).get('entry_id') != budget['entry_id']:
+        return None
     sales = {p['player_id']: p.get('selling_price') for p in budget.get('players', [])}
     prices = {p['player_id']: p.get('price') for p in pool.get('players', [])}
     try:
