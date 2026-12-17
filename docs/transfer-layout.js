@@ -82,14 +82,31 @@ function showStrategies(review){
  let selected='Balanced';
  try{selected=localStorage.getItem('fplRiskPreference')||selected}catch{}
  if(!Object.hasOwn(risk.picks,selected))selected='Balanced';
+ const gap=n=>n===0?'level':Math.abs(n)+(n>0?' ahead':' behind');
+ const opponents=(risk.opponents||[]).map(r=>{
+  const latest=r.history.at(-1);
+  const history=r.history.map(h=>`<p><b>GW${h.gw}</b> · ${gap(h.gap)} · ${escape(h.chip||'No chip')}<br>${h.arrivals===null?'Starting snapshot':h.arrivals.length?'In · '+h.arrivals.map(escape).join(', '):'No squad changes'}</p>`).join('');
+  const possible=Object.entries(r.scenario).map(([gw,c])=>'GW'+gw+' '+escape(c)).join(' · ');
+  return `<details style="padding:8px 0;border-top:1px solid #354760"><summary style="cursor:pointer">#${r.rank} ${escape(r.name)} · ${gap(latest.gap)} · ${r.remaining.length} chips left</summary>
+   ${history}
+   ${r.restored?'<p>Free Hit ended. Projections use the pre-chip squad.</p>':''}
+   <p><b>Available through GW${review.expiry}</b> · ${r.remaining.map(escape).join(', ')||'None'}</p>
+   <p class="subtle">Possible chip plan · ${possible||'No chip projected'}</p></details>`;
+ }).join('');
+ const leader=risk.opponents?.find(r=>r.rank===1);
+ const tracker=opponents?`<details style="margin:14px 0"><summary style="cursor:pointer;font-weight:700">Rival squads &amp; chips · through GW${risk.observed_gw}</summary>
+ <p class="subtle">Gaps are relative to you. Each refresh uses published squads and scores. Future chip dates are simulations.</p>${opponents}</details>`:'';
  panel.innerHTML=`<p class="eyebrow">GW${review.next_gw}–${review.through} · Mini-league scenarios</p>
  <h3>Choose your strategy</h3>
+ ${leader?'<p>'+escape(leader.name)+' · '+gap(leader.history.at(-1).gap)+' · '+leader.remaining.length+' chips left through GW'+review.expiry+'</p>':''}
+ ${tracker}
  <p class="subtle">Compare projected points, first place and the risk of falling below rank ${risk.rank}. Green shows your preview. A tick marks matching GW${review.next_gw} transfers and chip use only.</p>
  <div style="display:grid;grid-template-columns:1fr repeat(3,auto);gap:8px;font-size:12px;align-items:center">
  <strong>Plan</strong><strong>Pts</strong><strong>First</strong><strong>Drop</strong>
  ${entries.map(([name,x],i)=>`<button type="button" data-choice="${i}" style="font:inherit;font-weight:700;color:inherit;border:1px solid #49617e;border-radius:8px;text-align:left;padding:9px 5px">${escape(name)}<small hidden data-match="${i}" style="color:#bcecff"><br>✓ GW${review.next_gw} decision</small></button><span>${x.points.toFixed(1)}</span><span>${percent(x.first)}</span><span>${percent(x.drop)}</span>`).join('')}</div>
  <div data-strategy-detail aria-live="polite"></div>
- <details><summary>How the odds are estimated</summary><p>${risk.count} shortlisted plans · ${risk.trials} shared simulations. Protect minimises rank loss, Balanced maximises points and Attack maximises first place at GW${review.through}. Each opponent has an assumed 50% chance of considering squad rebuilds. Both scenarios model remaining Bench Boost and Triple Captain. Rival budgets are estimates. Ordinary rival transfers and automatic substitutions are omitted. Small differences are uncertain.</p></details>`;
+ ${risk.picks.Resilient?'<p class="subtle">Resilient picks the plan with the best first-place odds in its weaker rival scenario.</p>':''}
+ <details><summary>How the odds are estimated</summary><p>${risk.count} shortlisted plans · ${risk.trials} shared simulations. Protect minimises rank loss, Balanced maximises points and Attack maximises first place at GW${review.through}. The main odds give equal weight to each rival keeping their squad or considering available Wildcard and Free Hit options. These weights are assumptions. Both scenarios model remaining Bench Boost and Triple Captain. Rival budgets are estimates. Ordinary rival transfers and automatic substitutions are omitted. Small differences are uncertain.</p></details>`;
  function select(name){
   const x=risk.picks[name];
   panel.querySelectorAll('[data-choice]').forEach((b,i)=>{
@@ -110,6 +127,7 @@ function showStrategies(review){
   ${items.join('')}
   <p>Free transfers · ${review.starting_ft} now → ${x.after} after GW${review.next_gw} → ${x.end} after GW${review.through}</p>
   <p>${x.shared}/15 shared with ${escape(risk.leader)}${x.elite==null?'':' · '+x.elite+' elite core picks'}</p>
+  ${x.first_by_scenario?'<p><b>Chance of first by GW'+review.through+'</b><br>Rivals keep squads · '+percent(x.first_by_scenario[0])+'<br>Rivals consider rebuilds · '+percent(x.first_by_scenario[1])+'</p>':''}
   <p>Opening XI differentials against the leader · ${x.differentials.map(escape).join(', ')||'None'}</p>
   <p class="subtle">Scenario preview only. Check chip readiness and selling prices before committing.</p>`;
  }
