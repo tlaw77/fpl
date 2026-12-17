@@ -3,6 +3,7 @@ from itertools import permutations, combinations
 from functools import lru_cache
 import json
 import random
+from rival_rebase import rebase
 from collections import Counter
 from pathlib import Path
 
@@ -17,6 +18,7 @@ def read(name):
 
 def evaluate():
     latest, strategy, optimizer = map(read, ['latest', 'strategy', 'full_squad_chip_optimizer'])
+    latest, reports = rebase(latest, strategy)
     first = latest['next_gw']
     expiry = 19 if first <= 19 else 38
     weeks = list(range(first, min(38, first + 5) + 1))
@@ -244,22 +246,27 @@ def evaluate():
                                 lines.append(line)
                                 score += sum(exp[g][i][0] for i in line)
                             if score > best_score:
-                                best_score, best_lines = score, lines
-            return best_lines
+                                best_score, best_lines, best_plan = score, lines, plan
+            return best_lines, best_plan
 
-        opponents = []
+        opponents, keep, optimise = [], [], []
         for r in latest['rivals']:
             ids = frozenset(p['player_id'] for p in r['picks'])
             if not ids <= players.keys() or len(ids)!=15:
                 return None
-            rebuilt = totals(rival_plan(r,ids,True))
-            retained = totals(rival_plan(r,ids,False))
+            rebuild_lines, plan = rival_plan(r,ids,True)
+            rebuilt = totals(rebuild_lines)
+            retained = totals(rival_plan(r,ids,False)[0])
+            keep.append([x+r['total_points'] for x in retained])
+            optimise.append([x+r['total_points'] for x in rebuilt])
+            reports[len(opponents)]['scenario'] = plan
             # Equal scenario weights, independently sampled per rival, shared by every plan.
             rng = random.Random(f"rival:{first}:{r['entry_id']}")
             scores = [a if rng.random()<.5 else b for a,b in zip(rebuilt,retained)]
             opponents.append([x+r['total_points'] for x in scores])
         if not opponents:
             return None
+        thresholds = [[max(row)-me['total_points'] for row in zip(*case)] for case in (keep, optimise)]
         standings = [sorted(row, reverse=True) for row in zip(*opponents)]
         baseline = sum(base[g][0] for g in weeks)
         options = []
@@ -269,6 +276,7 @@ def evaluate():
                             for x,table in zip(scores,standings))
             ordered = sorted(scores)
             options.append(dict(points=round(baseline+key[0],2),gain=round(key[0],2),
+                first_by_scenario=[sum(x>cut for x,cut in zip(scores,limits)) for limits in thresholds],
                 first=ranks[1],drop=sum(v for rank,v in ranks.items() if rank>me['rank']),
                 low=round(ordered[trials//10]),high=round(ordered[9*trials//10]),
                 moves=moves,plan=plan,after=next_ft,end=key[2],hits=hits,
@@ -278,12 +286,13 @@ def evaluate():
                      Balanced=lambda x:(x['points'],x['end'],x['elite']),
                      Attack=lambda x:(x['first'],x['points'],-x['shared']))
         picks = {name:max(options,key=objective) for name,objective in modes.items()}
+        picks['Resilient'] = max(options, key=lambda x:(min(x['first_by_scenario']), x['first'], x['points']))
         for delay in (1,2) if start_ft else ():
             recovery = [x for x in options if any(t['gw']==first and len(t['moves'])==start_ft and not t['hit'] for t in x['moves'])
                         and any(c['chip']=='Wildcard' and c['gw']==first+delay for c in x['plan'])]
             if recovery:
                 picks[f'Spend {start_ft} · GW{first+delay} Wildcard'] = max(recovery,key=modes['Attack'])
-        return dict(trials=trials,count=len(options),rank=me['rank'],leader=leader['team_name'],picks=picks)
+        return dict(observed_gw=latest['current_gw'], opponents=reports, trials=trials,count=len(options),rank=me['rank'],leader=leader['team_name'],picks=picks)
 
     return dict(source_utc=latest.get("generated_at_utc"),risk=compare(),next_gw=first, expiry=expiry, remaining=chips, slots=expiry-first+1,
                 through=weeks[-1], action=ranked[0][0], gain=round(ranked[0][1][0][0], 1),
