@@ -4,6 +4,7 @@ from functools import lru_cache
 import json
 import random
 from rival_rebase import rebase
+import league_strategy as league
 from collections import Counter
 from pathlib import Path
 
@@ -203,6 +204,8 @@ def evaluate():
     def compare():
         # Shared draws ensure a player owned by two managers scores identically.
         trials = 3000
+        archive, profiles, review = league.history(latest)
+        extension = league.tail(archive, weeks[-1], trials, len(reports))
         @lru_cache(None)
         def draws(g,i):
             rng = random.Random(f'{first}:{g}:{i}')
@@ -249,7 +252,27 @@ def evaluate():
                                 best_score, best_lines, best_plan = score, lines, plan
             return best_lines, best_plan
 
-        opponents, keep, optimise = [], [], []
+        # A rival who defers a rebuild can instead make one affordable free move.
+        def respond(ids,r):
+            moves = []
+            for out in sorted(ids):
+                for i in players:
+                    if i in ids or players[i]['position'] != players[out]['position']:
+                        continue
+                    if price[i]>price[out]+round((r.get('bank') or 0)*10) or players[i].get('availability')!=1:
+                        continue
+                    if values[i]>values[out]:
+                        moves.append((values[i]-values[out],i,out))
+            best, chosen = sum(projections(ids)[g][0] for g in weeks), ids
+            for _,i,out in sorted(moves, reverse=True)[:30]:
+                new = (ids-{out})|{i}
+                if legal(new):
+                    score = sum(projections(new)[g][0] for g in weeks)
+                    if score>best:
+                        best,chosen = score,new
+            return chosen
+
+        opponents, keep, optimise, responses = [], [], [], []
         for r in latest['rivals']:
             ids = frozenset(p['player_id'] for p in r['picks'])
             if not ids <= players.keys() or len(ids)!=15:
@@ -260,39 +283,83 @@ def evaluate():
             keep.append([x+r['total_points'] for x in retained])
             optimise.append([x+r['total_points'] for x in rebuilt])
             reports[len(opponents)]['scenario'] = plan
-            # Equal scenario weights, independently sampled per rival, shared by every plan.
+            profile = profiles[r['entry_id']]
+            changed = respond(ids,r)
+            profile['target'] = next((players[i]['player'] for i in changed-ids),None)
+            reports[len(opponents)]['profile'] = profile
+            move_scores = totals(rival_plan(r,changed,False)[0]) if changed != ids else retained
+            responses.append([x+r['total_points'] for x in move_scores])
+            # Rebuild intentions remain unknown. Condition ordinary moves on observed frequency.
             rng = random.Random(f"rival:{first}:{r['entry_id']}")
-            scores = [a if rng.random()<.5 else b for a,b in zip(rebuilt,retained)]
+            can_rebuild = any(c in reports[len(opponents)]['remaining'] for c in ('Free Hit','Wildcard'))
+            scores = [a if can_rebuild and rng.random()<.5 else c if rng.random()<profile['move_rate'] else b
+                      for a,b,c in zip(rebuilt,retained,move_scores)]
             opponents.append([x+r['total_points'] for x in scores])
         if not opponents:
             return None
         thresholds = [[max(row)-me['total_points'] for row in zip(*case)] for case in (keep, optimise)]
         standings = [sorted(row, reverse=True) for row in zip(*opponents)]
+        response_cut = [max(row)-me['total_points'] for row in zip(*responses)]
+        season = [sorted((score+extra-me['total_points'] for score,extra in zip(table,noise)),reverse=True)
+                  for table,noise in zip(zip(*opponents),extension)]
         baseline = sum(base[g][0] for g in weeks)
-        options = []
+        options, details = [], {}
         for key,lines,hits,plan,moves,opening,next_ft in finalists.values():
             scores = [x-hits for x in totals(lines)]
             ranks = Counter(1+sum(other>=me['total_points']+x for other in table)
                             for x,table in zip(scores,standings))
             ordered = sorted(scores)
             options.append(dict(points=round(baseline+key[0],2),gain=round(key[0],2),
+                season_first=sum(x>row[0] for x,row in zip(scores,season)) if season else None,
+                response_first=sum(x>cut for x,cut in zip(scores,response_cut)),
                 first_by_scenario=[sum(x>cut for x,cut in zip(scores,limits)) for limits in thresholds],
                 first=ranks[1],drop=sum(v for rank,v in ranks.items() if rank>me['rank']),
                 low=round(ordered[trials//10]),high=round(ordered[9*trials//10]),
                 moves=moves,plan=plan,after=next_ft,end=key[2],hits=hits,
                 shared=len(opening & leader_ids),elite=len(opening & core) if core else None,
                 differentials=[players[i]['player'] for i in sorted(set(lines[0])-leader_ids,key=lambda i:(-exp[first][i][0],i))]))
+            details[id(options[-1])] = (lines,opening,hits)
         modes = dict(Protect=lambda x:(-x['drop'],x['points'],x['shared'],x['elite']),
                      Balanced=lambda x:(x['points'],x['end'],x['elite']),
                      Attack=lambda x:(x['first'],x['points'],-x['shared']))
         picks = {name:max(options,key=objective) for name,objective in modes.items()}
         picks['Resilient'] = max(options, key=lambda x:(min(x['first_by_scenario']), x['first'], x['points']))
+        objective = 'season_first' if season else 'first'
+        peak = max(x[objective] for x in options)
+        close = [x for x in options if peak-x[objective] <= trials*.01]
+        # More protection near the top. Prioritise upside when the deficit grows.
+        gap = max(r['total_points'] for r in latest['rivals'])-me['total_points']
+        pressure = min(1,max(0,gap/(3*max(1,39-first))))
+        picks['Adaptive'] = max(close,key=lambda x:(x[objective]-(1-pressure)*x['drop']*.2,
+                                                    x['after'],x['points']))
         for delay in (1,2) if start_ft else ():
             recovery = [x for x in options if any(t['gw']==first and len(t['moves'])==start_ft and not t['hit'] for t in x['moves'])
                         and any(c['chip']=='Wildcard' and c['gw']==first+delay for c in x['plan'])]
             if recovery:
                 picks[f'Spend {start_ft} · GW{first+delay} Wildcard'] = max(recovery,key=modes['Attack'])
-        return dict(observed_gw=latest['current_gw'], opponents=reports, trials=trials,count=len(options),rank=me['rank'],leader=leader['team_name'],picks=picks)
+        for x in picks.values():
+            if 'captains' in x:
+                continue
+            lines,opening,hits = details[id(x)]
+            xi, cap = projections(opening)[first][4:6]
+            extra = lines[0].count(cap)-1
+            base_scores = [v-hits for v in totals(lines)]
+            x['captains'] = []
+            for i in sorted(xi,key=lambda i:(-exp[first][i][0],i)):
+                alt = [v+extra*(a-b) for v,a,b in zip(base_scores,draws(first,i),draws(first,cap))]
+                x['captains'].append(dict(name=players[i]['player'],default=i==cap,
+                    points=round(exp[first][i][0],2), leader=i in leader_ids,
+                    owners=sum(any(p['player_id']==i for p in r['picks']) for r in latest['rivals']),
+                    elite=i in core, availability=players[i].get('availability'),
+                    first=sum(v+me['total_points']>table[0] for v,table in zip(alt,standings)),
+                    drop=sum(v+me['total_points']<=table[me['rank']-1] for v,table in zip(alt,standings))
+                         if me['rank']<=len(opponents) else 0))
+            if season:
+                x['season_top_two'] = sum(len(row)<2 or v>row[1] for v,row in zip(base_scores,season))
+                x['season_rank'] = round(1+sum(sum(z>=v for z in row) for v,row in zip(base_scores,season))/trials,2)
+            x['bank_after'] = round(budget['bank']-cost(current,opening,current)/10,1)
+        return dict(history_size=len(archive), audit=review, gap=gap, objective=objective,
+                    observed_gw=latest['current_gw'], opponents=reports, trials=trials,count=len(options),rank=me['rank'],leader=leader['team_name'],picks=picks)
 
     return dict(source_utc=latest.get("generated_at_utc"),risk=compare(),next_gw=first, expiry=expiry, remaining=chips, slots=expiry-first+1,
                 through=weeks[-1], action=ranked[0][0], gain=round(ranked[0][1][0][0], 1),
