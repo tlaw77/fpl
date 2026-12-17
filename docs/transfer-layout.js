@@ -79,7 +79,7 @@ function showStrategies(review){
  const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
  const percent=count=>(100*count/risk.trials).toFixed(1)+'%';
  const entries=Object.entries(risk.picks);
- let selected='Balanced';
+ let selected=risk.picks.Adaptive?'Adaptive':'Balanced';
  try{selected=localStorage.getItem('fplRiskPreference')||selected}catch{}
  if(!Object.hasOwn(risk.picks,selected))selected='Balanced';
  const gap=n=>n===0?'level':Math.abs(n)+(n>0?' ahead':' behind');
@@ -89,24 +89,60 @@ function showStrategies(review){
   const possible=Object.entries(r.scenario).map(([gw,c])=>'GW'+gw+' '+escape(c)).join(' · ');
   return `<details style="padding:8px 0;border-top:1px solid #354760"><summary style="cursor:pointer">#${r.rank} ${escape(r.name)} · ${gap(latest.gap)} · ${r.remaining.length} chips left</summary>
    ${history}
+   ${r.profile?`<p>Transfers in ${r.profile.active} of ${r.profile.sample} ordinary weeks · hits in ${r.profile.hits}</p>
+   <p>Most frequent captain · ${r.profile.captain?escape(r.profile.captain[0])+' ('+r.profile.captain[1]+' weeks)':'No history'}</p>
+   <p>Modelled transfer target · ${escape(r.profile.target||'Keep squad')}</p>`:''}
    ${r.restored?'<p>Free Hit ended. Projections use the pre-chip squad.</p>':''}
    <p><b>Available through GW${review.expiry}</b> · ${r.remaining.map(escape).join(', ')||'None'}</p>
    <p class="subtle">Possible chip plan · ${possible||'No chip projected'}</p></details>`;
  }).join('');
  const leader=risk.opponents?.find(r=>r.rank===1);
+ function audit(){
+  const a=risk.audit;
+  if(!a?.weeks?.length)return '';
+  return `<details style="margin:12px 0"><summary><b>Decision review · last three completed weeks</b></summary>
+  <p>Across the archive, ${a.matches} transfers matched an earlier recommendation. Incoming players scored ${a.net>=0?'+':''}${a.net} points relative to those sold in the first week, before hits.</p>
+  ${a.weeks.map(w=>`<p><b>GW${w.gw}</b> · ${escape(w.captain||'Captain unavailable')} ${w.points??'–'} pts before multiplier · bench ${w.bench??'–'} · hit cost ${w.hit}<br>${w.moves.map(m=>escape(m.route)+' ('+(m.delta>0?'+':'')+m.delta+')'+(m.matched?' ✓':'')).join('<br>')||'No recorded move'}</p>`).join('')}
+  <small>✓ matches a saved recommendation. Player scores alone cannot establish your XI gain or the quality of a longer-term move.</small></details>`;
+ }
+ function strategyDetails(x){
+  if(!x.captains?.length)return '';
+  const best=key=>x.captains.reduce((a,b)=>key(b)>key(a)?b:a);
+  const c=best(p=>p.first),safe=best(p=>-p.drop);
+  const differential=x.captains.filter(p=>!p.leader).sort((a,b)=>b.points-a.points)[0];
+  const bank=risk.picks['Bank transfers'];
+  const swing=bank?((x.first-bank.first)*100/risk.trials).toFixed(1):null;
+  const leverage=x.captains.filter(p=>!p.leader&&p.leverage!=null).sort((a,b)=>b.leverage-a.leverage)[0];
+  const roll=x.after>review.starting_ft?'Adds a free transfer':'';
+  return `<section style="border-top:1px solid #45617c;margin:12px 0;padding-top:10px">
+  ${x.season_first!=null?`<b>GW38 · estimated finish</b><p>First ${percent(x.season_first)} · top two ${percent(x.season_top_two)} · mean rank ${x.season_rank}</p>
+  <small>After GW${review.through}, assumes equal scoring strength and resamples league swings from ${risk.history_size} archived weeks. Future fixtures and chips beyond the forecast are not modelled individually.</small>`:'<p>Season estimate needs eight complete league weeks.</p>'}
+  <p>GW${review.next_gw} squad budget left · £${x.bank_after.toFixed(1)}m ${roll?' · '+roll:''}</p>
+  ${bank&&x!==bank?`<p>Compared with banking · ${swing>0?'+':''}${swing} percentage points for first by GW${review.through} · ${x.after-bank.after} free transfers next week</p>`:''}
+  ${x.cover?`<details><summary>What if ${escape(risk.leader)} covers your pick?</summary><p>GW${review.next_gw+1} · ${escape(x.cover.outgoing)} → ${escape(x.cover.incoming)}. With rival rebuilds deferred, your chance of first by GW${review.through} changes from ${percent(x.first_by_scenario[0])} to ${percent(x.cover.first)}. This tests one affordable response using estimated funds.</p></details>`:''}
+  <p>Chance of first by GW${review.through} if rivals each take one improving move where available and defer rebuilds · ${percent(x.response_first)}</p>
+  <details><summary><b>Captaincy &amp; differentials · GW${review.next_gw}</b></summary>
+  <p>Highest first-place chance · ${escape(c.name)}<br>Lowest drop risk · ${escape(safe.name)}<br>Best projected outside ${escape(risk.leader)}’s squad · ${escape(differential?.name||'None')}</p>
+  ${leverage?`<p>Highest differential score outside the rival squad · ${escape(leverage.name)} (${leverage.leverage}). This multiplies projected points by the share of rivals without the player.</p>`:''}
+  <small>Only your opening captain changes. First and drop are through GW${review.through}. Points are before multiplier. ★ marks the projected captain.</small>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) repeat(3,auto);gap:8px;font-size:12px;margin:12px 0;overflow-wrap:anywhere"><b>Player</b><b>Pts</b><b>First</b><b>Drop</b>
+  ${x.captains.map(p=>`<span>${p.default?'★ ':''}${escape(p.name)}<br><small>${p.owners}/${risk.opponents.length} rivals${p.elite?' · elite core':''}${p.availability<1?' · check news':''}</small></span><span>${p.points}</span><span>${percent(p.first)}</span><span>${percent(p.drop)}</span>`).join('')}</div></details>
+  <p><b>Review after each deadline</b> · Recheck rival chips, squad overlap, prices and minutes before following later moves.</p></section>`;
+ }
  const tracker=opponents?`<details style="margin:14px 0"><summary style="cursor:pointer;font-weight:700">Rival squads &amp; chips · through GW${risk.observed_gw}</summary>
  <p class="subtle">Gaps are relative to you. Each refresh uses published squads and scores. Future chip dates are simulations.</p>${opponents}</details>`:'';
  panel.innerHTML=`<p class="eyebrow">GW${review.next_gw}–${review.through} · Mini-league scenarios</p>
  <h3>Choose your strategy</h3>
  ${leader?'<p>'+escape(leader.name)+' · '+gap(leader.history.at(-1).gap)+' · '+leader.remaining.length+' chips left through GW'+review.expiry+'</p>':''}
- ${tracker}
- <p class="subtle">Compare projected points, first place and the risk of falling below rank ${risk.rank}. Green shows your preview. A tick marks matching GW${review.next_gw} transfers and chip use only.</p>
+ ${tracker}${audit()}
+ ${risk.picks.Adaptive?`<p><b>Adaptive</b> favours first place by GW${risk.objective==='season_first'?38:review.through}. Within one percentage point of the best estimate, it weighs drop risk more when the gap is small. This is a strategy preview.</p>`:''}
+ <p class="subtle">Through GW${review.through}, compare projected points, first place and the risk of falling below rank ${risk.rank}. Green shows your preview. A tick marks matching GW${review.next_gw} transfers and chip use only.</p>
  <div style="display:grid;grid-template-columns:1fr repeat(3,auto);gap:8px;font-size:12px;align-items:center">
  <strong>Plan</strong><strong>Pts</strong><strong>First</strong><strong>Drop</strong>
  ${entries.map(([name,x],i)=>`<button type="button" data-choice="${i}" style="font:inherit;font-weight:700;color:inherit;border:1px solid #49617e;border-radius:8px;text-align:left;padding:9px 5px">${escape(name)}<small hidden data-match="${i}" style="color:#bcecff"><br>✓ GW${review.next_gw} decision</small></button><span>${x.points.toFixed(1)}</span><span>${percent(x.first)}</span><span>${percent(x.drop)}</span>`).join('')}</div>
  <div data-strategy-detail aria-live="polite"></div>
  ${risk.picks.Resilient?'<p class="subtle">Resilient picks the plan with the best first-place odds in its weaker rival scenario.</p>':''}
- <details><summary>How the odds are estimated</summary><p>${risk.count} shortlisted plans · ${risk.trials} shared simulations. Protect minimises rank loss, Balanced maximises points and Attack maximises first place at GW${review.through}. The main odds give equal weight to each rival keeping their squad or considering available Wildcard and Free Hit options. These weights are assumptions. Both scenarios model remaining Bench Boost and Triple Captain. Rival budgets are estimates. Ordinary rival transfers and automatic substitutions are omitted. Small differences are uncertain.</p></details>`;
+ <details><summary>How the odds are estimated</summary><p>${risk.count} shortlisted plans · ${risk.trials} shared simulations. Protect minimises rank loss, Balanced maximises points and Attack maximises first place at GW${review.through}. Where available, the model assumes a 50% chance of considering a rebuild. Otherwise it uses past transfer frequency to sample one possible move. Both scenarios model remaining Bench Boost and Triple Captain. Rival budgets are estimates. Later ordinary transfers and automatic substitutions are omitted. Small differences are uncertain.</p></details>`;
  function select(name){
   const x=risk.picks[name];
   panel.querySelectorAll('[data-choice]').forEach((b,i)=>{
@@ -115,16 +151,28 @@ function showStrategies(review){
    b.style.background=active?'#145e52':'#15253a';
   });
   const steps=[...x.plan,...x.moves].sort((a,b)=>a.gw-b.gw);
+  for(let gw=review.next_gw;gw<=review.through;gw++){
+   if(!steps.some(s=>s.gw===gw))steps.push({gw,moves:[gw>review.expiry?'Reassess next chip window':'Roll / review']});
+  }
+  steps.sort((a,b)=>a.gw-b.gw);
+  let ft=review.starting_ft;
   const items=steps.map(step=>{
    const title=step.chip||step.moves.join(' + ');
    const names=step.squad||step.bench;
-   const line='GW'+step.gw+' · '+escape(title);
+   const last=steps.filter(s=>s.gw===step.gw).at(-1)===step;
+   if(last){
+    const same=steps.filter(s=>s.gw===step.gw);
+    const spent=x.moves.find(s=>s.gw===step.gw)?.moves.length||0;
+    if(!same.some(s=>['Free Hit','Wildcard'].includes(s.chip)))ft=Math.min(5,Math.max(0,ft-spent)+1);
+   }
+   const line='GW'+step.gw+' · '+escape(title)+(last?' <small>('+ft+' FT next)</small>':'');
    return names?`<details><summary>${line}</summary><p>${names.map(escape).join(', ')}</p></details>`:`<p>${line}</p>`;
   });
   if(steps[0]?.gw!==review.next_gw)items.unshift('<p>GW'+review.next_gw+' · Roll</p>');
   q('[data-strategy-detail]',panel).innerHTML=`<h3>${escape(name)} · ${x.low}–${x.high} pts</h3>
   <p class="subtle">Middle 80% of simulated scores · ${x.hits} hit points</p>
-  ${items.join('')}
+  <h4>Provisional roadmap</h4>${items.join('')}
+  ${strategyDetails(x)}
   <p>Free transfers · ${review.starting_ft} now → ${x.after} after GW${review.next_gw} → ${x.end} after GW${review.through}</p>
   <p>${x.shared}/15 shared with ${escape(risk.leader)}${x.elite==null?'':' · '+x.elite+' elite core picks'}</p>
   ${x.first_by_scenario?'<p><b>Chance of first by GW'+review.through+'</b><br>Rivals keep squads · '+percent(x.first_by_scenario[0])+'<br>Rivals consider rebuilds · '+percent(x.first_by_scenario[1])+'</p>':''}
