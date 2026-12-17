@@ -3,10 +3,29 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from league_strategy import history, tail
+from league_strategy import history, tail, adaptive_policy
 
 
 class LeagueStrategyTests(unittest.TestCase):
+    def test_adaptive_horizon_and_gap(self):
+        points = dict(points=417,after=3,end=5,hits=0,season_first=900)
+        chase = dict(points=414,after=1,end=4,hits=0,season_first=1150)
+        policy,rank = adaptive_policy(16,21,3000,True)
+        self.assertEqual(policy['win_weight'],0)
+        self.assertEqual(policy['weeks_left'],23)
+        self.assertGreater(rank(points),rank(chase))
+        self.assertGreater(rank(points),rank(dict(points,after=1)))
+        self.assertEqual(rank(points),rank(dict(points,season_first=0)))
+        self.assertGreater(adaptive_policy(16,140,3000,True)[0]['win_weight'],0)
+        weights = [adaptive_policy(g,21,3000,True)[0]['win_weight'] for g in range(16,39)]
+        self.assertEqual(weights,sorted(weights))
+        for gap in (21,0,-12):
+            policy,rank = adaptive_policy(38,gap,3000,True)
+            self.assertEqual(policy['win_weight'],1)
+            self.assertGreater(rank(chase),rank(points))
+        _,rank = adaptive_policy(17,100,3000,False)
+        self.assertGreater(rank(dict(points,season_first=None)),rank(chase))
+
     def test_tail_is_paired_and_no_future_weeks_after_final(self):
         rows = [({'gw_points': 50}, [{'gw_points': i}, {'gw_points': i+5}]) for i in range(10)]
         sims = tail(rows, 20, 100, 2)
