@@ -38,6 +38,7 @@ function chipPanel(c){
  ${comparison('Bank this week',c.roll)}
  ${c.defer&&c.defer.moves.length?comparison('Best plan delaying the chip',c.defer):''}
  <small>These differences compare complete plans, including later moves. They are not the chip’s standalone value.</small>
+ <p><button type="button" style="padding:12px;background:#12675b;color:white;border:1px solid #68d7bd;border-radius:10px;font-weight:700" data-apply-strategy="Adaptive" data-snapshot="${esc(c.source_utc)}">Use Adaptive as draft · Pick Team</button></p>
  <details><summary>Review the 15 players and checks</summary>
  ${c.squad.map(p=>'<p>'+(p.new?'+ ':'')+esc(p.name)+' · '+esc(p.club)+' · £'+Number(p.price).toFixed(1)+'m</p>').join('')}
  <p>+ means a new player. ${c.watch.length?'Check availability for '+c.watch.map(esc).join(', ')+'. ':''}Verify selling prices, starting news and the deadline in FPL. No chip has been activated by this dashboard.</p></details></div>`;
