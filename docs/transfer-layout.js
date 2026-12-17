@@ -22,11 +22,12 @@ function render(){
  // Do not suppress the existing fallback until a current decision has rendered.
  if(!signal)return;
  let nav=q('[data-transfer-layout]',view);
- if(!nav){nav=document.createElement('section');nav.dataset.transferLayout='1';nav.className='transfer-layout';nav.innerHTML='<div class="transfer-layout-heading"><p class="eyebrow" data-transfer-week></p><h2>Transfer planner</h2></div><nav aria-label="Transfer planner sections">'+Object.entries(MODES).map(([key,value])=>`<button type="button" data-transfer-mode="${key}" aria-pressed="${key===mode}">${value[0]}</button>`).join('')+'</nav><p data-transfer-help></p><p data-transfer-budget></p>';nav.addEventListener('click',e=>{const b=e.target.closest('[data-transfer-mode]');if(!b)return;mode=b.dataset.transferMode;render()});view.prepend(nav)}
+ if(!nav){nav=document.createElement('section');nav.dataset.transferLayout='1';nav.className='transfer-layout';nav.innerHTML='<div class="transfer-layout-heading"><p class="eyebrow" data-transfer-week></p><h2>Transfer planner</h2></div><nav aria-label="Transfer planner sections">'+Object.entries(MODES).map(([key,value])=>`<button type="button" data-transfer-mode="${key}" aria-pressed="${key===mode}">${value[0]}</button>`).join('')+'</nav><p data-transfer-help></p><p data-transfer-budget></p><p data-alignment hidden style="color:#8edcff;overflow-wrap:anywhere"></p>';nav.addEventListener('click',e=>{const b=e.target.closest('[data-transfer-mode]');if(!b)return;mode=b.dataset.transferMode;render()});view.prepend(nav)}
  if(view.firstElementChild!==nav)view.prepend(nav);
  if(view.dataset.transferMode!==mode)view.dataset.transferMode=mode;
  const d=window.FPLCoreData||{},a=d.decision_synthesis?.current_action||{},gw=d.next_gw||d.decision_synthesis?.next_gw;
  const text=(selector,value)=>{const el=q(selector,nav);if(el.textContent!==value)el.textContent=value};
+ updateAlignment(d,nav,view);
  text('[data-transfer-week]',gw?`PLANNING FOR GW${gw}`:'TRANSFER PLANNING');
  text('[data-transfer-help]',MODES[mode][1]);
  const ft=d.free_transfers_remaining_next_gw??a.free_transfers_remaining,bank=d.current_bank??d.me?.bank;
@@ -37,11 +38,42 @@ function render(){
  // The brief's legacy metrics duplicate the heuristic leader and otherwise lack a stable selector.
  if(signal)[...host.children].filter(el=>/IMPACT OF RECOMMENDED TRANSFER|WHAT THE MODEL IMPROVES/.test(q('.eyebrow',el)?.textContent||'')).forEach(el=>setGroup(el,'obsolete'));
 }
+let latestReview;
+function updateAlignment(d,nav,view){
+ const review=latestReview, syn=d.decision_synthesis, a=syn?.current_action;
+ const gw=d.next_gw, summary=q('[data-alignment]',nav);
+ const panel=q('[data-strategy-review]',view);
+ if(review && review.next_gw!==gw)panel?.remove();
+ const entries=Object.entries(review?.risk?.picks||{});
+ const normal=s=>s.normalize('NFC').replace(/\s*(?:→|->)\s*/g,'→').trim().toLowerCase();
+ const key=moves=>JSON.stringify(moves.map(normal).sort());
+ const moves=a?.action==='TRANSFER'?(a.headline||'').split('+'):[];
+ const ready=gw && review?.next_gw===gw && entries.length && syn?.next_gw===gw &&
+   !a?.completed_transfer && (a?.action==='HOLD'||(moves.length===a?.transfer_count && moves.every(m=>normal(m).includes('→'))));
+ const chip=syn?.chips?.action;
+ const known=ready && !!chip;
+ const matches=[];
+ entries.forEach(([name,x],i)=>{
+  const planned=x.moves.filter(m=>m.gw===gw).flatMap(m=>m.moves);
+  const plannedChip=x.plan.find(p=>p.gw===gw && p.chip)?.chip||'HOLD';
+  const match=known && key(planned)===key(moves) &&
+   normal(chip).replace(/[ _-]/g,'')===normal(plannedChip).replace(/[ _-]/g,'');
+  if(match)matches.push(name);
+  const badge=panel?.querySelector('[data-match="'+i+'"]');
+  if(badge)badge.hidden=!match;
+ });
+ const label=!known?'Strategy comparison unavailable':matches.length?
+  'GW'+gw+' decision matches '+matches.length+' of '+entries.length+' plans · '+matches.join(' / '):
+  'No listed plan matches the GW'+gw+' decision';
+ if(summary.textContent!==label)summary.textContent=label;
+ summary.hidden=mode!=='decision' || !review;
+}
 function showStrategies(review){
  const risk=review?.risk;
  const view=q('#view-transfer');
  if(!view||!risk||review.next_gw!==window.FPLCoreData?.next_gw)return;
  const panel=document.createElement('section');
+ latestReview=review;
  panel.dataset.strategyReview='1';
  panel.className='dc-card';
  const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -52,10 +84,10 @@ function showStrategies(review){
  if(!Object.hasOwn(risk.picks,selected))selected='Balanced';
  panel.innerHTML=`<p class="eyebrow">GW${review.next_gw}–${review.through} · Mini-league scenarios</p>
  <h3>Choose your strategy</h3>
- <p class="subtle">Compare projected points, first place and the risk of falling below rank ${risk.rank}. Tap a plan to inspect it.</p>
+ <p class="subtle">Compare projected points, first place and the risk of falling below rank ${risk.rank}. Green shows your preview. A tick marks matching GW${review.next_gw} transfers and chip use only.</p>
  <div style="display:grid;grid-template-columns:1fr repeat(3,auto);gap:8px;font-size:12px;align-items:center">
  <strong>Plan</strong><strong>Pts</strong><strong>First</strong><strong>Drop</strong>
- ${entries.map(([name,x],i)=>`<button type="button" data-choice="${i}" style="font:inherit;font-weight:700;color:inherit;border:1px solid #49617e;border-radius:8px;text-align:left;padding:9px 5px">${escape(name)}</button><span>${x.points.toFixed(1)}</span><span>${percent(x.first)}</span><span>${percent(x.drop)}</span>`).join('')}</div>
+ ${entries.map(([name,x],i)=>`<button type="button" data-choice="${i}" style="font:inherit;font-weight:700;color:inherit;border:1px solid #49617e;border-radius:8px;text-align:left;padding:9px 5px">${escape(name)}<small hidden data-match="${i}" style="color:#bcecff"><br>✓ GW${review.next_gw} decision</small></button><span>${x.points.toFixed(1)}</span><span>${percent(x.first)}</span><span>${percent(x.drop)}</span>`).join('')}</div>
  <div data-strategy-detail aria-live="polite"></div>
  <details><summary>How the odds are estimated</summary><p>${risk.count} shortlisted plans · ${risk.trials} shared simulations. Protect minimises rank loss, Balanced maximises points and Attack maximises first place at GW${review.through}. Each opponent has an assumed 50% chance of considering squad rebuilds. Both scenarios model remaining Bench Boost and Triple Captain. Rival budgets are estimates. Ordinary rival transfers and automatic substitutions are omitted. Small differences are uncertain.</p></details>`;
  function select(name){
