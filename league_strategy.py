@@ -70,3 +70,26 @@ def tail(rows, through, trials, count):
         sample = rng.choices(diffs,k=38-through)
         result.append([sum(col)-(38-through)*mean for col,mean in zip(zip(*sample),means)])
     return result
+
+
+def adaptive_policy(first, gap, trials, season_available):
+    """Preference curve, not a calibrated probability. Gap is positive when trailing."""
+    left = max(1, 39-first)
+    pace = max(0, gap)/left
+    # GW26 starts the run-in. Earlier, only a large deficit brings forward urgency.
+    phase = min(1., max(0., (first-25)/13))
+    chase = min(1., max(0., (pace-2)/4))
+    weight = phase + (1-phase)*.4*chase if season_available else 0.
+    policy = dict(weeks_left=left, pace=round(pace,2), win_weight=round(weight,4),
+                  season_available=season_available, phase=round(phase,4))
+
+    def rank(plan):
+        # Shrink the flexibility bonus as remaining chances to spend disappear.
+        future = min(1., (left-1)/5)
+        bonus = future*(.4*plan['after'] + (.2*plan['end'] if left>6 else 0))
+        points = plan['points'] + bonus
+        win = 100*plan['season_first']/trials if season_available else 0
+        value = (1-weight)*points + weight*win
+        return (round(value,8), plan['points'], -plan['hits'], plan['after'])
+
+    return policy, rank
