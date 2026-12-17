@@ -78,7 +78,7 @@ function showStrategies(review){
  const view=q('#view-transfer');
  if(!view||!risk||review.next_gw!==window.FPLCoreData?.next_gw)return;
  const panel=document.createElement('section');
- latestReview=review;
+ latestReview=review;window.FPLStrategyDraft?.setReview(review);
  panel.dataset.strategyReview='1';
  panel.className='dc-card';
  const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -193,6 +193,7 @@ function showStrategies(review){
   <p>${x.shared}/15 shared with ${escape(risk.leader)}${x.elite==null?'':' · '+x.elite+' elite core picks'}</p>
   <details><summary>First-place odds by rival strategy</summary>${x.first_by_scenario?'<p><b>Chance of first by GW'+review.through+'</b><br>Rivals keep squads · '+percent(x.first_by_scenario[0])+'<br>Rivals consider rebuilds · '+percent(x.first_by_scenario[1])+'</p>':''}
   </details><p>Opening XI differentials against the leader · ${x.differentials.map(escape).join(', ')||'None'}</p>
+  <button style="padding:12px;background:#12675b;color:white;border:1px solid #68d7bd;border-radius:10px;font-weight:700" type="button" data-snapshot="${escape(review.source_utc)}" data-apply-strategy="${escape(name).replaceAll('"','&quot;')}">Use ${escape(name)} as draft · Pick Team</button>
   <p class="subtle">Scenario preview only. Check chip readiness and selling prices before committing.</p>`;
  }
  panel.addEventListener('click',event=>{
