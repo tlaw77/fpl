@@ -332,11 +332,37 @@ def evaluate():
         pressure = min(1,max(0,gap/(3*max(1,39-first))))
         picks['Adaptive'] = max(close,key=lambda x:(x[objective]-(1-pressure)*x['drop']*.2,
                                                     x['after'],x['points']))
+        rolls = [x for x in options if not any(t['gw']==first for t in x['moves']+x['plan'])]
+        if rolls:
+            picks['Bank transfers'] = max(rolls,key=lambda x:(x[objective],x['points']))
         for delay in (1,2) if start_ft else ():
             recovery = [x for x in options if any(t['gw']==first and len(t['moves'])==start_ft and not t['hit'] for t in x['moves'])
                         and any(c['chip']=='Wildcard' and c['gw']==first+delay for c in x['plan'])]
             if recovery:
                 picks[f'Spend {start_ft} · GW{first+delay} Wildcard'] = max(recovery,key=modes['Attack'])
+        @lru_cache(None)
+        def cover(target):
+            # One possible response by the front rival next week, no squad chip.
+            if len(weeks)<2 or target in leader_ids:
+                return None
+            bank = round((leader.get('bank') or 0)*10)
+            replacements = []
+            for old in sorted(leader_ids):
+                if players[old]['position'] != players[target]['position'] or price[target]>price[old]+bank:
+                    continue
+                new = (frozenset(leader_ids)-{old})|{target}
+                if legal(new):
+                    replacements.append((sum(projections(new)[g][0] for g in weeks[1:]),old,new))
+            if not replacements:
+                return None
+            _,old,new = max(replacements)
+            original = frozenset(leader_ids)
+            plan = rival_plan(leader,original,False)[1]
+            changed = totals([lineup(new if g>first else original,g,plan.get(g)) for g in weeks])
+            others = [row for row,r in zip(keep,latest['rivals']) if r['entry_id']!=leader['entry_id']]
+            thresholds = [max(group)-me['total_points'] for group in zip([v+leader['total_points'] for v in changed],*others)]
+            return players[old]['player'],thresholds
+
         for x in picks.values():
             if 'captains' in x:
                 continue
@@ -354,6 +380,15 @@ def evaluate():
                     first=sum(v+me['total_points']>table[0] for v,table in zip(alt,standings)),
                     drop=sum(v+me['total_points']<=table[me['rank']-1] for v,table in zip(alt,standings))
                          if me['rank']<=len(opponents) else 0))
+            for p in x['captains']:
+                p['leverage'] = round(p['points']*(1-p['owners']/len(reports)),2)
+            for i in sorted(set(xi)-leader_ids,key=lambda i:(-exp[first][i][0],i)):
+                response = cover(i)
+                if response:
+                    old,cuts = response
+                    x['cover'] = dict(incoming=players[i]['player'], outgoing=old,
+                                     first=sum(v>cut for v,cut in zip(base_scores,cuts)))
+                    break
             if season:
                 x['season_top_two'] = sum(len(row)<2 or v>row[1] for v,row in zip(base_scores,season))
                 x['season_rank'] = round(1+sum(sum(z>=v for z in row) for v,row in zip(base_scores,season))/trials,2)
