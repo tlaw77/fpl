@@ -37,11 +37,11 @@ function execution(d={},signal=fromSynthesis(d.decision_synthesis||{})){
  const completed=review?.completed_transfer;
  if(completed&&Number(completed.event)===Number(d.next_gw)&&completed.source==='local_execution_confirmation')return{state:'completed',label:'TRANSFERS EXECUTED',title:'COMPLETED · REVIEW ADDITIONAL MOVES ONLY',canExecute:false,copy:`${completed.route||'Your transfers'} are recorded as done. News now affects lineup choices and any additional moves; do not repeat this route.`};
  if(signal.action!=='TRANSFER'||!signal.gateClear)return{state:'hold',label:'HOLD · NO FURTHER TRANSFER',title:'KEEP YOUR CURRENT SQUAD',canExecute:false,copy:review?.reason||'No additional transfer clears the full decision checks.'};
+ const budget=window.FPLTransferBudget?.decision(d);
+ if(budget&&!budget.ok)return{state:'unaffordable',label:'BUDGET CHECK',title:'TRANSFER NOT ACTIONABLE',canExecute:false,copy:budget.message};
  const age=Date.now()-Date.parse(report?.generated_at_utc||'');
  if(report&&(!Number.isFinite(age)||age<0||age>6*3600000))return{state:'team-news',label:'REFRESH TEAM NEWS',title:'NEWS CHECKS EXPIRED',canExecute:false,copy:'Refresh the recommendation and team news before executing.'};
  if(review?.execution_ready===false)return{state:'team-news',label:signal.hitCost?`WAIT · OPTIONAL −${signal.hitCost} HIT`:'WAIT FOR TEAM NEWS',title:'PLAN ONLY · NEWS UNRESOLVED',canExecute:false,copy:`${review.execution_reason||'Team news remains unresolved'}. Waiting buys information but can cost budget if incoming prices rise or selling values fall. An early move can secure affordability, while accepting injury, rotation and later-news risk. Check the current route cost and price evidence before deciding.`};
- const budget=window.FPLTransferBudget?.decision(d);
- if(budget&&!budget.ok)return{state:'unaffordable',label:'BUDGET CHECK',title:'TRANSFER NOT ACTIONABLE',canExecute:false,copy:budget.message};
  const hours=n(d.hours_to_deadline,d.deadline_context?.hours_to_deadline),phase=String(d.deadline_context?.phase||'normal').toLowerCase();
  if(signal.action!=='TRANSFER'||!signal.gateClear)return{state:'hold',label:'HOLD',title:'NO CALL TO ACTION YET',canExecute:false,copy:'Keep the transfer banked unless the full active-route gate clears.'};
  if(phase==='locked')return{state:'closed',label:'WINDOW CLOSED',title:'DECISION WINDOW CLOSED',canExecute:false,copy:'The deadline has passed; keep the route as review evidence only.'};
