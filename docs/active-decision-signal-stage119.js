@@ -36,6 +36,12 @@ function execution(d={},signal=fromSynthesis(d.decision_synthesis||{})){
  const review=d.decision_synthesis?.current_action,report=d.decision_synthesis?.team_news_review;
  const completed=review?.completed_transfer;
  if(completed&&Number(completed.event)===Number(d.next_gw)&&completed.source==='local_execution_confirmation')return{state:'completed',label:'TRANSFERS EXECUTED',title:'COMPLETED · REVIEW ADDITIONAL MOVES ONLY',canExecute:false,copy:`${completed.route||'Your transfers'} are recorded as done. News now affects lineup choices and any additional moves; do not repeat this route.`};
+ const chip=d.decision_synthesis?.chips?.review;
+ if(chip&&chip.gw===d.next_gw&&chip.source_utc===d.generated_at_utc){
+  if(Date.parse(d.next_deadline_utc)<=Date.now())return{state:'closed',label:'WINDOW CLOSED',title:'DECISION WINDOW CLOSED',canExecute:false,copy:'Waiting for the next gameweek.'};
+  return {state:'chip-review',label:'REVIEW '+chip.chip.toUpperCase(),title:'GW'+chip.gw+' · CHIP DECISION',
+   canExecute:false,copy:d.decision_synthesis.chips.reason};
+ }
  if(signal.action!=='TRANSFER'||!signal.gateClear)return{state:'hold',label:'HOLD · NO FURTHER TRANSFER',title:'KEEP YOUR CURRENT SQUAD',canExecute:false,copy:review?.reason||'No additional transfer clears the full decision checks.'};
  const budget=window.FPLTransferBudget?.decision(d);
  if(budget&&!budget.ok)return{state:'unaffordable',label:'BUDGET CHECK',title:'TRANSFER NOT ACTIONABLE',canExecute:false,copy:budget.message};
