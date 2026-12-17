@@ -238,6 +238,24 @@ def route_balance(step, latest, pool, budget):
         return None
 
 
+def current_chip_review(latest, review, remaining_ft):
+    gw = latest.get('next_gw')
+    if not gw or not latest.get('generated_at_utc') or (
+        review.get('source_utc') != latest['generated_at_utc']
+        or review.get('next_gw') != gw or review.get('starting_ft') != remaining_ft
+    ):
+        return None
+    risk = review.get('risk') or {}
+    plan = risk.get('chip_comparison')
+    if not plan or plan.get('chip') not in review.get('remaining', []):
+        return None
+    if len({p['id'] for p in plan.get('squad', [])}) != 15 or plan.get('bank', -1)<0:
+        return None
+    if not any(p['gw']==gw and p['chip']==plan['chip'] for p in plan['schedule']):
+        return None
+    return dict(plan,gw=gw,source_utc=review['source_utc'])
+
+
 def run():
     latest = load(LATEST)
     sim = load(SIM)
@@ -451,6 +469,17 @@ def run():
         chip_action = 'CONSIDER'
         chip_reason = f'{chip_play[0]} in GW{chip_play[2]} has the strongest current visible window, but should still be checked against the remaining half-season portfolio before activation.'
 
+    chip_review = current_chip_review(latest, load(Path('data/chip_sequence_review.json')), remaining_ft)
+    if chip_review:
+        chip_action = 'CONSIDER'
+        chip_reason = f"Review {chip_review['chip']} for GW{latest['next_gw']} before making ordinary transfers."
+        if chip_review.get('roll'):
+            edge = chip_review['roll']['edge']
+            chip_reason += f" The full sequence projects {edge:+.1f} points versus banking through GW{chip_review['through']}."
+        chip_reason += " Verify prices, availability and the deadline in FPL before activating."
+        execution_ready = False
+        execution_reason = chip_reason + (' ' + execution_reason if execution_reason else '')
+
     from short_term_risk import compare_first_steps
     risk_report['first_step_sensitivity'] = compare_first_steps(latest, player_pool, transfer_options)
     next_plan = first_action(path_top) or {}
@@ -537,6 +566,7 @@ def run():
         'team_news_review': risk_report,
         'chips': {
             'action': chip_action,
+            'review': chip_review,
             'reason': chip_reason,
             'best_visible_triple_captain': best_tc,
             'best_visible_bench_boost': best_bb,
