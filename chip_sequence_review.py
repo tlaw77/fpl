@@ -388,7 +388,35 @@ def evaluate():
                 x['season_top_two'] = sum(len(row)<2 or v>row[1] for v,row in zip(base_scores,season))
                 x['season_rank'] = round(1+sum(sum(z>=v for z in row) for v,row in zip(base_scores,season))/trials,2)
             x['bank_after'] = round(budget['bank']-cost(current,opening,current)/10,1)
-        return dict(history_size=len(archive), audit=review, gap=gap, objective="adaptive", policy=policy,
+        chosen = picks['Adaptive']
+        opening_chip = next((p['chip'] for p in chosen['plan'] if p['gw']==first), None)
+        comparison = None
+        if opening_chip:
+            lines,opening,hits = details[id(chosen)]
+            scores = [v-hits for v in totals(lines)]
+            def contrast(other):
+                if not other:
+                    return None
+                alt,_,cost_hits = details[id(other)]
+                delta = sorted(a-b+cost_hits for a,b in zip(scores,totals(alt)))
+                return dict(points=other['points'], edge=round(chosen['points']-other['points'],2),
+                            better=sum(v>0 for v in delta), tied=delta.count(0),
+                            low=delta[trials//10], high=delta[9*trials//10],
+                            moves=[move for m in other['moves'] if m['gw']==first for move in m['moves']],
+                            schedule=[dict(gw=p['gw'],chip=p['chip']) for p in other['plan']])
+            deferred = [x for x in options if not any(t['gw']==first for t in x['plan'])]
+            comparison = dict(chip=opening_chip, points=chosen['points'], bank=chosen['bank_after'],
+                after=chosen['after'], trials=trials, through=weeks[-1], expiry=expiry,
+                slack=len(eligible)-len(chips), remaining=chips,
+                schedule=[dict(gw=p['gw'],chip=p['chip']) for p in chosen['plan']],
+                moves=[move for m in chosen['moves'] if m['gw']==first for move in m['moves']],
+                squad=[dict(id=i, name=players[i]['player'], club=players[i]['club'],
+                            new=i not in current, price=players[i]['price']) for i in sorted(opening)],
+                watch=[players[i]['player'] for i in sorted(opening)
+                       if players[i].get('fpl_status')!='a' or players[i].get('availability')!=1],
+                roll=contrast(picks.get('Bank transfers')),
+                defer=contrast(max(deferred,key=adaptive_rank)) if deferred else None)
+        return dict(chip_comparison=comparison, history_size=len(archive), audit=review, gap=gap, objective="adaptive", policy=policy,
                     observed_gw=latest['current_gw'], opponents=reports, trials=trials,count=len(options),rank=me['rank'],leader=leader['team_name'],picks=picks)
 
     return dict(source_utc=latest.get("generated_at_utc"),risk=compare(),next_gw=first, expiry=expiry, remaining=chips, slots=expiry-first+1,
