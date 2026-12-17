@@ -7,6 +7,7 @@ const matches=(p,ref)=>{const id=Number(ref?.player_id),name=norm(ref?.player||r
 const find=(rows,ref)=>(rows||[]).find(p=>matches(p,ref));
 function state(base,plan=read()){
  const ms=moves(plan),rows=base||[];
+ if(plan?.version==='strategy-v1'&&(plan.event!==window.FPLCoreData?.next_gw||plan.baseIds!==rows.map(p=>p.player_id).sort((a,b)=>a-b).join(',')))return [];
  return ms.map(move=>({move,hasOut:!!find(rows,move.out),hasIn:!!find(rows,move.in)}));
 }
 function pending(base,plan=read()){return state(base,plan).some(x=>x.hasOut&&!x.hasIn)}
@@ -122,7 +123,7 @@ function report(core){
  lines.push('Prices · '+new Date(quoteTime).toLocaleString('en-IE',{timeZone:'Europe/Dublin'})+' Irish time · confirm in FPL');
  return lines;
 }
-window.FPLTransferBudget={evaluate:affordability,decision:decisionBudget,report,get:()=>transferBudget};
+window.FPLTransferBudget={evaluate:affordability,decision:decisionBudget,report,catalog:()=>quotes,get:()=>transferBudget};
 async function loadTransferBudget(){
  if(busy)return;
  busy=true;
@@ -145,6 +146,7 @@ loadTransferBudget();
 
 function setText(el,value){if(el&&el.textContent!==value)el.textContent=value}
 function syncPresentation(){
+ if(read()?.version==='strategy-v1')return;
  const ms=moves();if(ms.length<2)return;
  const team=document.getElementById('dc-team-view'),full=label();if(!team)return;
  [...team.querySelectorAll('section')].forEach(sec=>{
