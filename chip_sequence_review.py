@@ -324,22 +324,17 @@ def evaluate():
                      Attack=lambda x:(x['first'],x['points'],-x['shared']))
         picks = {name:max(options,key=objective) for name,objective in modes.items()}
         picks['Resilient'] = max(options, key=lambda x:(min(x['first_by_scenario']), x['first'], x['points']))
-        objective = 'season_first' if season else 'first'
-        peak = max(x[objective] for x in options)
-        close = [x for x in options if peak-x[objective] <= trials*.01]
-        # More protection near the top. Prioritise upside when the deficit grows.
         gap = max(r['total_points'] for r in latest['rivals'])-me['total_points']
-        pressure = min(1,max(0,gap/(3*max(1,39-first))))
-        picks['Adaptive'] = max(close,key=lambda x:(x[objective]-(1-pressure)*x['drop']*.2,
-                                                    x['after'],x['points']))
+        policy, adaptive_rank = league.adaptive_policy(first,gap,trials,bool(season))
+        picks['Adaptive'] = max(options,key=adaptive_rank)
         rolls = [x for x in options if not any(t['gw']==first for t in x['moves']+x['plan'])]
         if rolls:
-            picks['Bank transfers'] = max(rolls,key=lambda x:(x[objective],x['points']))
+            picks['Bank transfers'] = max(rolls,key=adaptive_rank)
         for delay in (1,2) if start_ft else ():
             recovery = [x for x in options if any(t['gw']==first and len(t['moves'])==start_ft and not t['hit'] for t in x['moves'])
                         and any(c['chip']=='Wildcard' and c['gw']==first+delay for c in x['plan'])]
             if recovery:
-                picks[f'Spend {start_ft} · GW{first+delay} Wildcard'] = max(recovery,key=modes['Attack'])
+                picks[f'Spend {start_ft} · GW{first+delay} Wildcard'] = max(recovery,key=adaptive_rank)
         @lru_cache(None)
         def cover(target):
             # One possible response by the front rival next week, no squad chip.
@@ -393,7 +388,7 @@ def evaluate():
                 x['season_top_two'] = sum(len(row)<2 or v>row[1] for v,row in zip(base_scores,season))
                 x['season_rank'] = round(1+sum(sum(z>=v for z in row) for v,row in zip(base_scores,season))/trials,2)
             x['bank_after'] = round(budget['bank']-cost(current,opening,current)/10,1)
-        return dict(history_size=len(archive), audit=review, gap=gap, objective=objective,
+        return dict(history_size=len(archive), audit=review, gap=gap, objective="adaptive", policy=policy,
                     observed_gw=latest['current_gw'], opponents=reports, trials=trials,count=len(options),rank=me['rank'],leader=leader['team_name'],picks=picks)
 
     return dict(source_utc=latest.get("generated_at_utc"),risk=compare(),next_gw=first, expiry=expiry, remaining=chips, slots=expiry-first+1,
