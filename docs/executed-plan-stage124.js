@@ -9,23 +9,30 @@ const route=plan=>moves(plan).map(x=>`${x.out.player||'—'} → ${x.in.player||
 const includes=(rows,ref)=>(rows||[]).some(x=>Number(ref?.player_id)&&Number(x.player_id)===Number(ref.player_id));
 function officialApplied(data,receipt){const rows=data?.current_squad_next5||data?.squad_next5||[],ms=moves(receipt);return !!ms.length&&ms.every(x=>includes(rows,x.in)&&!includes(rows,x.out))}
 function buildReceipt(data,plan,at=new Date().toISOString()){
- const ms=moves(plan),starting=n(data?.free_transfers_remaining_next_gw,data?.decision_synthesis?.current_action?.free_transfers_remaining),used=Math.min(starting,ms.length),hit=Math.max(0,ms.length-starting)*4;
- return{version:1,event:n(data?.next_gw),confirmed_at_utc:at,status:'awaiting-official',route:route(plan),starting_free_transfers:starting,free_transfers_used:used,free_transfers_remaining:Math.max(0,starting-ms.length),hit_cost:hit,moves:ms};
+ const ms=moves(plan),starting=n(data?.free_transfers_remaining_next_gw,data?.decision_synthesis?.current_action?.free_transfers_remaining),used=plan.chip==='Wildcard'?0:Math.min(starting,ms.length),hit=plan.chip==='Wildcard'?0:Math.max(0,ms.length-starting)*4;
+ return{version:1,...(plan.chip==='Wildcard'?{chip:'Wildcard',strategy:plan.strategy,bank:plan.bank,entry:plan.entry,baseIds:plan.baseIds,squadIds:plan.squadIds}:{}),event:n(data?.next_gw),confirmed_at_utc:at,status:'awaiting-official',route:route(plan),starting_free_transfers:starting,free_transfers_used:used,free_transfers_remaining:starting-used,hit_cost:hit,moves:ms};
 }
 function completeDecision(data,receipt){
+ if(receipt.chip==='Wildcard'){
+  data.confirmed_wildcard={event:receipt.event,chip:'wildcard',strategy:receipt.strategy,estimated_bank:receipt.bank,free_transfers:receipt.starting_free_transfers,local:true};
+  data.current_bank=receipt.bank;
+  if(data.decision_synthesis)data.decision_synthesis.chips={action:'HOLD',reason:'Wildcard recorded',review:null};
+ }
  const syn=data.decision_synthesis||(data.decision_synthesis={}),a=syn.current_action||(syn.current_action={});
  a.completed_transfer={event:receipt.event,route:receipt.route,transfer_count:receipt.moves.length,confirmed_at_utc:receipt.confirmed_at_utc,source:'local_execution_confirmation'};
  a.action='HOLD';a.headline='HOLD';a.reason=`${receipt.route} is registered as completed. Further moves are assessed separately.`;a.free_transfers_remaining=receipt.free_transfers_remaining;a.next_transfer_hit_cost=receipt.free_transfers_remaining>0?0:4;a.transfer_count=0;
  data.free_transfers_available_before_moves=receipt.starting_free_transfers;data.free_transfers_used_next_gw=receipt.free_transfers_used;data.free_transfers_remaining_next_gw=receipt.free_transfers_remaining;data.transfer_hits_already_incurred_next_gw=receipt.hit_cost;data.next_transfer_hit_cost=receipt.free_transfers_remaining>0?0:4;data.declared_transfer_overlay_status='local_confirmation_pending_official';
 }
-function isCurrentReceipt(data,receipt){return n(data?.next_gw)>0&&n(receipt?.event)===n(data.next_gw)}
+function isCurrentReceipt(data,receipt){return (!receipt?.entry||receipt.entry===data?.me?.entry_id)&&n(data?.next_gw)>0&&n(receipt?.event)===n(data.next_gw)}
 function applyLocal(data,pool,receipt){
- if(!isCurrentReceipt(data,receipt)||officialApplied(data,receipt))return data;
+ if(data?.confirmed_wildcard||!isCurrentReceipt(data,receipt)||officialApplied(data,receipt))return data;
+ if(receipt?.chip==='Wildcard'&&(data.current_squad_next5||[]).map(p=>p.player_id).sort((a,b)=>a-b).join(',')!==receipt.baseIds)return data;
  const base=data.current_squad_next5||data.squad_next5||[],api=window.FPLWorkingPlan;
  if(api?.apply){const applied=api.apply(base,pool?.players||[],receipt);if(applied.length===15){data.current_squad_next5=applied;data.current_squad_source='local_execution_confirmation'}}
  completeDecision(data,receipt);return data;
 }
 function reconcile(data){
+ if(data.confirmed_wildcard)return read(EXECUTED_KEY)?.chip==='Wildcard'&&isCurrentReceipt(data,read(EXECUTED_KEY))?read(EXECUTED_KEY):null;
  const receipt=read(EXECUTED_KEY);if(!isCurrentReceipt(data,receipt))return null;
  const completed=data?.decision_synthesis?.current_action?.completed_transfer;
  if(data.current_squad_source!=='local_execution_confirmation'&&(officialApplied(data,receipt)||(completed&&completed.source!=='local_execution_confirmation'&&Number(completed.event)===Number(receipt.event)&&completed.route===receipt.route))){
@@ -37,7 +44,17 @@ function adoptOfficialPlan(data){if(data?.current_squad_source==='local_executio
 let pool=null,loading=null;
 function loadPool(){if(pool)return Promise.resolve(pool);if(window.FPLPlayerPoolData){pool=window.FPLPlayerPoolData;return Promise.resolve(pool)}if(loading)return loading;loading=fetch(`${POOL_URL}?ep124=${Date.now()}`,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(x=>{pool=x;if(x)window.FPLPlayerPoolData=x;return x}).finally(()=>loading=null);return loading}
 async function confirmPlan(){
- const data=window.FPLCoreData||{},plan=read(PLAN_KEY),ms=moves(plan);if(plan?.version==='strategy-v1'||!ms.length)return;
+ const data=window.FPLCoreData||{},plan=read(PLAN_KEY),ms=moves(plan);if(data.confirmed_wildcard||!ms.length)return;
+ if(plan?.version==='strategy-v1'){
+  if(plan.chip!=='Wildcard'||!window.FPLStrategyDraft?.active())return;
+  if(!window.confirm('Already activated your GW'+plan.event+' Wildcard and saved these '+ms.length+' changes in FPL?\\n\\n'+route(plan)+'\\n\\nRecord on this device only. This will not submit anything to FPL.'))return;
+  const receipt=buildReceipt(data,plan);
+  if(!write(EXECUTED_KEY,receipt)){window.alert('Confirmation could not be saved.');return}
+  localStorage.removeItem(PLAN_KEY);
+  applyLocal(data,{players:window.FPLTransferBudget?.catalog?.()||[]},receipt);
+  window.dispatchEvent(new CustomEvent('fplSafePlanUpdated',{detail:receipt}));
+  location.reload();return;
+ }
  if(!window.confirm(`Confirm these transfers were completed in FPL?\n\n${route(plan)}\n\nThis records the move in the app; it does not submit a transfer to FPL.`))return;
  const receipt=buildReceipt(data,plan);if(!write(EXECUTED_KEY,receipt))return;
  await loadPool();applyLocal(data,pool,receipt);window.dispatchEvent(new CustomEvent('fplTransferExecuted',{detail:receipt}));window.dispatchEvent(new CustomEvent('fplSafePlanUpdated',{detail:receipt}));render();
@@ -48,9 +65,10 @@ function clearLocal(){if(!window.confirm('Remove only the app confirmation? This
 function draftMismatch(data,plan){const recommended=window.FPLActiveDecisionSignal?.fromSynthesis(data?.decision_synthesis||{})?.route;return !!moves(plan).length&&!!recommended&&recommended!=='—'&&route(plan)!==recommended}
 function render(){
  const view=q('#view-transfer'),host=q('#dc-transfer-view',view);if(!view||!host)return;q('[data-executed-plan]',view)?.remove();
- const data=window.FPLCoreData||{};let receipt=reconcile(data)||adoptOfficialPlan(data);const plan=read(PLAN_KEY),ms=moves(plan);if(plan?.version==='strategy-v1'){
+ const data=window.FPLCoreData||{};if(data.confirmed_wildcard)return;let receipt=reconcile(data)||adoptOfficialPlan(data);const plan=read(PLAN_KEY),ms=moves(plan);if(plan?.version==='strategy-v1'){
  const sec=document.createElement('section');sec.className='dc-card ep124';sec.dataset.executedPlan='1';
  sec.innerHTML='<p class="eyebrow">GW'+esc(plan.event)+' · DRAFT ONLY</p><h3>'+esc(plan.strategy)+' · '+esc(plan.chip||'Ordinary plan')+'</h3><button type="button">Open draft in Pick Team</button>';
+ if(plan.chip==='Wildcard'){const b=document.createElement('button');b.type='button';b.textContent='Record Wildcard as played';b.onclick=confirmPlan;sec.append(b)}
  sec.querySelector('button').onclick=()=>q('#decision-nav button[data-view="team"]')?.click();host.prepend(sec);return;
  }
  if(!receipt&&!ms.length)return;
@@ -62,6 +80,7 @@ function render(){
 
 function renderTeamStatus(){
  const host=q('#dc-team-view'),data=window.FPLCoreData||{};if(!host)return;
+ if(data.confirmed_wildcard){q('[data-executed-team-status]',host)?.remove();return}
  const receipt=currentReceipt(data),completed=data.decision_synthesis?.current_action?.completed_transfer,done=receipt||(Number(completed?.event)===Number(data.next_gw)?completed:null),draft=read(PLAN_KEY);
  if(draft?.version==='strategy-v1'||(!done&&!moves(draft).length)){q('[data-executed-team-status]',host)?.remove();return}
  const routeText=done?.route||route(draft);
@@ -70,9 +89,15 @@ function renderTeamStatus(){
  if(sec._receiptMarkup!==markup){sec._receiptMarkup=markup;sec.innerHTML=markup;q('[data-team-confirm]',sec)?.addEventListener('click',confirmPlan)}
 }
 
-function hydrate(){const data=window.FPLCoreData;if(!data)return;const receipt=reconcile(data);if(receipt&&receipt.status!=='officially-reconciled')loadPool().then(p=>{applyLocal(data,p,receipt);render();window.dispatchEvent(new CustomEvent('fplSafePlanUpdated',{detail:receipt}))});else render()}
+function hydrate(){const data=window.FPLCoreData;if(!data)return;
+ if(data.confirmed_wildcard){render();return}const receipt=reconcile(data);if(receipt&&receipt.status!=='officially-reconciled')loadPool().then(p=>{applyLocal(data,p,receipt);render();window.dispatchEvent(new CustomEvent('fplSafePlanUpdated',{detail:receipt}))});else render()}
 function run(){[80,300,800].forEach(ms=>setTimeout(()=>{hydrate();renderTeamStatus()},ms))}
-function bind(){run();window.addEventListener('fplViewSettled',e=>{if(e.detail?.viewName==='team')setTimeout(renderTeamStatus,150)});q('#decision-nav button[data-view="team"]')?.addEventListener('click',()=>{[200,1000,2500].forEach(ms=>setTimeout(renderTeamStatus,ms))});window.addEventListener('fplCoreDataReady',run,{passive:true});window.addEventListener('fplSafePlanUpdated',()=>setTimeout(()=>{render();renderTeamStatus()},40),{passive:true});q('#decision-nav button[data-view="transfer"]')?.addEventListener('click',()=>setTimeout(render,80),{passive:true})}
-window.FPLExecutedPlan={PLAN_KEY,EXECUTED_KEY,buildReceipt,officialApplied,isCurrentReceipt,applyLocal,reconcile,adoptOfficialPlan,draftMismatch,effectiveData,currentReceipt};
+function bind(){
+ window.addEventListener('fplCoreDataReady',()=>{
+ const d=window.FPLCoreData,r=read(EXECUTED_KEY);
+ if(r?.chip==='Wildcard'&&d&&!d.confirmed_wildcard)applyLocal(d,{players:[]},r);
+ });
+ run();window.addEventListener('fplViewSettled',e=>{if(e.detail?.viewName==='team')setTimeout(renderTeamStatus,150)});q('#decision-nav button[data-view="team"]')?.addEventListener('click',()=>{[200,1000,2500].forEach(ms=>setTimeout(renderTeamStatus,ms))});window.addEventListener('fplCoreDataReady',run,{passive:true});window.addEventListener('fplSafePlanUpdated',()=>setTimeout(()=>{render();renderTeamStatus()},40),{passive:true});q('#decision-nav button[data-view="transfer"]')?.addEventListener('click',()=>setTimeout(render,80),{passive:true})}
+window.FPLExecutedPlan={confirmPlan,clearLocal,PLAN_KEY,EXECUTED_KEY,buildReceipt,officialApplied,isCurrentReceipt,applyLocal,reconcile,adoptOfficialPlan,draftMismatch,effectiveData,currentReceipt};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
 })();
