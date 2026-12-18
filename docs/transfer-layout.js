@@ -29,7 +29,7 @@ function render(){
  const text=(selector,value)=>{const el=q(selector,nav);if(el.textContent!==value)el.textContent=value};
  updateAlignment(d,nav,view);
  text('[data-transfer-week]',gw?`PLANNING FOR GW${gw}`:'TRANSFER PLANNING');
- text('[data-transfer-help]',MODES[mode][1]);
+ text('[data-transfer-help]',d.confirmed_wildcard&&mode==='compare'?'Future strategies use your confirmed Wildcard squad.':MODES[mode][1]);
  const ft=d.free_transfers_remaining_next_gw??a.free_transfers_remaining,bank=d.current_bank??d.me?.bank;
  text('[data-transfer-budget]',[ft!=null?`${ft} free transfer${Number(ft)===1?'':'s'} available`:null,bank!=null?`£${Number(bank).toFixed(1)}m in bank`:null].filter(Boolean).join(' · '));
  nav.querySelectorAll('[data-transfer-mode]').forEach(b=>{const value=String(b.dataset.transferMode===mode);if(b.getAttribute('aria-pressed')!==value)b.setAttribute('aria-pressed',value)});
@@ -43,6 +43,12 @@ function updateAlignment(d,nav,view){
  const review=latestReview, syn=d.decision_synthesis, a=syn?.current_action;
  const gw=d.next_gw, summary=q('[data-alignment]',nav);
  const panel=q('[data-strategy-review]',view);
+ if(d.confirmed_wildcard){
+  if(review&&!review.locked_wildcard)panel?.remove();
+  const msg='GW'+gw+' Wildcard recorded · review your XI, bench and captain in Pick Team.';
+  if(summary.textContent!==msg)summary.textContent=msg;
+  summary.hidden=mode!=='decision';return;
+ }
  if(review && review.next_gw!==gw)panel?.remove();
  const entries=Object.entries(review?.risk?.picks||{});
  const normal=s=>s.normalize('NFC').replace(/\s*(?:→|->)\s*/g,'→').trim().toLowerCase();
@@ -78,6 +84,7 @@ function showStrategies(review){
  const view=q('#view-transfer');
  if(!view||!risk||review.next_gw!==window.FPLCoreData?.next_gw)return;
  const panel=document.createElement('section');
+ if(window.FPLCoreData?.confirmed_wildcard&&!review.locked_wildcard)return;
  latestReview=review;window.FPLStrategyDraft?.setReview(review);
  panel.dataset.strategyReview='1';
  panel.className='dc-card';
@@ -168,7 +175,7 @@ function showStrategies(review){
   });
   const steps=[...x.plan,...x.moves].sort((a,b)=>a.gw-b.gw);
   for(let gw=review.next_gw;gw<=review.through;gw++){
-   if(!steps.some(s=>s.gw===gw))steps.push({gw,moves:[gw>review.expiry?'Reassess next chip window':'Roll / review']});
+   if(!steps.some(s=>s.gw===gw))steps.push({gw,moves:[review.locked_wildcard&&gw===review.next_gw?'Wildcard confirmed':gw>review.expiry?'Reassess next chip window':'Roll / review']});
   }
   steps.sort((a,b)=>a.gw-b.gw);
   let ft=review.starting_ft;
@@ -179,7 +186,7 @@ function showStrategies(review){
    if(last){
     const same=steps.filter(s=>s.gw===step.gw);
     const spent=x.moves.find(s=>s.gw===step.gw)?.moves.length||0;
-    if(!same.some(s=>['Free Hit','Wildcard'].includes(s.chip)))ft=Math.min(5,Math.max(0,ft-spent)+1);
+    if(!(review.locked_wildcard&&step.gw===review.next_gw)&&!same.some(s=>['Free Hit','Wildcard'].includes(s.chip)))ft=Math.min(5,Math.max(0,ft-spent)+1);
    }
    const line='GW'+step.gw+' · '+escape(title)+(last?' <small>('+ft+' FT next)</small>':'');
    return names?`<details><summary>${line}</summary><p>${names.map(escape).join(', ')}</p></details>`:`<p>${line}</p>`;
@@ -193,7 +200,7 @@ function showStrategies(review){
   <p>${x.shared}/15 shared with ${escape(risk.leader)}${x.elite==null?'':' · '+x.elite+' elite core picks'}</p>
   <details><summary>First-place odds by rival strategy</summary>${x.first_by_scenario?'<p><b>Chance of first by GW'+review.through+'</b><br>Rivals keep squads · '+percent(x.first_by_scenario[0])+'<br>Rivals consider rebuilds · '+percent(x.first_by_scenario[1])+'</p>':''}
   </details><p>Opening XI differentials against the leader · ${x.differentials.map(escape).join(', ')||'None'}</p>
-  <button style="padding:12px;background:#12675b;color:white;border:1px solid #68d7bd;border-radius:10px;font-weight:700" type="button" data-snapshot="${escape(review.source_utc)}" data-apply-strategy="${escape(name).replaceAll('"','&quot;')}">Use ${escape(name)} as draft · Pick Team</button>
+  <button style="padding:12px;background:#12675b;color:white;border:1px solid #68d7bd;border-radius:10px;font-weight:700" type="button" data-snapshot="${escape(review.source_utc)}" ${review.locked_wildcard?'hidden':''} data-apply-strategy="${escape(name).replaceAll('"','&quot;')}">Use ${escape(name)} as draft · Pick Team</button>
   <p class="subtle">Scenario preview only. Check chip readiness and selling prices before committing.</p>`;
  }
  panel.addEventListener('click',event=>{
