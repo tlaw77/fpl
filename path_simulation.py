@@ -270,7 +270,7 @@ def diverse_states(states, limit):
     return selected[:limit]
 
 
-def beam_search(base_squad, bank, start_ft, gws, pool_rows, exp):
+def beam_search(base_squad, bank, start_ft, gws, pool_rows, exp, locked=False):
     beam = [{
         'squad': base_squad,
         'bank': bank,
@@ -283,7 +283,11 @@ def beam_search(base_squad, bank, start_ft, gws, pool_rows, exp):
     for gw in gws[:DEPTH]:
         expanded = []
         for state in beam:
-            expanded.extend(expand_state(state, gw, gws[:DEPTH], pool_rows, exp))
+            children = expand_state(state, gw, gws[:DEPTH], pool_rows, exp)
+            if locked and gw==gws[0]:
+                children = children[:1]
+                children[0]['ft'] = start_ft
+            expanded.extend(children)
         dedup = {}
         for s in expanded:
             squad_sig = tuple(sorted(pid(p) for p in s['squad']))
