@@ -1,6 +1,6 @@
 {
   "status": "SUCCESS",
-  "generated_at_utc": "2026-12-18T08:01:04.024455+00:00",
+  "generated_at_utc": "2026-12-18T10:40:05.540728+00:00",
   "engine_version": 7,
   "planner": "bounded same-deadline multi-transfer beam search + GW-specific shared-outcome Monte Carlo + live FT state + season calibration + shared captaincy + deadline-aware sampling + enabling-downgrade retention",
   "projection_model": "season-maturity calibrated + shared captaincy model",
@@ -16,7 +16,7 @@
   "iteration_policy": {
     "layer": "path",
     "deadline_phase": "approaching",
-    "hours_to_deadline": 27.01,
+    "hours_to_deadline": 24.36,
     "iterations": 1600,
     "policy": "lighter normal-week sampling; higher precision inside 72h/24h/6h of official FPL deadline"
   },
@@ -30,36 +30,28 @@
     "expires_after_gw": 19,
     "remaining_chips": [
       "Bench Boost",
-      "Free Hit",
-      "Wildcard"
+      "Free Hit"
     ],
-    "remaining_count": 3,
+    "remaining_count": 2,
     "gameweeks_left": 4,
-    "slack_gameweeks": 1,
-    "latest_safe_start_gw": 17,
+    "slack_gameweeks": 2,
+    "latest_safe_start_gw": 18,
     "pressure": "tight",
-    "hard_inflection_explanation": "With 3 unused chip(s), GW17 is the latest point at which all can still be deployed in separate Gameweeks before GW19.",
+    "hard_inflection_explanation": "With 2 unused chip(s), GW18 is the latest point at which all can still be deployed in separate Gameweeks before GW19.",
     "provisional_visible_plan": [
       {
         "chip": "Bench Boost",
-        "preferred_gw": 17,
-        "provisional_gw": 17,
-        "status": "watch",
-        "visible_score": 42.94
-      },
-      {
-        "chip": "Wildcard",
         "preferred_gw": 16,
         "provisional_gw": 16,
         "status": "watch",
-        "visible_score": 1.9
+        "visible_score": 78.2
       },
       {
         "chip": "Free Hit",
         "preferred_gw": 16,
-        "provisional_gw": 18,
+        "provisional_gw": 17,
         "status": "watch",
-        "visible_score": 1.4
+        "visible_score": 0.7
       }
     ],
     "rules": [
@@ -132,128 +124,112 @@
     "actions": [
       {
         "gw": 16,
-        "action": "TRANSFER",
-        "route": "Van Hecke → Muharemović + Cherki → Ødegaard",
-        "transfer_count": 2,
-        "transfers": [
-          {
-            "route": "Van Hecke → Muharemović",
-            "out_id": 112,
-            "in_id": 334,
-            "uplift": 8.12,
-            "addresses_short_term_risk": false
-          },
-          {
-            "route": "Cherki → Ødegaard",
-            "out_id": 399,
-            "in_id": 15,
-            "uplift": 5.12,
-            "addresses_short_term_risk": false
-          }
-        ],
-        "hit": 0,
-        "out_id": 112,
-        "in_id": 334,
-        "enabler": false,
-        "bank_released": 0.8
+        "action": "ROLL"
       },
       {
         "gw": 17,
         "action": "TRANSFER",
-        "route": "Isak → Evanilson + Bogle → Hill",
+        "route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
         "transfer_count": 2,
         "transfers": [
           {
-            "route": "Isak → Evanilson",
-            "out_id": 379,
-            "in_id": 79,
-            "uplift": -0.06,
+            "route": "Evanilson → Kusi-Asare",
+            "out_id": 79,
+            "in_id": 272,
+            "uplift": -0.47,
             "addresses_short_term_risk": false
           },
           {
-            "route": "Bogle → Hill",
-            "out_id": 330,
-            "in_id": 60,
-            "uplift": 1.36,
+            "route": "Rudoni → Rogers",
+            "out_id": 183,
+            "in_id": 40,
+            "uplift": 0.58,
             "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
-        "out_id": 379,
-        "in_id": 79,
+        "out_id": 79,
+        "in_id": 272,
         "enabler": true,
-        "bank_released": 2.4
+        "bank_released": 2.5
       },
       {
         "gw": 18,
         "action": "TRANSFER",
-        "route": "Henderson → Barnes",
-        "transfer_count": 1,
+        "route": "Rogers → George Hemmings + Kusi-Asare → Evanilson",
+        "transfer_count": 2,
         "transfers": [
           {
-            "route": "Henderson → Barnes",
-            "out_id": 101,
-            "in_id": 453,
-            "uplift": 0.77,
+            "route": "Rogers → George Hemmings",
+            "out_id": 40,
+            "in_id": 51,
+            "uplift": -0.29,
+            "addresses_short_term_risk": false
+          },
+          {
+            "route": "Kusi-Asare → Evanilson",
+            "out_id": 272,
+            "in_id": 79,
+            "uplift": 0.47,
             "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
-        "out_id": 101,
-        "in_id": 453,
-        "enabler": false,
-        "bank_released": 0.0
+        "out_id": 40,
+        "in_id": 51,
+        "enabler": true,
+        "bank_released": 3.8
       },
       {
         "gw": 19,
         "action": "TRANSFER",
-        "route": "N.Jackson → Kusi-Asare",
+        "route": "Evanilson → Kusi-Asare",
         "transfer_count": 1,
         "transfers": [
           {
-            "route": "N.Jackson → Kusi-Asare",
-            "out_id": 166,
+            "route": "Evanilson → Kusi-Asare",
+            "out_id": 79,
             "in_id": 272,
-            "uplift": -0.1,
+            "uplift": 0.0,
             "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
-        "out_id": 166,
+        "out_id": 79,
         "in_id": 272,
         "enabler": true,
-        "bank_released": 2.9
+        "bank_released": 2.5
       }
     ],
-    "expected_points": 264.85,
-    "p10_points": 227.02,
-    "p90_points": 304.93,
-    "expected_rank_after_path": 1.69,
-    "prob_gain_league_place": 0.381,
+    "expected_points": 268.48,
+    "p10_points": 228.63,
+    "p90_points": 309.97,
+    "expected_rank_after_path": 1.58,
+    "prob_gain_league_place": 0.472,
     "prob_finish_ahead_each_rival": [
-      0.387,
-      0.923,
-      0.998,
+      0.474,
+      0.948,
+      0.999,
       1.0,
       1.0,
       1.0,
       1.0,
       1.0
     ],
-    "next_gw_expected_points": 66.14,
-    "next_two_gw_expected_points": 131.29,
-    "ending_bank": 3.6,
+    "next_gw_expected_points": 69.81,
+    "next_two_gw_expected_points": 135.81,
+    "ending_bank": 4.2,
     "ending_free_transfers": 1,
-    "first_transfer_incoming_starts": true,
-    "first_deadline_transfer_count": 2,
-    "utility_score": 262.203,
+    "first_transfer_incoming_starts": null,
+    "first_deadline_transfer_count": 0,
+    "utility_score": 266.157,
     "contains_enabler": true,
     "unlock_sequence": {
       "enabler_gw": 17,
-      "enabler_route": "Isak → Evanilson + Bogle → Hill",
-      "bank_released": 2.4,
+      "enabler_route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
+      "bank_released": 2.5,
       "follow_up_gw": 18,
-      "follow_up_route": "Henderson → Barnes",
+      "follow_up_route": "Rogers → George Hemmings + Kusi-Asare → Evanilson",
       "completed_unlock": true
     }
   },
@@ -262,77 +238,287 @@
       "actions": [
         {
           "gw": 16,
-          "action": "TRANSFER",
-          "route": "Van Hecke → Muharemović + Cherki → Ødegaard",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Van Hecke → Muharemović",
-              "out_id": 112,
-              "in_id": 334,
-              "uplift": 8.12,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Cherki → Ødegaard",
-              "out_id": 399,
-              "in_id": 15,
-              "uplift": 5.12,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 112,
-          "in_id": 334,
-          "enabler": false,
-          "bank_released": 0.8
+          "action": "ROLL"
         },
         {
           "gw": 17,
           "action": "TRANSFER",
-          "route": "Isak → Evanilson + Bogle → Hill",
+          "route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
           "transfer_count": 2,
           "transfers": [
             {
-              "route": "Isak → Evanilson",
-              "out_id": 379,
-              "in_id": 79,
-              "uplift": -0.06,
+              "route": "Evanilson → Kusi-Asare",
+              "out_id": 79,
+              "in_id": 272,
+              "uplift": -0.47,
               "addresses_short_term_risk": false
             },
             {
-              "route": "Bogle → Hill",
-              "out_id": 330,
-              "in_id": 60,
-              "uplift": 1.36,
+              "route": "Rudoni → Rogers",
+              "out_id": 183,
+              "in_id": 40,
+              "uplift": 0.58,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 379,
-          "in_id": 79,
+          "out_id": 79,
+          "in_id": 272,
           "enabler": true,
-          "bank_released": 2.4
+          "bank_released": 2.5
         },
         {
           "gw": 18,
           "action": "TRANSFER",
-          "route": "Henderson → Barnes",
-          "transfer_count": 1,
+          "route": "Rogers → George Hemmings + Kusi-Asare → Evanilson",
+          "transfer_count": 2,
           "transfers": [
             {
-              "route": "Henderson → Barnes",
-              "out_id": 101,
-              "in_id": 453,
-              "uplift": 0.77,
+              "route": "Rogers → George Hemmings",
+              "out_id": 40,
+              "in_id": 51,
+              "uplift": -0.29,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Kusi-Asare → Evanilson",
+              "out_id": 272,
+              "in_id": 79,
+              "uplift": 0.47,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 101,
-          "in_id": 453,
-          "enabler": false,
-          "bank_released": 0.0
+          "out_id": 40,
+          "in_id": 51,
+          "enabler": true,
+          "bank_released": 3.8
+        },
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Evanilson → Kusi-Asare",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Evanilson → Kusi-Asare",
+              "out_id": 79,
+              "in_id": 272,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 79,
+          "in_id": 272,
+          "enabler": true,
+          "bank_released": 2.5
+        }
+      ],
+      "expected_points": 268.48,
+      "p10_points": 228.63,
+      "p90_points": 309.97,
+      "expected_rank_after_path": 1.58,
+      "prob_gain_league_place": 0.472,
+      "prob_finish_ahead_each_rival": [
+        0.474,
+        0.948,
+        0.999,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 69.81,
+      "next_two_gw_expected_points": 135.81,
+      "ending_bank": 4.2,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 266.157,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 17,
+        "enabler_route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
+        "bank_released": 2.5,
+        "follow_up_gw": 18,
+        "follow_up_route": "Rogers → George Hemmings + Kusi-Asare → Evanilson",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 16,
+          "action": "ROLL"
+        },
+        {
+          "gw": 17,
+          "action": "TRANSFER",
+          "route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Evanilson → Kusi-Asare",
+              "out_id": 79,
+              "in_id": 272,
+              "uplift": -0.47,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Rudoni → Rogers",
+              "out_id": 183,
+              "in_id": 40,
+              "uplift": 0.58,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 79,
+          "in_id": 272,
+          "enabler": true,
+          "bank_released": 2.5
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Rogers → Hughes + Kusi-Asare → Evanilson",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Rogers → Hughes",
+              "out_id": 40,
+              "in_id": 212,
+              "uplift": -0.29,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Kusi-Asare → Evanilson",
+              "out_id": 272,
+              "in_id": 79,
+              "uplift": 0.47,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 40,
+          "in_id": 212,
+          "enabler": true,
+          "bank_released": 3.8
+        },
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Evanilson → Kusi-Asare",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Evanilson → Kusi-Asare",
+              "out_id": 79,
+              "in_id": 272,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 79,
+          "in_id": 272,
+          "enabler": true,
+          "bank_released": 2.5
+        }
+      ],
+      "expected_points": 268.48,
+      "p10_points": 228.63,
+      "p90_points": 309.97,
+      "expected_rank_after_path": 1.58,
+      "prob_gain_league_place": 0.472,
+      "prob_finish_ahead_each_rival": [
+        0.474,
+        0.948,
+        0.999,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 69.81,
+      "next_two_gw_expected_points": 135.81,
+      "ending_bank": 4.2,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 266.157,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 17,
+        "enabler_route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
+        "bank_released": 2.5,
+        "follow_up_gw": 18,
+        "follow_up_route": "Rogers → Hughes + Kusi-Asare → Evanilson",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 16,
+          "action": "ROLL"
+        },
+        {
+          "gw": 17,
+          "action": "TRANSFER",
+          "route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Evanilson → Kusi-Asare",
+              "out_id": 79,
+              "in_id": 272,
+              "uplift": -0.47,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Rudoni → Rogers",
+              "out_id": 183,
+              "in_id": 40,
+              "uplift": 0.58,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 79,
+          "in_id": 272,
+          "enabler": true,
+          "bank_released": 2.5
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Rogers → George Hemmings + Kusi-Asare → Evanilson",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Rogers → George Hemmings",
+              "out_id": 40,
+              "in_id": 51,
+              "uplift": -0.29,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Kusi-Asare → Evanilson",
+              "out_id": 272,
+              "in_id": 79,
+              "uplift": 0.47,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 40,
+          "in_id": 51,
+          "enabler": true,
+          "bank_released": 3.8
         },
         {
           "gw": 19,
@@ -355,35 +541,35 @@
           "bank_released": 2.9
         }
       ],
-      "expected_points": 264.85,
-      "p10_points": 227.02,
-      "p90_points": 304.93,
-      "expected_rank_after_path": 1.69,
-      "prob_gain_league_place": 0.381,
+      "expected_points": 268.28,
+      "p10_points": 227.95,
+      "p90_points": 309.04,
+      "expected_rank_after_path": 1.59,
+      "prob_gain_league_place": 0.464,
       "prob_finish_ahead_each_rival": [
-        0.387,
-        0.923,
-        0.998,
+        0.466,
+        0.942,
+        0.999,
         1.0,
         1.0,
         1.0,
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 66.14,
-      "next_two_gw_expected_points": 131.29,
-      "ending_bank": 3.6,
+      "next_gw_expected_points": 69.81,
+      "next_two_gw_expected_points": 135.81,
+      "ending_bank": 4.6,
       "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 2,
-      "utility_score": 262.203,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 265.824,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 17,
-        "enabler_route": "Isak → Evanilson + Bogle → Hill",
-        "bank_released": 2.4,
+        "enabler_route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
+        "bank_released": 2.5,
         "follow_up_gw": 18,
-        "follow_up_route": "Henderson → Barnes",
+        "follow_up_route": "Rogers → George Hemmings + Kusi-Asare → Evanilson",
         "completed_unlock": true
       }
     },
@@ -391,77 +577,61 @@
       "actions": [
         {
           "gw": 16,
-          "action": "TRANSFER",
-          "route": "Van Hecke → Muharemović + Cherki → Ødegaard",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Van Hecke → Muharemović",
-              "out_id": 112,
-              "in_id": 334,
-              "uplift": 8.12,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Cherki → Ødegaard",
-              "out_id": 399,
-              "in_id": 15,
-              "uplift": 5.12,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 112,
-          "in_id": 334,
-          "enabler": false,
-          "bank_released": 0.8
+          "action": "ROLL"
         },
         {
           "gw": 17,
           "action": "TRANSFER",
-          "route": "Isak → Evanilson + Bogle → Hill",
+          "route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
           "transfer_count": 2,
           "transfers": [
             {
-              "route": "Isak → Evanilson",
-              "out_id": 379,
-              "in_id": 79,
-              "uplift": -0.06,
+              "route": "Evanilson → Kusi-Asare",
+              "out_id": 79,
+              "in_id": 272,
+              "uplift": -0.47,
               "addresses_short_term_risk": false
             },
             {
-              "route": "Bogle → Hill",
-              "out_id": 330,
-              "in_id": 60,
-              "uplift": 1.36,
+              "route": "Rudoni → Rogers",
+              "out_id": 183,
+              "in_id": 40,
+              "uplift": 0.58,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 379,
-          "in_id": 79,
+          "out_id": 79,
+          "in_id": 272,
           "enabler": true,
-          "bank_released": 2.4
+          "bank_released": 2.5
         },
         {
           "gw": 18,
           "action": "TRANSFER",
-          "route": "Belloumi → Barnes",
-          "transfer_count": 1,
+          "route": "Rogers → Hughes + Kusi-Asare → Evanilson",
+          "transfer_count": 2,
           "transfers": [
             {
-              "route": "Belloumi → Barnes",
-              "out_id": 286,
-              "in_id": 453,
-              "uplift": 0.77,
+              "route": "Rogers → Hughes",
+              "out_id": 40,
+              "in_id": 212,
+              "uplift": -0.29,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Kusi-Asare → Evanilson",
+              "out_id": 272,
+              "in_id": 79,
+              "uplift": 0.47,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 286,
-          "in_id": 453,
-          "enabler": false,
-          "bank_released": 0.0
+          "out_id": 40,
+          "in_id": 212,
+          "enabler": true,
+          "bank_released": 3.8
         },
         {
           "gw": 19,
@@ -484,659 +654,14 @@
           "bank_released": 2.9
         }
       ],
-      "expected_points": 264.85,
-      "p10_points": 227.02,
-      "p90_points": 304.93,
-      "expected_rank_after_path": 1.69,
-      "prob_gain_league_place": 0.381,
+      "expected_points": 268.28,
+      "p10_points": 227.95,
+      "p90_points": 309.04,
+      "expected_rank_after_path": 1.59,
+      "prob_gain_league_place": 0.464,
       "prob_finish_ahead_each_rival": [
-        0.387,
-        0.923,
-        0.998,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.14,
-      "next_two_gw_expected_points": 131.29,
-      "ending_bank": 3.8,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 2,
-      "utility_score": 262.203,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 17,
-        "enabler_route": "Isak → Evanilson + Bogle → Hill",
-        "bank_released": 2.4,
-        "follow_up_gw": 18,
-        "follow_up_route": "Belloumi → Barnes",
-        "completed_unlock": true
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 16,
-          "action": "TRANSFER",
-          "route": "Van Hecke → Muharemović + Cherki → Ødegaard",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Van Hecke → Muharemović",
-              "out_id": 112,
-              "in_id": 334,
-              "uplift": 8.12,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Cherki → Ødegaard",
-              "out_id": 399,
-              "in_id": 15,
-              "uplift": 5.12,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 112,
-          "in_id": 334,
-          "enabler": false,
-          "bank_released": 0.8
-        },
-        {
-          "gw": 17,
-          "action": "TRANSFER",
-          "route": "Isak → Evanilson + Bogle → Hill",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Isak → Evanilson",
-              "out_id": 379,
-              "in_id": 79,
-              "uplift": -0.06,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Bogle → Hill",
-              "out_id": 330,
-              "in_id": 60,
-              "uplift": 1.36,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 379,
-          "in_id": 79,
-          "enabler": true,
-          "bank_released": 2.4
-        },
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "Henderson → Barnes",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Henderson → Barnes",
-              "out_id": 101,
-              "in_id": 453,
-              "uplift": 0.77,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 101,
-          "in_id": 453,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "N.Jackson → Walle Egeli",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "N.Jackson → Walle Egeli",
-              "out_id": 166,
-              "in_id": 321,
-              "uplift": -0.1,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 166,
-          "in_id": 321,
-          "enabler": true,
-          "bank_released": 2.8
-        }
-      ],
-      "expected_points": 264.85,
-      "p10_points": 227.02,
-      "p90_points": 304.93,
-      "expected_rank_after_path": 1.69,
-      "prob_gain_league_place": 0.381,
-      "prob_finish_ahead_each_rival": [
-        0.387,
-        0.923,
-        0.998,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.14,
-      "next_two_gw_expected_points": 131.29,
-      "ending_bank": 3.5,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 2,
-      "utility_score": 262.203,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 17,
-        "enabler_route": "Isak → Evanilson + Bogle → Hill",
-        "bank_released": 2.4,
-        "follow_up_gw": 18,
-        "follow_up_route": "Henderson → Barnes",
-        "completed_unlock": true
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 16,
-          "action": "TRANSFER",
-          "route": "Van Hecke → Muharemović + Cherki → Ødegaard",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Van Hecke → Muharemović",
-              "out_id": 112,
-              "in_id": 334,
-              "uplift": 8.12,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Cherki → Ødegaard",
-              "out_id": 399,
-              "in_id": 15,
-              "uplift": 5.12,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 112,
-          "in_id": 334,
-          "enabler": false,
-          "bank_released": 0.8
-        },
-        {
-          "gw": 17,
-          "action": "TRANSFER",
-          "route": "Isak → Evanilson + Bogle → Hill",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Isak → Evanilson",
-              "out_id": 379,
-              "in_id": 79,
-              "uplift": -0.06,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Bogle → Hill",
-              "out_id": 330,
-              "in_id": 60,
-              "uplift": 1.36,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 379,
-          "in_id": 79,
-          "enabler": true,
-          "bank_released": 2.4
-        },
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "Belloumi → Barnes",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Belloumi → Barnes",
-              "out_id": 286,
-              "in_id": 453,
-              "uplift": 0.77,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 286,
-          "in_id": 453,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "N.Jackson → Walle Egeli",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "N.Jackson → Walle Egeli",
-              "out_id": 166,
-              "in_id": 321,
-              "uplift": -0.1,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 166,
-          "in_id": 321,
-          "enabler": true,
-          "bank_released": 2.8
-        }
-      ],
-      "expected_points": 264.85,
-      "p10_points": 227.02,
-      "p90_points": 304.93,
-      "expected_rank_after_path": 1.69,
-      "prob_gain_league_place": 0.381,
-      "prob_finish_ahead_each_rival": [
-        0.387,
-        0.923,
-        0.998,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.14,
-      "next_two_gw_expected_points": 131.29,
-      "ending_bank": 3.7,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 2,
-      "utility_score": 262.203,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 17,
-        "enabler_route": "Isak → Evanilson + Bogle → Hill",
-        "bank_released": 2.4,
-        "follow_up_gw": 18,
-        "follow_up_route": "Belloumi → Barnes",
-        "completed_unlock": true
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 16,
-          "action": "TRANSFER",
-          "route": "Van Hecke → Muharemović + Cherki → Ødegaard",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Van Hecke → Muharemović",
-              "out_id": 112,
-              "in_id": 334,
-              "uplift": 8.12,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Cherki → Ødegaard",
-              "out_id": 399,
-              "in_id": 15,
-              "uplift": 5.12,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 112,
-          "in_id": 334,
-          "enabler": false,
-          "bank_released": 0.8
-        },
-        {
-          "gw": 17,
-          "action": "TRANSFER",
-          "route": "Isak → Evanilson + Bogle → Hill",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Isak → Evanilson",
-              "out_id": 379,
-              "in_id": 79,
-              "uplift": -0.06,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Bogle → Hill",
-              "out_id": 330,
-              "in_id": 60,
-              "uplift": 1.36,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 379,
-          "in_id": 79,
-          "enabler": true,
-          "bank_released": 2.4
-        },
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "Henderson → Barnes",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Henderson → Barnes",
-              "out_id": 101,
-              "in_id": 453,
-              "uplift": 0.77,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 101,
-          "in_id": 453,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "N.Jackson → J.Angulo",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "N.Jackson → J.Angulo",
-              "out_id": 166,
-              "in_id": 651,
-              "uplift": -0.1,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 166,
-          "in_id": 651,
-          "enabler": true,
-          "bank_released": 2.7
-        }
-      ],
-      "expected_points": 264.85,
-      "p10_points": 227.02,
-      "p90_points": 304.93,
-      "expected_rank_after_path": 1.69,
-      "prob_gain_league_place": 0.381,
-      "prob_finish_ahead_each_rival": [
-        0.387,
-        0.923,
-        0.998,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.14,
-      "next_two_gw_expected_points": 131.29,
-      "ending_bank": 3.4,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 2,
-      "utility_score": 262.203,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 17,
-        "enabler_route": "Isak → Evanilson + Bogle → Hill",
-        "bank_released": 2.4,
-        "follow_up_gw": 18,
-        "follow_up_route": "Henderson → Barnes",
-        "completed_unlock": true
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 16,
-          "action": "TRANSFER",
-          "route": "Van Hecke → Muharemović + Cherki → Ødegaard",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Van Hecke → Muharemović",
-              "out_id": 112,
-              "in_id": 334,
-              "uplift": 8.12,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Cherki → Ødegaard",
-              "out_id": 399,
-              "in_id": 15,
-              "uplift": 5.12,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 112,
-          "in_id": 334,
-          "enabler": false,
-          "bank_released": 0.8
-        },
-        {
-          "gw": 17,
-          "action": "TRANSFER",
-          "route": "Isak → Evanilson + Bogle → Hill",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Isak → Evanilson",
-              "out_id": 379,
-              "in_id": 79,
-              "uplift": -0.06,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Bogle → Hill",
-              "out_id": 330,
-              "in_id": 60,
-              "uplift": 1.36,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 379,
-          "in_id": 79,
-          "enabler": true,
-          "bank_released": 2.4
-        },
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "Belloumi → Barnes",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Belloumi → Barnes",
-              "out_id": 286,
-              "in_id": 453,
-              "uplift": 0.77,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 286,
-          "in_id": 453,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "N.Jackson → J.Angulo",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "N.Jackson → J.Angulo",
-              "out_id": 166,
-              "in_id": 651,
-              "uplift": -0.1,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 166,
-          "in_id": 651,
-          "enabler": true,
-          "bank_released": 2.7
-        }
-      ],
-      "expected_points": 264.85,
-      "p10_points": 227.02,
-      "p90_points": 304.93,
-      "expected_rank_after_path": 1.69,
-      "prob_gain_league_place": 0.381,
-      "prob_finish_ahead_each_rival": [
-        0.387,
-        0.923,
-        0.998,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.14,
-      "next_two_gw_expected_points": 131.29,
-      "ending_bank": 3.6,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 2,
-      "utility_score": 262.203,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 17,
-        "enabler_route": "Isak → Evanilson + Bogle → Hill",
-        "bank_released": 2.4,
-        "follow_up_gw": 18,
-        "follow_up_route": "Belloumi → Barnes",
-        "completed_unlock": true
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 16,
-          "action": "TRANSFER",
-          "route": "Van Hecke → Muharemović",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Van Hecke → Muharemović",
-              "out_id": 112,
-              "in_id": 334,
-              "uplift": 8.12,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 112,
-          "in_id": 334,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 17,
-          "action": "TRANSFER",
-          "route": "Cherki → George Hemmings + Bogle → Hill + Henderson → Barnes",
-          "transfer_count": 3,
-          "transfers": [
-            {
-              "route": "Cherki → George Hemmings",
-              "out_id": 399,
-              "in_id": 51,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Bogle → Hill",
-              "out_id": 330,
-              "in_id": 60,
-              "uplift": 4.61,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Henderson → Barnes",
-              "out_id": 101,
-              "in_id": 453,
-              "uplift": 0.86,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 399,
-          "in_id": 51,
-          "enabler": true,
-          "bank_released": 3.3
-        },
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "Isak → Evanilson",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Isak → Evanilson",
-              "out_id": 379,
-              "in_id": 79,
-              "uplift": -0.04,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 379,
-          "in_id": 79,
-          "enabler": true,
-          "bank_released": 2.4
-        },
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "Barnes → Hughes",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Barnes → Hughes",
-              "out_id": 453,
-              "in_id": 212,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 453,
-          "in_id": 212,
-          "enabler": true,
-          "bank_released": 2.3
-        }
-      ],
-      "expected_points": 263.59,
-      "p10_points": 226.19,
-      "p90_points": 304.46,
-      "expected_rank_after_path": 1.7,
-      "prob_gain_league_place": 0.368,
-      "prob_finish_ahead_each_rival": [
-        0.373,
-        0.929,
+        0.466,
+        0.942,
         0.999,
         1.0,
         1.0,
@@ -1144,278 +669,20 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 65.13,
-      "next_two_gw_expected_points": 130.06,
-      "ending_bank": 5.5,
+      "next_gw_expected_points": 69.81,
+      "next_two_gw_expected_points": 135.81,
+      "ending_bank": 4.6,
       "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 260.955,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 265.824,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 17,
-        "enabler_route": "Cherki → George Hemmings + Bogle → Hill + Henderson → Barnes",
-        "bank_released": 3.3,
+        "enabler_route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
+        "bank_released": 2.5,
         "follow_up_gw": 18,
-        "follow_up_route": "Isak → Evanilson",
-        "completed_unlock": true
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 16,
-          "action": "TRANSFER",
-          "route": "Van Hecke → Muharemović",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Van Hecke → Muharemović",
-              "out_id": 112,
-              "in_id": 334,
-              "uplift": 8.12,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 112,
-          "in_id": 334,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 17,
-          "action": "TRANSFER",
-          "route": "Cherki → George Hemmings + Bogle → Hill + Belloumi → Barnes",
-          "transfer_count": 3,
-          "transfers": [
-            {
-              "route": "Cherki → George Hemmings",
-              "out_id": 399,
-              "in_id": 51,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Bogle → Hill",
-              "out_id": 330,
-              "in_id": 60,
-              "uplift": 4.61,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Belloumi → Barnes",
-              "out_id": 286,
-              "in_id": 453,
-              "uplift": 0.86,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 399,
-          "in_id": 51,
-          "enabler": true,
-          "bank_released": 3.3
-        },
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "Isak → Evanilson",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Isak → Evanilson",
-              "out_id": 379,
-              "in_id": 79,
-              "uplift": -0.04,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 379,
-          "in_id": 79,
-          "enabler": true,
-          "bank_released": 2.4
-        },
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "Barnes → Hughes",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Barnes → Hughes",
-              "out_id": 453,
-              "in_id": 212,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 453,
-          "in_id": 212,
-          "enabler": true,
-          "bank_released": 2.3
-        }
-      ],
-      "expected_points": 263.59,
-      "p10_points": 226.19,
-      "p90_points": 304.46,
-      "expected_rank_after_path": 1.7,
-      "prob_gain_league_place": 0.368,
-      "prob_finish_ahead_each_rival": [
-        0.373,
-        0.929,
-        0.999,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 65.13,
-      "next_two_gw_expected_points": 130.06,
-      "ending_bank": 5.7,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 260.955,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 17,
-        "enabler_route": "Cherki → George Hemmings + Bogle → Hill + Belloumi → Barnes",
-        "bank_released": 3.3,
-        "follow_up_gw": 18,
-        "follow_up_route": "Isak → Evanilson",
-        "completed_unlock": true
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 16,
-          "action": "TRANSFER",
-          "route": "Van Hecke → Muharemović",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Van Hecke → Muharemović",
-              "out_id": 112,
-              "in_id": 334,
-              "uplift": 8.12,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 112,
-          "in_id": 334,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 17,
-          "action": "TRANSFER",
-          "route": "Cherki → George Hemmings + Bogle → Hill + Henderson → Barnes",
-          "transfer_count": 3,
-          "transfers": [
-            {
-              "route": "Cherki → George Hemmings",
-              "out_id": 399,
-              "in_id": 51,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Bogle → Hill",
-              "out_id": 330,
-              "in_id": 60,
-              "uplift": 4.61,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Henderson → Barnes",
-              "out_id": 101,
-              "in_id": 453,
-              "uplift": 0.86,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 399,
-          "in_id": 51,
-          "enabler": true,
-          "bank_released": 3.3
-        },
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "Gabriel → Mendy",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Mendy",
-              "out_id": 4,
-              "in_id": 586,
-              "uplift": -1.1,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 586,
-          "enabler": true,
-          "bank_released": 4.0
-        },
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "Barnes → Hughes",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Barnes → Hughes",
-              "out_id": 453,
-              "in_id": 212,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 453,
-          "in_id": 212,
-          "enabler": true,
-          "bank_released": 2.3
-        }
-      ],
-      "expected_points": 261.84,
-      "p10_points": 223.58,
-      "p90_points": 300.98,
-      "expected_rank_after_path": 1.73,
-      "prob_gain_league_place": 0.343,
-      "prob_finish_ahead_each_rival": [
-        0.347,
-        0.921,
-        0.999,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 65.13,
-      "next_two_gw_expected_points": 130.06,
-      "ending_bank": 7.1,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 258.937,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 17,
-        "enabler_route": "Cherki → George Hemmings + Bogle → Hill + Henderson → Barnes",
-        "bank_released": 3.3,
-        "follow_up_gw": 18,
-        "follow_up_route": "Gabriel → Mendy",
+        "follow_up_route": "Rogers → Hughes + Kusi-Asare → Evanilson",
         "completed_unlock": true
       }
     },
@@ -1428,93 +695,86 @@
         {
           "gw": 17,
           "action": "TRANSFER",
-          "route": "Van Hecke → Mendy + Bogle → Hill + Cherki → Barnes",
-          "transfer_count": 3,
-          "transfers": [
-            {
-              "route": "Van Hecke → Mendy",
-              "out_id": 112,
-              "in_id": 586,
-              "uplift": 4.52,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Bogle → Hill",
-              "out_id": 330,
-              "in_id": 60,
-              "uplift": 4.61,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Cherki → Barnes",
-              "out_id": 399,
-              "in_id": 453,
-              "uplift": 0.86,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 112,
-          "in_id": 586,
-          "enabler": false,
-          "bank_released": 2.1
-        },
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "N.Jackson → Evanilson + Henderson → Ødegaard",
+          "route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
           "transfer_count": 2,
           "transfers": [
             {
-              "route": "N.Jackson → Evanilson",
-              "out_id": 166,
-              "in_id": 79,
-              "uplift": 0.44,
+              "route": "Evanilson → Kusi-Asare",
+              "out_id": 79,
+              "in_id": 272,
+              "uplift": -0.47,
               "addresses_short_term_risk": false
             },
             {
-              "route": "Henderson → Ødegaard",
-              "out_id": 101,
-              "in_id": 15,
-              "uplift": 0.47,
+              "route": "Rudoni → Rogers",
+              "out_id": 183,
+              "in_id": 40,
+              "uplift": 0.58,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 166,
-          "in_id": 79,
-          "enabler": false,
-          "bank_released": 0.4
-        },
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "Isak → Kusi-Asare",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Isak → Kusi-Asare",
-              "out_id": 379,
-              "in_id": 272,
-              "uplift": -0.53,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 379,
+          "out_id": 79,
           "in_id": 272,
           "enabler": true,
-          "bank_released": 4.9
+          "bank_released": 2.5
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Rogers → McAteer + Kusi-Asare → Evanilson",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Rogers → McAteer",
+              "out_id": 40,
+              "in_id": 323,
+              "uplift": -0.29,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Kusi-Asare → Evanilson",
+              "out_id": 272,
+              "in_id": 79,
+              "uplift": 0.47,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 40,
+          "in_id": 323,
+          "enabler": true,
+          "bank_released": 3.8
+        },
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "N.Jackson → Kusi-Asare",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "N.Jackson → Kusi-Asare",
+              "out_id": 166,
+              "in_id": 272,
+              "uplift": -0.1,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 166,
+          "in_id": 272,
+          "enabler": true,
+          "bank_released": 2.9
         }
       ],
-      "expected_points": 260.23,
-      "p10_points": 223.1,
-      "p90_points": 299.88,
-      "expected_rank_after_path": 1.8,
-      "prob_gain_league_place": 0.318,
+      "expected_points": 268.28,
+      "p10_points": 227.95,
+      "p90_points": 309.04,
+      "expected_rank_after_path": 1.59,
+      "prob_gain_league_place": 0.464,
       "prob_finish_ahead_each_rival": [
-        0.324,
-        0.882,
+        0.466,
+        0.942,
         0.999,
         1.0,
         1.0,
@@ -1522,21 +782,21 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 62.23,
-      "next_two_gw_expected_points": 126.71,
-      "ending_bank": 4.9,
+      "next_gw_expected_points": 69.81,
+      "next_two_gw_expected_points": 135.81,
+      "ending_bank": 4.6,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 257.144,
+      "utility_score": 265.824,
       "contains_enabler": true,
       "unlock_sequence": {
-        "enabler_gw": 19,
-        "enabler_route": "Isak → Kusi-Asare",
-        "bank_released": 4.9,
-        "follow_up_gw": null,
-        "follow_up_route": null,
-        "completed_unlock": false
+        "enabler_gw": 17,
+        "enabler_route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
+        "bank_released": 2.5,
+        "follow_up_gw": 18,
+        "follow_up_route": "Rogers → McAteer + Kusi-Asare → Evanilson",
+        "completed_unlock": true
       }
     },
     {
@@ -1548,93 +808,86 @@
         {
           "gw": 17,
           "action": "TRANSFER",
-          "route": "Van Hecke → Mendy + Bogle → Hill + Cherki → Barnes",
-          "transfer_count": 3,
+          "route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
+          "transfer_count": 2,
           "transfers": [
             {
-              "route": "Van Hecke → Mendy",
-              "out_id": 112,
-              "in_id": 586,
-              "uplift": 4.52,
+              "route": "Evanilson → Kusi-Asare",
+              "out_id": 79,
+              "in_id": 272,
+              "uplift": -0.47,
               "addresses_short_term_risk": false
             },
             {
-              "route": "Bogle → Hill",
-              "out_id": 330,
-              "in_id": 60,
-              "uplift": 4.61,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Cherki → Barnes",
-              "out_id": 399,
-              "in_id": 453,
-              "uplift": 0.86,
+              "route": "Rudoni → Rogers",
+              "out_id": 183,
+              "in_id": 40,
+              "uplift": 0.58,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 112,
-          "in_id": 586,
-          "enabler": false,
-          "bank_released": 2.1
+          "out_id": 79,
+          "in_id": 272,
+          "enabler": true,
+          "bank_released": 2.5
         },
         {
           "gw": 18,
           "action": "TRANSFER",
-          "route": "N.Jackson → Evanilson + Henderson → Ødegaard",
+          "route": "Rogers → George Hemmings + Kusi-Asare → Evanilson",
           "transfer_count": 2,
           "transfers": [
             {
-              "route": "N.Jackson → Evanilson",
-              "out_id": 166,
-              "in_id": 79,
-              "uplift": 0.44,
+              "route": "Rogers → George Hemmings",
+              "out_id": 40,
+              "in_id": 51,
+              "uplift": -0.29,
               "addresses_short_term_risk": false
             },
             {
-              "route": "Henderson → Ødegaard",
-              "out_id": 101,
-              "in_id": 15,
+              "route": "Kusi-Asare → Evanilson",
+              "out_id": 272,
+              "in_id": 79,
               "uplift": 0.47,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 166,
-          "in_id": 79,
-          "enabler": false,
-          "bank_released": 0.4
+          "out_id": 40,
+          "in_id": 51,
+          "enabler": true,
+          "bank_released": 3.8
         },
         {
           "gw": 19,
           "action": "TRANSFER",
-          "route": "Isak → Walle Egeli",
+          "route": "N.Jackson → Walle Egeli",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Isak → Walle Egeli",
-              "out_id": 379,
+              "route": "N.Jackson → Walle Egeli",
+              "out_id": 166,
               "in_id": 321,
-              "uplift": -0.53,
+              "uplift": -0.1,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 379,
+          "out_id": 166,
           "in_id": 321,
           "enabler": true,
-          "bank_released": 4.8
+          "bank_released": 2.8
         }
       ],
-      "expected_points": 260.23,
-      "p10_points": 223.1,
-      "p90_points": 299.88,
-      "expected_rank_after_path": 1.8,
-      "prob_gain_league_place": 0.318,
+      "expected_points": 268.28,
+      "p10_points": 227.95,
+      "p90_points": 309.04,
+      "expected_rank_after_path": 1.59,
+      "prob_gain_league_place": 0.464,
       "prob_finish_ahead_each_rival": [
-        0.324,
-        0.882,
+        0.466,
+        0.942,
         0.999,
         1.0,
         1.0,
@@ -1642,21 +895,21 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 62.23,
-      "next_two_gw_expected_points": 126.71,
-      "ending_bank": 4.8,
+      "next_gw_expected_points": 69.81,
+      "next_two_gw_expected_points": 135.81,
+      "ending_bank": 4.5,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 257.144,
+      "utility_score": 265.824,
       "contains_enabler": true,
       "unlock_sequence": {
-        "enabler_gw": 19,
-        "enabler_route": "Isak → Walle Egeli",
-        "bank_released": 4.8,
-        "follow_up_gw": null,
-        "follow_up_route": null,
-        "completed_unlock": false
+        "enabler_gw": 17,
+        "enabler_route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
+        "bank_released": 2.5,
+        "follow_up_gw": 18,
+        "follow_up_route": "Rogers → George Hemmings + Kusi-Asare → Evanilson",
+        "completed_unlock": true
       }
     },
     {
@@ -1668,93 +921,86 @@
         {
           "gw": 17,
           "action": "TRANSFER",
-          "route": "Van Hecke → Mendy + Bogle → Hill + Cherki → Barnes",
-          "transfer_count": 3,
+          "route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
+          "transfer_count": 2,
           "transfers": [
             {
-              "route": "Van Hecke → Mendy",
-              "out_id": 112,
-              "in_id": 586,
-              "uplift": 4.52,
+              "route": "Evanilson → Kusi-Asare",
+              "out_id": 79,
+              "in_id": 272,
+              "uplift": -0.47,
               "addresses_short_term_risk": false
             },
             {
-              "route": "Bogle → Hill",
-              "out_id": 330,
-              "in_id": 60,
-              "uplift": 4.61,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Cherki → Barnes",
-              "out_id": 399,
-              "in_id": 453,
-              "uplift": 0.86,
+              "route": "Rudoni → Rogers",
+              "out_id": 183,
+              "in_id": 40,
+              "uplift": 0.58,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 112,
-          "in_id": 586,
-          "enabler": false,
-          "bank_released": 2.1
+          "out_id": 79,
+          "in_id": 272,
+          "enabler": true,
+          "bank_released": 2.5
         },
         {
           "gw": 18,
           "action": "TRANSFER",
-          "route": "N.Jackson → Evanilson + Henderson → Ødegaard",
+          "route": "Rogers → Hughes + Kusi-Asare → Evanilson",
           "transfer_count": 2,
           "transfers": [
             {
-              "route": "N.Jackson → Evanilson",
-              "out_id": 166,
-              "in_id": 79,
-              "uplift": 0.44,
+              "route": "Rogers → Hughes",
+              "out_id": 40,
+              "in_id": 212,
+              "uplift": -0.29,
               "addresses_short_term_risk": false
             },
             {
-              "route": "Henderson → Ødegaard",
-              "out_id": 101,
-              "in_id": 15,
+              "route": "Kusi-Asare → Evanilson",
+              "out_id": 272,
+              "in_id": 79,
               "uplift": 0.47,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 166,
-          "in_id": 79,
-          "enabler": false,
-          "bank_released": 0.4
+          "out_id": 40,
+          "in_id": 212,
+          "enabler": true,
+          "bank_released": 3.8
         },
         {
           "gw": 19,
           "action": "TRANSFER",
-          "route": "Isak → J.Angulo",
+          "route": "N.Jackson → Walle Egeli",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Isak → J.Angulo",
-              "out_id": 379,
-              "in_id": 651,
-              "uplift": -0.53,
+              "route": "N.Jackson → Walle Egeli",
+              "out_id": 166,
+              "in_id": 321,
+              "uplift": -0.1,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 379,
-          "in_id": 651,
+          "out_id": 166,
+          "in_id": 321,
           "enabler": true,
-          "bank_released": 4.7
+          "bank_released": 2.8
         }
       ],
-      "expected_points": 260.23,
-      "p10_points": 223.1,
-      "p90_points": 299.88,
-      "expected_rank_after_path": 1.8,
-      "prob_gain_league_place": 0.318,
+      "expected_points": 268.28,
+      "p10_points": 227.95,
+      "p90_points": 309.04,
+      "expected_rank_after_path": 1.59,
+      "prob_gain_league_place": 0.464,
       "prob_finish_ahead_each_rival": [
-        0.324,
-        0.882,
+        0.466,
+        0.942,
         0.999,
         1.0,
         1.0,
@@ -1762,21 +1008,586 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 62.23,
-      "next_two_gw_expected_points": 126.71,
-      "ending_bank": 4.7,
+      "next_gw_expected_points": 69.81,
+      "next_two_gw_expected_points": 135.81,
+      "ending_bank": 4.5,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 257.144,
+      "utility_score": 265.824,
       "contains_enabler": true,
       "unlock_sequence": {
-        "enabler_gw": 19,
-        "enabler_route": "Isak → J.Angulo",
-        "bank_released": 4.7,
-        "follow_up_gw": null,
-        "follow_up_route": null,
-        "completed_unlock": false
+        "enabler_gw": 17,
+        "enabler_route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
+        "bank_released": 2.5,
+        "follow_up_gw": 18,
+        "follow_up_route": "Rogers → Hughes + Kusi-Asare → Evanilson",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 16,
+          "action": "ROLL"
+        },
+        {
+          "gw": 17,
+          "action": "TRANSFER",
+          "route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Evanilson → Kusi-Asare",
+              "out_id": 79,
+              "in_id": 272,
+              "uplift": -0.47,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Rudoni → Rogers",
+              "out_id": 183,
+              "in_id": 40,
+              "uplift": 0.58,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 79,
+          "in_id": 272,
+          "enabler": true,
+          "bank_released": 2.5
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Rogers → McAteer + Kusi-Asare → Evanilson",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Rogers → McAteer",
+              "out_id": 40,
+              "in_id": 323,
+              "uplift": -0.29,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Kusi-Asare → Evanilson",
+              "out_id": 272,
+              "in_id": 79,
+              "uplift": 0.47,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 40,
+          "in_id": 323,
+          "enabler": true,
+          "bank_released": 3.8
+        },
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "N.Jackson → Walle Egeli",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "N.Jackson → Walle Egeli",
+              "out_id": 166,
+              "in_id": 321,
+              "uplift": -0.1,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 166,
+          "in_id": 321,
+          "enabler": true,
+          "bank_released": 2.8
+        }
+      ],
+      "expected_points": 268.28,
+      "p10_points": 227.95,
+      "p90_points": 309.04,
+      "expected_rank_after_path": 1.59,
+      "prob_gain_league_place": 0.464,
+      "prob_finish_ahead_each_rival": [
+        0.466,
+        0.942,
+        0.999,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 69.81,
+      "next_two_gw_expected_points": 135.81,
+      "ending_bank": 4.5,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 265.824,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 17,
+        "enabler_route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
+        "bank_released": 2.5,
+        "follow_up_gw": 18,
+        "follow_up_route": "Rogers → McAteer + Kusi-Asare → Evanilson",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 16,
+          "action": "ROLL"
+        },
+        {
+          "gw": 17,
+          "action": "TRANSFER",
+          "route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Evanilson → Kusi-Asare",
+              "out_id": 79,
+              "in_id": 272,
+              "uplift": -0.47,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Rudoni → Rogers",
+              "out_id": 183,
+              "in_id": 40,
+              "uplift": 0.58,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 79,
+          "in_id": 272,
+          "enabler": true,
+          "bank_released": 2.5
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Rogers → George Hemmings + Kusi-Asare → Evanilson",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Rogers → George Hemmings",
+              "out_id": 40,
+              "in_id": 51,
+              "uplift": -0.29,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Kusi-Asare → Evanilson",
+              "out_id": 272,
+              "in_id": 79,
+              "uplift": 0.47,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 40,
+          "in_id": 51,
+          "enabler": true,
+          "bank_released": 3.8
+        },
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "N.Jackson → J.Angulo",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "N.Jackson → J.Angulo",
+              "out_id": 166,
+              "in_id": 651,
+              "uplift": -0.1,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 166,
+          "in_id": 651,
+          "enabler": true,
+          "bank_released": 2.7
+        }
+      ],
+      "expected_points": 268.28,
+      "p10_points": 227.95,
+      "p90_points": 309.04,
+      "expected_rank_after_path": 1.59,
+      "prob_gain_league_place": 0.464,
+      "prob_finish_ahead_each_rival": [
+        0.466,
+        0.942,
+        0.999,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 69.81,
+      "next_two_gw_expected_points": 135.81,
+      "ending_bank": 4.4,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 265.824,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 17,
+        "enabler_route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
+        "bank_released": 2.5,
+        "follow_up_gw": 18,
+        "follow_up_route": "Rogers → George Hemmings + Kusi-Asare → Evanilson",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 16,
+          "action": "ROLL"
+        },
+        {
+          "gw": 17,
+          "action": "TRANSFER",
+          "route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Evanilson → Kusi-Asare",
+              "out_id": 79,
+              "in_id": 272,
+              "uplift": -0.47,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Rudoni → Rogers",
+              "out_id": 183,
+              "in_id": 40,
+              "uplift": 0.58,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 79,
+          "in_id": 272,
+          "enabler": true,
+          "bank_released": 2.5
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Rogers → Hughes + Kusi-Asare → Evanilson",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Rogers → Hughes",
+              "out_id": 40,
+              "in_id": 212,
+              "uplift": -0.29,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Kusi-Asare → Evanilson",
+              "out_id": 272,
+              "in_id": 79,
+              "uplift": 0.47,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 40,
+          "in_id": 212,
+          "enabler": true,
+          "bank_released": 3.8
+        },
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "N.Jackson → J.Angulo",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "N.Jackson → J.Angulo",
+              "out_id": 166,
+              "in_id": 651,
+              "uplift": -0.1,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 166,
+          "in_id": 651,
+          "enabler": true,
+          "bank_released": 2.7
+        }
+      ],
+      "expected_points": 268.28,
+      "p10_points": 227.95,
+      "p90_points": 309.04,
+      "expected_rank_after_path": 1.59,
+      "prob_gain_league_place": 0.464,
+      "prob_finish_ahead_each_rival": [
+        0.466,
+        0.942,
+        0.999,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 69.81,
+      "next_two_gw_expected_points": 135.81,
+      "ending_bank": 4.4,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 265.824,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 17,
+        "enabler_route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
+        "bank_released": 2.5,
+        "follow_up_gw": 18,
+        "follow_up_route": "Rogers → Hughes + Kusi-Asare → Evanilson",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 16,
+          "action": "ROLL"
+        },
+        {
+          "gw": 17,
+          "action": "TRANSFER",
+          "route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Evanilson → Kusi-Asare",
+              "out_id": 79,
+              "in_id": 272,
+              "uplift": -0.47,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Rudoni → Rogers",
+              "out_id": 183,
+              "in_id": 40,
+              "uplift": 0.58,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 79,
+          "in_id": 272,
+          "enabler": true,
+          "bank_released": 2.5
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Rogers → McAteer + Kusi-Asare → Evanilson",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Rogers → McAteer",
+              "out_id": 40,
+              "in_id": 323,
+              "uplift": -0.29,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Kusi-Asare → Evanilson",
+              "out_id": 272,
+              "in_id": 79,
+              "uplift": 0.47,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 40,
+          "in_id": 323,
+          "enabler": true,
+          "bank_released": 3.8
+        },
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "N.Jackson → J.Angulo",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "N.Jackson → J.Angulo",
+              "out_id": 166,
+              "in_id": 651,
+              "uplift": -0.1,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 166,
+          "in_id": 651,
+          "enabler": true,
+          "bank_released": 2.7
+        }
+      ],
+      "expected_points": 268.28,
+      "p10_points": 227.95,
+      "p90_points": 309.04,
+      "expected_rank_after_path": 1.59,
+      "prob_gain_league_place": 0.464,
+      "prob_finish_ahead_each_rival": [
+        0.466,
+        0.942,
+        0.999,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 69.81,
+      "next_two_gw_expected_points": 135.81,
+      "ending_bank": 4.4,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 265.824,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 17,
+        "enabler_route": "Evanilson → Kusi-Asare + Rudoni → Rogers",
+        "bank_released": 2.5,
+        "follow_up_gw": 18,
+        "follow_up_route": "Rogers → McAteer + Kusi-Asare → Evanilson",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 16,
+          "action": "ROLL"
+        },
+        {
+          "gw": 17,
+          "action": "TRANSFER",
+          "route": "Evanilson → Walle Egeli + Rudoni → Rogers",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Evanilson → Walle Egeli",
+              "out_id": 79,
+              "in_id": 321,
+              "uplift": -0.47,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Rudoni → Rogers",
+              "out_id": 183,
+              "in_id": 40,
+              "uplift": 0.58,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 79,
+          "in_id": 321,
+          "enabler": true,
+          "bank_released": 2.4
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "N.Jackson → Evanilson + Rogers → Janelt",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "N.Jackson → Evanilson",
+              "out_id": 166,
+              "in_id": 79,
+              "uplift": 0.15,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Rogers → Janelt",
+              "out_id": 40,
+              "in_id": 98,
+              "uplift": 0.03,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 166,
+          "in_id": 79,
+          "enabler": true,
+          "bank_released": 3.4
+        },
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Evanilson → Kusi-Asare",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Evanilson → Kusi-Asare",
+              "out_id": 79,
+              "in_id": 272,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 79,
+          "in_id": 272,
+          "enabler": true,
+          "bank_released": 2.5
+        }
+      ],
+      "expected_points": 268.14,
+      "p10_points": 227.98,
+      "p90_points": 308.53,
+      "expected_rank_after_path": 1.59,
+      "prob_gain_league_place": 0.468,
+      "prob_finish_ahead_each_rival": [
+        0.47,
+        0.943,
+        0.998,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 69.81,
+      "next_two_gw_expected_points": 135.81,
+      "ending_bank": 6.2,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 265.723,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 17,
+        "enabler_route": "Evanilson → Walle Egeli + Rudoni → Rogers",
+        "bank_released": 2.4,
+        "follow_up_gw": 18,
+        "follow_up_route": "N.Jackson → Evanilson + Rogers → Janelt",
+        "completed_unlock": true
       }
     }
   ],
