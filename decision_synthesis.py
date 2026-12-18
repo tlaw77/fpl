@@ -497,6 +497,14 @@ def run():
         reason = 'The projected route exceeds available funds at estimated selling prices. Recheck alternatives before committing.'
         execution_ready = False
         execution_reason = reason
+    if latest.get('confirmed_wildcard'):
+        action, headline, execution_ready = 'HOLD', 'Wildcard confirmed', False
+        reason = execution_reason = 'Wildcard recorded. Review the updated starting XI, captain and bench.'
+        chip_action, chip_reason, chip_review = 'HOLD', 'Wildcard already recorded for this gameweek.', None
+        blocked = None
+        transfer_clears = multi_clears = active_gate_clear = False
+        active_route = 'Wildcard confirmed'
+        active_route_type = 'confirmed_wildcard'
     output = {
         'budget_blocked': {k: blocked[k] for k in ('route','transfers','out_id','in_id','out_player_id','in_player_id') if k in blocked} if blocked else None,
         'budget_step': {'route': sim_route, 'out_id': sim_top.get('out_player_id'), 'in_id': sim_top.get('in_player_id')} if transfer_clears else None,
