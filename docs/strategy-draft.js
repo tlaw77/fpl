@@ -62,6 +62,11 @@ function changed(plan){
 function render(){
  const host=document.querySelector('#view-team'),d=window.FPLCoreData;
  if(!host||!d)return;
+ const lock=d.confirmed_wildcard;
+ if(lock){
+  host.querySelector('[data-strategy-picker]')?.remove();
+  return;
+ }
  const p=active(),ok=review?.next_gw===d.next_gw&&review?.source_utc===d.generated_at_utc;
  let card=host.querySelector('[data-strategy-picker]');
  if(!p&&!ok){card?.remove();return}
@@ -78,14 +83,29 @@ function render(){
  (p.source!==d.generated_at_utc?'<p>Saved squad from an earlier forecast. Check prices before applying the latest plan.</p>':'')+
  '<details><summary>Squad changes and later plans</summary><p>'+esc(api.label(p)||'Keep squad')+'</p>'+p.future_actions.map(t=>'<p>GW'+t.gw+' · '+esc(t.chip||t.moves.join(' + '))+'</p>').join('')+'</details>':'')+
  (ok?'<select aria-label="Strategy to preview" style="width:100%;padding:10px;margin:10px 0;background:#16263b;color:white">'+options+'</select><button type="button" data-apply-strategy>Use selected strategy as draft</button>':'')+
+ (p?.chip==='Wildcard'?'<p><button type="button" data-confirm-wildcard>Record Wildcard as played</button></p>':'')+
  (p?' <button type="button" data-clear-strategy>Undo draft</button>':'');
 }
 function ready(){
+ const data=window.FPLCoreData,lock=data?.confirmed_wildcard;
+ let banner=document.querySelector('[data-wildcard-confirmed]');
+ if(lock){
+  if(!banner){
+   banner=document.createElement('section');banner.className='dc-card';banner.dataset.wildcardConfirmed='1';
+   document.querySelector('#decision-nav')?.before(banner);
+  }
+  banner.innerHTML='<strong style="color:#76e2c7">GW'+esc(lock.event)+' · Wildcard recorded</strong><p>'+esc(lock.strategy)+' · '+esc(lock.free_transfers)+' FT preserved · 0 hit · £'+Number(data.current_bank).toFixed(1)+'m estimated spare</p><small>'+(lock.local?'Recorded on this device.':'Confirmed by you. Awaiting published FPL picks.')+'</small>'+(lock.local?' <button type="button">Undo local confirmation</button>':'');
+  if(lock.local)banner.querySelector('button').onclick=window.FPLExecutedPlan.clearLocal;
+  if(api.read()?.version==='strategy-v1')localStorage.removeItem(api.KEY);
+ }else banner?.remove();
+
  const d=window.FPLCoreData,p=api.read();
  if(d?.next_gw&&base(d).length===15&&p?.version==='strategy-v1'&&!active())localStorage.removeItem(api.KEY);
  render();
 }
 document.addEventListener('click',event=>{
+ if(event.target.closest('[data-confirm-wildcard]')){window.FPLExecutedPlan.confirmPlan();return}
+ if(window.FPLCoreData?.confirmed_wildcard)return;
  const btn=event.target.closest('[data-apply-strategy],[data-clear-strategy]');
  if(!btn)return;
  try{
@@ -110,7 +130,7 @@ document.addEventListener('click',event=>{
 });
 window.FPLStrategyDraft={build,active,setReview:r=>{review=r;render()}};
 window.addEventListener('fplCoreDataReady',ready);
-window.addEventListener('fplSafePlanUpdated',render);
+window.addEventListener('fplSafePlanUpdated',ready);
 window.addEventListener('fplViewSettled',render);
 ready();
 })();
