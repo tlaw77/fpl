@@ -78,7 +78,9 @@ def evaluate():
     def cost(old, new, original):
         return sum(price[i] for i in new-old) - sum(sales.get(i, price[i]) if i in original else price[i] for i in old-new)
 
+    locked = bool(latest.get('confirmed_wildcard'))
     eligible = [g for g in weeks if g <= expiry]
+    own_dates = eligible[1:] if locked else eligible
     chips = inventory['remaining_this_half']
     leader = min(latest.get('rivals', []), key=lambda r: r['rank'], default={})
     leader_ids = {p['player_id'] for p in leader.get('picks', [])}
@@ -140,6 +142,8 @@ def evaluate():
                     original &= ids
             else:
                 bundle = route.get(g, ())
+                if locked and g==first and bundle:
+                    return
                 outs = {x for x,y in bundle}
                 ins = {y for x,y in bundle}
                 if len(outs)!=len(bundle) or len(ins)!=len(bundle) or not outs <= ids or ins & ids:
@@ -154,7 +158,8 @@ def evaluate():
                 hit = max(0,len(bundle)-ft)*paths['transfer_hit_cost']
                 if bundle:
                     transactions.append(dict(gw=g, moves=[players[x]['player']+' → '+players[y]['player'] for x,y in bundle], hit=hit))
-                ft=min(paths['max_free_transfers'],max(0,ft-len(bundle))+1)
+                if not (locked and g==first):
+                    ft=min(paths['max_free_transfers'],max(0,ft-len(bundle))+1)
             if g == first:
                 next_ft = ft
             lineups.append(lineup(active,g,chip))
@@ -184,9 +189,9 @@ def evaluate():
         if action not in best or key>best[action][0]:
             best[action]=(key,lines,transactions,opening)
 
-    for size in range(min(len(chips), len(eligible))+1):
+    for size in range(min(len(chips), len(own_dates))+1):
         for order in permutations(chips,size):
-            for dates in combinations(eligible,size):
+            for dates in combinations(own_dates,size):
                 plan=dict(zip(dates,order))
                 if any(c=='Free Hit' and (g not in fh or inventory.get('last_free_hit_gw')==g-1) for g,c in plan.items()):
                     continue
@@ -419,7 +424,7 @@ def evaluate():
         return dict(chip_comparison=comparison, history_size=len(archive), audit=review, gap=gap, objective="adaptive", policy=policy,
                     observed_gw=latest['current_gw'], opponents=reports, trials=trials,count=len(options),rank=me['rank'],leader=leader['team_name'],picks=picks)
 
-    return dict(source_utc=latest.get("generated_at_utc"),risk=compare(),next_gw=first, expiry=expiry, remaining=chips, slots=expiry-first+1,
+    return dict(source_utc=latest.get("generated_at_utc"),risk=compare(),next_gw=first, expiry=expiry, remaining=chips, slots=expiry-first+1-int(locked), locked_wildcard=locked,
                 through=weeks[-1], action=ranked[0][0], gain=round(ranked[0][1][0][0], 1),
                 starting_ft=start_ft, route_count=len(routes), rival=rival.get("team_name"),
                 comparisons=[dict(action=a,gain=round(v[0][0],1),moves=v[2],plan=v[1],**exposure(v[3])) for a,v in ranked],
