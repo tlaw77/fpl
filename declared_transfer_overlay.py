@@ -33,6 +33,9 @@ def official_starting_ft(data):
 def set_transfer_state(data, transfers, starting_ft=None):
     if starting_ft is None:
         starting_ft = official_starting_ft(data)
+    if data.get('confirmed_wildcard'):
+        starting_ft = data['confirmed_wildcard']['free_transfers']
+        transfers = []
     used = len([t for t in transfers if int(t.get('event') or 0) == int(data.get('next_gw') or 0)])
     remaining = max(0, int(starting_ft) - used)
     excess = max(0, used - int(starting_ft))
@@ -54,6 +57,24 @@ def main():
     official = data.get('current_squad_transfers') or []
     official_keys = {tx_key(t) for t in official}
     pending = [t for t in (declared.get('transfers') or []) if int(t.get('event') or 0) == next_gw and tx_key(t) not in official_keys]
+
+    lock = declared.get('chip_confirmation') or {}
+    if (lock.get('event') == next_gw and lock.get('chip') == 'wildcard'
+            and declared.get('entry_id') == data['me']['entry_id']):
+        data['confirmed_wildcard'] = lock
+        target = set(lock['squad_ids'])
+        held = {p['player_id'] for p in data['current_squad_next5']}
+        declared_moves = [t for t in declared['transfers'] if t['event']==next_gw and t.get('chip')=='wildcard']
+        if held == target or (official and target <= held | {t['element_out'] for t in official}):
+            pending = []
+        else:
+            pending = [t for t in declared_moves if t['element_in'] not in held]
+            # Official transfers may pair positions differently. Match the remaining sold IDs.
+            outgoing = held-target
+            if len(outgoing) != len(pending):
+                raise ValueError('Wildcard does not match pending squad')
+            pending = [dict(t, element_out=o) for t,o in zip(pending, sorted(outgoing))] if any(
+                t['element_out'] not in outgoing for t in pending) else pending
 
     if not pending:
         all_current = [t for t in official if int(t.get('event') or 0) == next_gw]
@@ -110,6 +131,10 @@ def main():
     if len(current) != 15:
         raise RuntimeError(f'declared transfer overlay produced {len(current)} players, expected 15')
 
+    if data.get('confirmed_wildcard'):
+        if set(by_id) != set(lock['squad_ids']):
+            raise ValueError('Incomplete confirmed Wildcard')
+        bank = lock['estimated_bank']
     decisions = cs.current_moves(data, current, raw_players, teams, positions, fixture_map, expo, target_own, target_cap, target_n, bank)
     all_current = official + applied
     data['current_squad_source'] = 'declared_transfer_overlay'
