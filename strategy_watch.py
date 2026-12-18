@@ -171,11 +171,14 @@ def main():
     teams = {t["id"]: t["name"] for t in bootstrap.get("teams", [])}
     standings = standings_all()
 
+    lock = json.loads(Path("data/latest.json").read_text()).get("confirmed_wildcard", {})
     managers = []
     for row in standings:
         entry_id = row["entry"]
         hist = get_json(f"{BASE}/entry/{entry_id}/history/")
         chips = hist.get("chips", []) or []
+        if entry_id == MY_ENTRY_ID and lock.get("event")==planning_gw and not any(c.get("event")==planning_gw for c in chips):
+            chips = [*chips, {"name":"wildcard","event":planning_gw}]
         managers.append({
             "entry_id": entry_id, "manager": row.get("player_name"), "team_name": row.get("entry_name"), "rank": row.get("rank"),
             "total_points": row.get("total"),
