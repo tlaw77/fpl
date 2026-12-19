@@ -1,6 +1,6 @@
 {
   "status": "SUCCESS",
-  "generated_at_utc": "2026-12-19T04:52:19.157693+00:00",
+  "generated_at_utc": "2026-12-19T10:36:49.894220+00:00",
   "engine_version": 7,
   "planner": "bounded same-deadline multi-transfer beam search + GW-specific shared-outcome Monte Carlo + live FT state + season calibration + shared captaincy + deadline-aware sampling",
   "projection_model": "season-maturity calibrated + shared captaincy model",
@@ -12,12 +12,12 @@
     19
   ],
   "beam_width": 18,
-  "iterations": 2200,
+  "iterations": 3000,
   "iteration_policy": {
     "layer": "path",
-    "deadline_phase": "deadline_day",
-    "hours_to_deadline": 6.14,
-    "iterations": 2200,
+    "deadline_phase": "final",
+    "hours_to_deadline": 0.4,
+    "iterations": 3000,
     "policy": "lighter normal-week sampling; higher precision inside 72h/24h/6h of official FPL deadline"
   },
   "starting_free_transfers": 3,
@@ -153,14 +153,14 @@
         "action": "ROLL"
       }
     ],
-    "expected_points": 268.39,
-    "p10_points": 228.47,
-    "p90_points": 308.85,
-    "expected_rank_after_path": 1.59,
-    "prob_gain_league_place": 0.473,
+    "expected_points": 268.83,
+    "p10_points": 228.88,
+    "p90_points": 309.93,
+    "expected_rank_after_path": 1.58,
+    "prob_gain_league_place": 0.482,
     "prob_finish_ahead_each_rival": [
-      0.478,
-      0.934,
+      0.488,
+      0.937,
       0.999,
       1.0,
       1.0,
@@ -174,7 +174,7 @@
     "ending_free_transfers": 5,
     "first_transfer_incoming_starts": null,
     "first_deadline_transfer_count": 0,
-    "utility_score": 267.402
+    "utility_score": 267.906
   },
   "paths": [
     {
@@ -210,14 +210,14 @@
           "action": "ROLL"
         }
       ],
-      "expected_points": 268.39,
-      "p10_points": 228.47,
-      "p90_points": 308.85,
-      "expected_rank_after_path": 1.59,
-      "prob_gain_league_place": 0.473,
+      "expected_points": 268.83,
+      "p10_points": 228.88,
+      "p90_points": 309.93,
+      "expected_rank_after_path": 1.58,
+      "prob_gain_league_place": 0.482,
       "prob_finish_ahead_each_rival": [
-        0.478,
-        0.934,
+        0.488,
+        0.937,
         0.999,
         1.0,
         1.0,
@@ -231,7 +231,7 @@
       "ending_free_transfers": 5,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 267.402
+      "utility_score": 267.906
     },
     {
       "actions": [
@@ -273,15 +273,15 @@
           "action": "ROLL"
         }
       ],
-      "expected_points": 268.44,
-      "p10_points": 229.09,
-      "p90_points": 308.37,
-      "expected_rank_after_path": 1.58,
-      "prob_gain_league_place": 0.477,
+      "expected_points": 269.01,
+      "p10_points": 228.44,
+      "p90_points": 311.2,
+      "expected_rank_after_path": 1.57,
+      "prob_gain_league_place": 0.491,
       "prob_finish_ahead_each_rival": [
-        0.481,
-        0.935,
-        1.0,
+        0.497,
+        0.938,
+        0.999,
         1.0,
         1.0,
         1.0,
@@ -294,7 +294,7 @@
       "ending_free_transfers": 4,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 267.191
+      "utility_score": 267.716
     },
     {
       "actions": [
@@ -315,14 +315,14 @@
           "action": "ROLL"
         }
       ],
-      "expected_points": 268.06,
-      "p10_points": 227.99,
-      "p90_points": 308.82,
-      "expected_rank_after_path": 1.6,
-      "prob_gain_league_place": 0.465,
+      "expected_points": 268.59,
+      "p10_points": 228.26,
+      "p90_points": 310.52,
+      "expected_rank_after_path": 1.58,
+      "prob_gain_league_place": 0.481,
       "prob_finish_ahead_each_rival": [
-        0.471,
-        0.926,
+        0.489,
+        0.935,
         0.999,
         1.0,
         1.0,
@@ -336,7 +336,7 @@
       "ending_free_transfers": 5,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 266.979
+      "utility_score": 267.612
     }
   ],
   "method_note": "Each path is scored with the actual squad owned in each Gameweek. A deadline may use one, two or three transfers up to the available free-transfer bank; a no-FT state retains only a single-hit contingency. Current-deadline hits use live FT state. Early-season extremes are shrunk toward priors. Legal XI selection uses the shared captaincy model. Monte Carlo sampling is lighter midweek and increases close to the official FPL deadline without changing decision thresholds."
