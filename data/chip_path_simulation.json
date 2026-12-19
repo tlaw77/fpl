@@ -1,23 +1,23 @@
 {
   "status": "SUCCESS",
-  "generated_at_utc": "2026-12-19T10:37:04.277019+00:00",
+  "generated_at_utc": "2026-12-19T15:47:42.580411+00:00",
   "engine_version": 3,
-  "iterations": 2400,
+  "iterations": 1200,
   "iteration_policy": {
     "layer": "chip",
-    "deadline_phase": "final",
-    "hours_to_deadline": 0.4,
-    "iterations": 2400,
+    "deadline_phase": "normal",
+    "hours_to_deadline": 163.22,
+    "iterations": 1200,
     "policy": "lighter normal-week sampling; higher precision inside 72h/24h/6h of official FPL deadline"
   },
   "horizon_gws": [
-    16,
     17,
     18,
-    19
+    19,
+    20
   ],
   "projection_model": "season-maturity calibrated + shared captaincy model",
-  "season_maturity_weight": 0.714,
+  "season_maturity_weight": 0.727,
   "rival_policy": "probabilistic observed-behaviour challenger",
   "exact_chip_branches": [
     "Triple Captain",
@@ -30,53 +30,60 @@
   "recommendation": {
     "actions": [
       {
-        "gw": 16,
+        "gw": 17,
         "action": "ROLL"
       },
       {
-        "gw": 17,
+        "gw": 18,
         "action": "TRANSFER",
-        "route": "O'Nien → Mendy + Rudoni → Janelt",
-        "transfer_count": 2,
+        "route": "Muharemović → Hall",
+        "transfer_count": 1,
         "transfers": [
           {
-            "route": "O'Nien → Mendy",
-            "out_id": 539,
-            "in_id": 586,
+            "route": "Muharemović → Hall",
+            "out_id": 334,
+            "in_id": 449,
             "uplift": 0.27,
-            "addresses_short_term_risk": false
-          },
-          {
-            "route": "Rudoni → Janelt",
-            "out_id": 183,
-            "in_id": 98,
-            "uplift": 0.19,
             "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
-        "out_id": 539,
-        "in_id": 586
-      },
-      {
-        "gw": 18,
-        "action": "ROLL"
+        "out_id": 334,
+        "in_id": 449
       },
       {
         "gw": 19,
+        "action": "TRANSFER",
+        "route": "Hall → Muharemović",
+        "transfer_count": 1,
+        "transfers": [
+          {
+            "route": "Hall → Muharemović",
+            "out_id": 449,
+            "in_id": 334,
+            "uplift": 0.2,
+            "addresses_short_term_risk": false
+          }
+        ],
+        "hit": 0,
+        "out_id": 449,
+        "in_id": 334
+      },
+      {
+        "gw": 20,
         "action": "ROLL"
       }
     ],
     "chip": "Bench Boost",
     "chip_gw": 18,
-    "expected_points": 287.98,
-    "chip_incremental_expected_points": 19.76,
-    "p10_points": 248.13,
-    "p90_points": 328.81,
-    "expected_rank_after_path": 1.29,
+    "expected_points": 279.45,
+    "chip_incremental_expected_points": 19.52,
+    "p10_points": 240.92,
+    "p90_points": 318.76,
+    "expected_rank_after_path": 1.35,
     "prob_finish_ahead_each_rival": [
-      0.723,
-      0.987,
+      0.734,
+      0.914,
       1.0,
       1.0,
       1.0,
@@ -84,118 +91,132 @@
       1.0,
       1.0
     ],
-    "utility_score": 286.743
+    "utility_score": 278.067
   },
   "best_no_chip_path": {
     "actions": [
       {
-        "gw": 16,
+        "gw": 17,
         "action": "ROLL"
       },
       {
-        "gw": 17,
+        "gw": 18,
         "action": "TRANSFER",
-        "route": "O'Nien → Mendy + Rudoni → Janelt",
-        "transfer_count": 2,
+        "route": "Muharemović → Hall",
+        "transfer_count": 1,
         "transfers": [
           {
-            "route": "O'Nien → Mendy",
-            "out_id": 539,
-            "in_id": 586,
+            "route": "Muharemović → Hall",
+            "out_id": 334,
+            "in_id": 449,
             "uplift": 0.27,
-            "addresses_short_term_risk": false
-          },
-          {
-            "route": "Rudoni → Janelt",
-            "out_id": 183,
-            "in_id": 98,
-            "uplift": 0.19,
             "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
-        "out_id": 539,
-        "in_id": 586
-      },
-      {
-        "gw": 18,
-        "action": "ROLL"
+        "out_id": 334,
+        "in_id": 449
       },
       {
         "gw": 19,
+        "action": "TRANSFER",
+        "route": "Hall → Muharemović",
+        "transfer_count": 1,
+        "transfers": [
+          {
+            "route": "Hall → Muharemović",
+            "out_id": 449,
+            "in_id": 334,
+            "uplift": 0.2,
+            "addresses_short_term_risk": false
+          }
+        ],
+        "hit": 0,
+        "out_id": 449,
+        "in_id": 334
+      },
+      {
+        "gw": 20,
         "action": "ROLL"
       }
     ],
     "chip": null,
     "chip_gw": null,
-    "expected_points": 268.22,
+    "expected_points": 259.93,
     "chip_incremental_expected_points": 0.0,
-    "p10_points": 228.66,
-    "p90_points": 308.32,
-    "expected_rank_after_path": 1.67,
+    "p10_points": 223.53,
+    "p90_points": 299.76,
+    "expected_rank_after_path": 1.87,
     "prob_finish_ahead_each_rival": [
-      0.412,
-      0.916,
-      0.999,
+      0.435,
+      0.699,
+      1.0,
       1.0,
       1.0,
       1.0,
       1.0,
       1.0
     ],
-    "utility_score": 265.111
+    "utility_score": 256.229
   },
   "best_triple_captain_window": null,
   "best_bench_boost_window": {
     "actions": [
       {
-        "gw": 16,
+        "gw": 17,
         "action": "ROLL"
       },
       {
-        "gw": 17,
+        "gw": 18,
         "action": "TRANSFER",
-        "route": "O'Nien → Mendy + Rudoni → Janelt",
-        "transfer_count": 2,
+        "route": "Muharemović → Hall",
+        "transfer_count": 1,
         "transfers": [
           {
-            "route": "O'Nien → Mendy",
-            "out_id": 539,
-            "in_id": 586,
+            "route": "Muharemović → Hall",
+            "out_id": 334,
+            "in_id": 449,
             "uplift": 0.27,
-            "addresses_short_term_risk": false
-          },
-          {
-            "route": "Rudoni → Janelt",
-            "out_id": 183,
-            "in_id": 98,
-            "uplift": 0.19,
             "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
-        "out_id": 539,
-        "in_id": 586
-      },
-      {
-        "gw": 18,
-        "action": "ROLL"
+        "out_id": 334,
+        "in_id": 449
       },
       {
         "gw": 19,
+        "action": "TRANSFER",
+        "route": "Hall → Muharemović",
+        "transfer_count": 1,
+        "transfers": [
+          {
+            "route": "Hall → Muharemović",
+            "out_id": 449,
+            "in_id": 334,
+            "uplift": 0.2,
+            "addresses_short_term_risk": false
+          }
+        ],
+        "hit": 0,
+        "out_id": 449,
+        "in_id": 334
+      },
+      {
+        "gw": 20,
         "action": "ROLL"
       }
     ],
     "chip": "Bench Boost",
     "chip_gw": 18,
-    "expected_points": 287.98,
-    "chip_incremental_expected_points": 19.76,
-    "p10_points": 248.13,
-    "p90_points": 328.81,
-    "expected_rank_after_path": 1.29,
+    "expected_points": 279.45,
+    "chip_incremental_expected_points": 19.52,
+    "p10_points": 240.92,
+    "p90_points": 318.76,
+    "expected_rank_after_path": 1.35,
     "prob_finish_ahead_each_rival": [
-      0.723,
-      0.987,
+      0.734,
+      0.914,
       1.0,
       1.0,
       1.0,
@@ -203,7 +224,7 @@
       1.0,
       1.0
     ],
-    "utility_score": 286.743
+    "utility_score": 278.067
   },
   "rival_behaviour": [
     {
@@ -217,26 +238,26 @@
     {
       "entry_id": 6324266,
       "team_name": "Ballon Dorgu",
-      "observed_transfer_events": 10,
-      "observed_transfers": 32,
-      "action_probability": 0.629,
-      "hit_probability": 0.2
-    },
-    {
-      "entry_id": 5129943,
-      "team_name": "YesWeCanice FC",
-      "observed_transfer_events": 10,
+      "observed_transfer_events": 11,
       "observed_transfers": 35,
-      "action_probability": 0.629,
+      "action_probability": 0.647,
       "hit_probability": 0.2
     },
     {
       "entry_id": 9967314,
       "team_name": "the Four Horseman",
-      "observed_transfer_events": 9,
-      "observed_transfers": 12,
-      "action_probability": 0.577,
-      "hit_probability": 0.183
+      "observed_transfer_events": 10,
+      "observed_transfers": 13,
+      "action_probability": 0.598,
+      "hit_probability": 0.174
+    },
+    {
+      "entry_id": 5129943,
+      "team_name": "YesWeCanice FC",
+      "observed_transfer_events": 11,
+      "observed_transfers": 40,
+      "action_probability": 0.647,
+      "hit_probability": 0.2
     },
     {
       "entry_id": 8179701,
@@ -251,23 +272,23 @@
       "team_name": "Rayan Kirk-i",
       "observed_transfer_events": 6,
       "observed_transfers": 18,
-      "action_probability": 0.423,
+      "action_probability": 0.402,
       "hit_probability": 0.2
     },
     {
       "entry_id": 5227829,
       "team_name": "De-Mainoo Event",
-      "observed_transfer_events": 7,
-      "observed_transfers": 13,
-      "action_probability": 0.474,
+      "observed_transfer_events": 8,
+      "observed_transfers": 16,
+      "action_probability": 0.5,
       "hit_probability": 0.2
     },
     {
       "entry_id": 2166366,
       "team_name": "Johnians 2026Taepotz",
-      "observed_transfer_events": 7,
-      "observed_transfers": 26,
-      "action_probability": 0.474,
+      "observed_transfer_events": 8,
+      "observed_transfers": 27,
+      "action_probability": 0.5,
       "hit_probability": 0.2
     }
   ],
@@ -275,53 +296,60 @@
     {
       "actions": [
         {
-          "gw": 16,
+          "gw": 17,
           "action": "ROLL"
         },
         {
-          "gw": 17,
+          "gw": 18,
           "action": "TRANSFER",
-          "route": "O'Nien → Mendy + Rudoni → Janelt",
-          "transfer_count": 2,
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
           "transfers": [
             {
-              "route": "O'Nien → Mendy",
-              "out_id": 539,
-              "in_id": 586,
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
               "uplift": 0.27,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Rudoni → Janelt",
-              "out_id": 183,
-              "in_id": 98,
-              "uplift": 0.19,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 539,
-          "in_id": 586
-        },
-        {
-          "gw": 18,
-          "action": "ROLL"
+          "out_id": 334,
+          "in_id": 449
         },
         {
           "gw": 19,
+          "action": "TRANSFER",
+          "route": "Hall → Muharemović",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hall → Muharemović",
+              "out_id": 449,
+              "in_id": 334,
+              "uplift": 0.2,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 449,
+          "in_id": 334
+        },
+        {
+          "gw": 20,
           "action": "ROLL"
         }
       ],
       "chip": "Bench Boost",
       "chip_gw": 18,
-      "expected_points": 287.98,
-      "chip_incremental_expected_points": 19.76,
-      "p10_points": 248.13,
-      "p90_points": 328.81,
-      "expected_rank_after_path": 1.29,
+      "expected_points": 279.45,
+      "chip_incremental_expected_points": 19.52,
+      "p10_points": 240.92,
+      "p90_points": 318.76,
+      "expected_rank_after_path": 1.35,
       "prob_finish_ahead_each_rival": [
-        0.723,
-        0.987,
+        0.734,
+        0.914,
         1.0,
         1.0,
         1.0,
@@ -329,20 +357,104 @@
         1.0,
         1.0
       ],
-      "utility_score": 286.743
+      "utility_score": 278.067
     },
     {
       "actions": [
-        {
-          "gw": 16,
-          "action": "ROLL"
-        },
         {
           "gw": 17,
           "action": "ROLL"
         },
         {
           "gw": 18,
+          "action": "TRANSFER",
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
+              "uplift": 0.27,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 334,
+          "in_id": 449
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Evanilson → Mateta",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Evanilson → Mateta",
+              "out_id": 79,
+              "in_id": 223,
+              "uplift": 0.23,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 79,
+          "in_id": 223
+        }
+      ],
+      "chip": "Bench Boost",
+      "chip_gw": 18,
+      "expected_points": 278.91,
+      "chip_incremental_expected_points": 19.52,
+      "p10_points": 241.46,
+      "p90_points": 317.9,
+      "expected_rank_after_path": 1.37,
+      "prob_finish_ahead_each_rival": [
+        0.725,
+        0.901,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "utility_score": 277.543
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "ROLL"
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
+              "uplift": 0.27,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 334,
+          "in_id": 449
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
           "action": "TRANSFER",
           "route": "O'Nien → Mendy",
           "transfer_count": 1,
@@ -351,88 +463,25 @@
               "route": "O'Nien → Mendy",
               "out_id": 539,
               "in_id": 586,
-              "uplift": 0.31,
+              "uplift": 0.21,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 539,
           "in_id": 586
-        },
-        {
-          "gw": 19,
-          "action": "ROLL"
         }
       ],
       "chip": "Bench Boost",
       "chip_gw": 18,
-      "expected_points": 287.35,
-      "chip_incremental_expected_points": 19.33,
-      "p10_points": 247.01,
-      "p90_points": 328.52,
-      "expected_rank_after_path": 1.29,
+      "expected_points": 278.97,
+      "chip_incremental_expected_points": 19.52,
+      "p10_points": 241.47,
+      "p90_points": 319.09,
+      "expected_rank_after_path": 1.4,
       "prob_finish_ahead_each_rival": [
-        0.724,
-        0.984,
-        0.999,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "utility_score": 286.043
-    },
-    {
-      "actions": [
-        {
-          "gw": 16,
-          "action": "ROLL"
-        },
-        {
-          "gw": 17,
-          "action": "TRANSFER",
-          "route": "O'Nien → Mendy + Rudoni → Janelt",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "O'Nien → Mendy",
-              "out_id": 539,
-              "in_id": 586,
-              "uplift": 0.27,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Rudoni → Janelt",
-              "out_id": 183,
-              "in_id": 98,
-              "uplift": 0.19,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 539,
-          "in_id": 586
-        },
-        {
-          "gw": 18,
-          "action": "ROLL"
-        },
-        {
-          "gw": 19,
-          "action": "ROLL"
-        }
-      ],
-      "chip": "Bench Boost",
-      "chip_gw": 19,
-      "expected_points": 287.3,
-      "chip_incremental_expected_points": 19.08,
-      "p10_points": 245.99,
-      "p90_points": 328.42,
-      "expected_rank_after_path": 1.31,
-      "prob_finish_ahead_each_rival": [
-        0.705,
-        0.983,
+        0.715,
+        0.889,
         1.0,
         1.0,
         1.0,
@@ -440,111 +489,10 @@
         1.0,
         1.0
       ],
-      "utility_score": 285.78
+      "utility_score": 277.489
     },
     {
       "actions": [
-        {
-          "gw": 16,
-          "action": "ROLL"
-        },
-        {
-          "gw": 17,
-          "action": "ROLL"
-        },
-        {
-          "gw": 18,
-          "action": "ROLL"
-        },
-        {
-          "gw": 19,
-          "action": "ROLL"
-        }
-      ],
-      "chip": "Bench Boost",
-      "chip_gw": 18,
-      "expected_points": 287.02,
-      "chip_incremental_expected_points": 19.09,
-      "p10_points": 246.5,
-      "p90_points": 327.72,
-      "expected_rank_after_path": 1.29,
-      "prob_finish_ahead_each_rival": [
-        0.724,
-        0.987,
-        0.999,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "utility_score": 285.71
-    },
-    {
-      "actions": [
-        {
-          "gw": 16,
-          "action": "ROLL"
-        },
-        {
-          "gw": 17,
-          "action": "TRANSFER",
-          "route": "O'Nien → Mendy + Rudoni → Janelt",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "O'Nien → Mendy",
-              "out_id": 539,
-              "in_id": 586,
-              "uplift": 0.27,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Rudoni → Janelt",
-              "out_id": 183,
-              "in_id": 98,
-              "uplift": 0.19,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 539,
-          "in_id": 586
-        },
-        {
-          "gw": 18,
-          "action": "ROLL"
-        },
-        {
-          "gw": 19,
-          "action": "ROLL"
-        }
-      ],
-      "chip": "Bench Boost",
-      "chip_gw": 17,
-      "expected_points": 286.78,
-      "chip_incremental_expected_points": 18.56,
-      "p10_points": 246.62,
-      "p90_points": 326.62,
-      "expected_rank_after_path": 1.32,
-      "prob_finish_ahead_each_rival": [
-        0.698,
-        0.983,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "utility_score": 285.368
-    },
-    {
-      "actions": [
-        {
-          "gw": 16,
-          "action": "ROLL"
-        },
         {
           "gw": 17,
           "action": "ROLL"
@@ -552,36 +500,54 @@
         {
           "gw": 18,
           "action": "TRANSFER",
-          "route": "O'Nien → Mendy",
+          "route": "Muharemović → Hall",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "O'Nien → Mendy",
-              "out_id": 539,
-              "in_id": 586,
-              "uplift": 0.31,
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
+              "uplift": 0.27,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 539,
+          "out_id": 334,
+          "in_id": 449
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Mendy",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hill → Mendy",
+              "out_id": 60,
+              "in_id": 586,
+              "uplift": 0.21,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
           "in_id": 586
-        },
-        {
-          "gw": 19,
-          "action": "ROLL"
         }
       ],
       "chip": "Bench Boost",
-      "chip_gw": 17,
-      "expected_points": 286.49,
-      "chip_incremental_expected_points": 18.47,
-      "p10_points": 247.47,
-      "p90_points": 327.06,
-      "expected_rank_after_path": 1.32,
+      "chip_gw": 18,
+      "expected_points": 278.97,
+      "chip_incremental_expected_points": 19.52,
+      "p10_points": 241.47,
+      "p90_points": 319.09,
+      "expected_rank_after_path": 1.4,
       "prob_finish_ahead_each_rival": [
-        0.697,
-        0.98,
+        0.715,
+        0.889,
         1.0,
         1.0,
         1.0,
@@ -589,37 +555,65 @@
         1.0,
         1.0
       ],
-      "utility_score": 285.189
+      "utility_score": 277.489
     },
     {
       "actions": [
-        {
-          "gw": 16,
-          "action": "ROLL"
-        },
         {
           "gw": 17,
           "action": "ROLL"
         },
         {
           "gw": 18,
-          "action": "ROLL"
+          "action": "TRANSFER",
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
+              "uplift": 0.27,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 334,
+          "in_id": 449
         },
         {
           "gw": 19,
           "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Ødegaard → Neto",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Ødegaard → Neto",
+              "out_id": 15,
+              "in_id": 156,
+              "uplift": 0.17,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 15,
+          "in_id": 156
         }
       ],
       "chip": "Bench Boost",
-      "chip_gw": 17,
-      "expected_points": 286.41,
-      "chip_incremental_expected_points": 18.47,
-      "p10_points": 246.9,
-      "p90_points": 326.73,
-      "expected_rank_after_path": 1.31,
+      "chip_gw": 18,
+      "expected_points": 279.02,
+      "chip_incremental_expected_points": 19.52,
+      "p10_points": 240.77,
+      "p90_points": 319.82,
+      "expected_rank_after_path": 1.4,
       "prob_finish_ahead_each_rival": [
-        0.706,
-        0.98,
+        0.709,
+        0.891,
         1.0,
         1.0,
         1.0,
@@ -627,52 +621,76 @@
         1.0,
         1.0
       ],
-      "utility_score": 285.093
+      "utility_score": 277.432
     },
     {
       "actions": [
-        {
-          "gw": 16,
-          "action": "ROLL"
-        },
         {
           "gw": 17,
           "action": "ROLL"
         },
         {
           "gw": 18,
-          "action": "ROLL"
+          "action": "TRANSFER",
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
+              "uplift": 0.27,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 334,
+          "in_id": 449
         },
         {
           "gw": 19,
+          "action": "TRANSFER",
+          "route": "Hall → Muharemović",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hall → Muharemović",
+              "out_id": 449,
+              "in_id": 334,
+              "uplift": 0.2,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 449,
+          "in_id": 334
+        },
+        {
+          "gw": 20,
           "action": "ROLL"
         }
       ],
       "chip": "Bench Boost",
-      "chip_gw": 19,
-      "expected_points": 286.14,
-      "chip_incremental_expected_points": 18.2,
-      "p10_points": 245.68,
-      "p90_points": 328.3,
-      "expected_rank_after_path": 1.32,
+      "chip_gw": 17,
+      "expected_points": 278.25,
+      "chip_incremental_expected_points": 18.32,
+      "p10_points": 241.21,
+      "p90_points": 317.23,
+      "expected_rank_after_path": 1.39,
       "prob_finish_ahead_each_rival": [
         0.704,
-        0.982,
-        0.999,
+        0.903,
+        1.0,
         1.0,
         1.0,
         1.0,
         1.0,
         1.0
       ],
-      "utility_score": 284.704
+      "utility_score": 276.838
     },
     {
       "actions": [
-        {
-          "gw": 16,
-          "action": "ROLL"
-        },
         {
           "gw": 17,
           "action": "ROLL"
@@ -680,95 +698,120 @@
         {
           "gw": 18,
           "action": "TRANSFER",
-          "route": "O'Nien → Mendy",
+          "route": "Muharemović → Hall",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "O'Nien → Mendy",
-              "out_id": 539,
-              "in_id": 586,
-              "uplift": 0.31,
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
+              "uplift": 0.27,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 539,
-          "in_id": 586
+          "out_id": 334,
+          "in_id": 449
         },
         {
           "gw": 19,
+          "action": "TRANSFER",
+          "route": "Hall → Muharemović",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hall → Muharemović",
+              "out_id": 449,
+              "in_id": 334,
+              "uplift": 0.2,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 449,
+          "in_id": 334
+        },
+        {
+          "gw": 20,
           "action": "ROLL"
         }
       ],
       "chip": "Bench Boost",
       "chip_gw": 19,
-      "expected_points": 286.22,
-      "chip_incremental_expected_points": 18.2,
-      "p10_points": 245.45,
-      "p90_points": 327.37,
-      "expected_rank_after_path": 1.32,
+      "expected_points": 278.2,
+      "chip_incremental_expected_points": 18.27,
+      "p10_points": 240.35,
+      "p90_points": 318.99,
+      "expected_rank_after_path": 1.4,
       "prob_finish_ahead_each_rival": [
-        0.695,
-        0.981,
-        0.999,
+        0.698,
+        0.899,
+        1.0,
         1.0,
         1.0,
         1.0,
         1.0,
         1.0
       ],
-      "utility_score": 284.701
+      "utility_score": 276.639
     },
     {
       "actions": [
         {
-          "gw": 16,
+          "gw": 17,
           "action": "ROLL"
         },
         {
-          "gw": 17,
+          "gw": 18,
           "action": "TRANSFER",
-          "route": "O'Nien → Mendy + Rudoni → Janelt",
-          "transfer_count": 2,
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
           "transfers": [
             {
-              "route": "O'Nien → Mendy",
-              "out_id": 539,
-              "in_id": 586,
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
               "uplift": 0.27,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Rudoni → Janelt",
-              "out_id": 183,
-              "in_id": 98,
-              "uplift": 0.19,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 539,
-          "in_id": 586
-        },
-        {
-          "gw": 18,
-          "action": "ROLL"
+          "out_id": 334,
+          "in_id": 449
         },
         {
           "gw": 19,
           "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Evanilson → Mateta",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Evanilson → Mateta",
+              "out_id": 79,
+              "in_id": 223,
+              "uplift": 0.23,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 79,
+          "in_id": 223
         }
       ],
       "chip": "Bench Boost",
-      "chip_gw": 16,
-      "expected_points": 285.41,
-      "chip_incremental_expected_points": 17.19,
-      "p10_points": 244.74,
-      "p90_points": 326.01,
-      "expected_rank_after_path": 1.34,
+      "chip_gw": 20,
+      "expected_points": 277.99,
+      "chip_incremental_expected_points": 18.6,
+      "p10_points": 240.46,
+      "p90_points": 318.98,
+      "expected_rank_after_path": 1.39,
       "prob_finish_ahead_each_rival": [
-        0.676,
-        0.984,
+        0.707,
+        0.902,
         1.0,
         1.0,
         1.0,
@@ -776,20 +819,302 @@
         1.0,
         1.0
       ],
-      "utility_score": 283.824
+      "utility_score": 276.524
     },
     {
       "actions": [
-        {
-          "gw": 16,
-          "action": "ROLL"
-        },
         {
           "gw": 17,
           "action": "ROLL"
         },
         {
           "gw": 18,
+          "action": "TRANSFER",
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
+              "uplift": 0.27,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 334,
+          "in_id": 449
+        },
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Hall → Muharemović",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hall → Muharemović",
+              "out_id": 449,
+              "in_id": 334,
+              "uplift": 0.2,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 449,
+          "in_id": 334
+        },
+        {
+          "gw": 20,
+          "action": "ROLL"
+        }
+      ],
+      "chip": "Bench Boost",
+      "chip_gw": 20,
+      "expected_points": 277.92,
+      "chip_incremental_expected_points": 17.99,
+      "p10_points": 240.11,
+      "p90_points": 318.25,
+      "expected_rank_after_path": 1.41,
+      "prob_finish_ahead_each_rival": [
+        0.696,
+        0.897,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "utility_score": 276.346
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "ROLL"
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
+              "uplift": 0.27,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 334,
+          "in_id": 449
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Mendy",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hill → Mendy",
+              "out_id": 60,
+              "in_id": 586,
+              "uplift": 0.21,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 586
+        }
+      ],
+      "chip": "Bench Boost",
+      "chip_gw": 20,
+      "expected_points": 277.88,
+      "chip_incremental_expected_points": 18.44,
+      "p10_points": 239.97,
+      "p90_points": 318.15,
+      "expected_rank_after_path": 1.41,
+      "prob_finish_ahead_each_rival": [
+        0.703,
+        0.888,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "utility_score": 276.287
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "ROLL"
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
+              "uplift": 0.27,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 334,
+          "in_id": 449
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Ødegaard → Neto",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Ødegaard → Neto",
+              "out_id": 15,
+              "in_id": 156,
+              "uplift": 0.17,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 15,
+          "in_id": 156
+        }
+      ],
+      "chip": "Bench Boost",
+      "chip_gw": 17,
+      "expected_points": 277.82,
+      "chip_incremental_expected_points": 18.32,
+      "p10_points": 239.92,
+      "p90_points": 318.77,
+      "expected_rank_after_path": 1.42,
+      "prob_finish_ahead_each_rival": [
+        0.7,
+        0.884,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "utility_score": 276.192
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "ROLL"
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
+              "uplift": 0.27,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 334,
+          "in_id": 449
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Evanilson → Mateta",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Evanilson → Mateta",
+              "out_id": 79,
+              "in_id": 223,
+              "uplift": 0.23,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 79,
+          "in_id": 223
+        }
+      ],
+      "chip": "Bench Boost",
+      "chip_gw": 17,
+      "expected_points": 277.7,
+      "chip_incremental_expected_points": 18.32,
+      "p10_points": 240.45,
+      "p90_points": 317.3,
+      "expected_rank_after_path": 1.41,
+      "prob_finish_ahead_each_rival": [
+        0.697,
+        0.891,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "utility_score": 276.171
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "ROLL"
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
+              "uplift": 0.27,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 334,
+          "in_id": 449
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
           "action": "TRANSFER",
           "route": "O'Nien → Mendy",
           "transfer_count": 1,
@@ -798,29 +1123,25 @@
               "route": "O'Nien → Mendy",
               "out_id": 539,
               "in_id": 586,
-              "uplift": 0.31,
+              "uplift": 0.21,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 539,
           "in_id": 586
-        },
-        {
-          "gw": 19,
-          "action": "ROLL"
         }
       ],
       "chip": "Bench Boost",
-      "chip_gw": 16,
-      "expected_points": 285.2,
-      "chip_incremental_expected_points": 17.19,
-      "p10_points": 245.87,
-      "p90_points": 326.12,
-      "expected_rank_after_path": 1.34,
+      "chip_gw": 20,
+      "expected_points": 277.75,
+      "chip_incremental_expected_points": 18.31,
+      "p10_points": 239.84,
+      "p90_points": 317.97,
+      "expected_rank_after_path": 1.41,
       "prob_finish_ahead_each_rival": [
-        0.682,
-        0.983,
+        0.702,
+        0.887,
         1.0,
         1.0,
         1.0,
@@ -828,155 +1149,38 @@
         1.0,
         1.0
       ],
-      "utility_score": 283.807
+      "utility_score": 276.145
     },
     {
       "actions": [
-        {
-          "gw": 16,
-          "action": "ROLL"
-        },
         {
           "gw": 17,
           "action": "ROLL"
         },
         {
           "gw": 18,
-          "action": "ROLL"
-        },
-        {
-          "gw": 19,
-          "action": "ROLL"
-        }
-      ],
-      "chip": "Bench Boost",
-      "chip_gw": 16,
-      "expected_points": 285.12,
-      "chip_incremental_expected_points": 17.19,
-      "p10_points": 245.05,
-      "p90_points": 325.92,
-      "expected_rank_after_path": 1.33,
-      "prob_finish_ahead_each_rival": [
-        0.685,
-        0.983,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "utility_score": 283.651
-    },
-    {
-      "actions": [
-        {
-          "gw": 16,
-          "action": "ROLL"
-        },
-        {
-          "gw": 17,
           "action": "TRANSFER",
-          "route": "O'Nien → Mendy + Rudoni → Janelt",
-          "transfer_count": 2,
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
           "transfers": [
             {
-              "route": "O'Nien → Mendy",
-              "out_id": 539,
-              "in_id": 586,
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
               "uplift": 0.27,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Rudoni → Janelt",
-              "out_id": 183,
-              "in_id": 98,
-              "uplift": 0.19,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 539,
-          "in_id": 586
-        },
-        {
-          "gw": 18,
-          "action": "ROLL"
+          "out_id": 334,
+          "in_id": 449
         },
         {
           "gw": 19,
           "action": "ROLL"
-        }
-      ],
-      "chip": null,
-      "chip_gw": null,
-      "expected_points": 268.22,
-      "chip_incremental_expected_points": 0.0,
-      "p10_points": 228.66,
-      "p90_points": 308.32,
-      "expected_rank_after_path": 1.67,
-      "prob_finish_ahead_each_rival": [
-        0.412,
-        0.916,
-        0.999,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "utility_score": 265.111
-    },
-    {
-      "actions": [
-        {
-          "gw": 16,
-          "action": "ROLL"
         },
         {
-          "gw": 17,
-          "action": "ROLL"
-        },
-        {
-          "gw": 18,
-          "action": "ROLL"
-        },
-        {
-          "gw": 19,
-          "action": "ROLL"
-        }
-      ],
-      "chip": null,
-      "chip_gw": null,
-      "expected_points": 267.93,
-      "chip_incremental_expected_points": 0.0,
-      "p10_points": 229.66,
-      "p90_points": 307.76,
-      "expected_rank_after_path": 1.67,
-      "prob_finish_ahead_each_rival": [
-        0.415,
-        0.916,
-        0.999,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "utility_score": 264.992
-    },
-    {
-      "actions": [
-        {
-          "gw": 16,
-          "action": "ROLL"
-        },
-        {
-          "gw": 17,
-          "action": "ROLL"
-        },
-        {
-          "gw": 18,
+          "gw": 20,
           "action": "TRANSFER",
           "route": "O'Nien → Mendy",
           "transfer_count": 1,
@@ -985,37 +1189,759 @@
               "route": "O'Nien → Mendy",
               "out_id": 539,
               "in_id": 586,
-              "uplift": 0.31,
+              "uplift": 0.21,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 539,
           "in_id": 586
-        },
-        {
-          "gw": 19,
-          "action": "ROLL"
         }
       ],
-      "chip": null,
-      "chip_gw": null,
-      "expected_points": 268.02,
-      "chip_incremental_expected_points": 0.0,
-      "p10_points": 228.84,
-      "p90_points": 307.75,
-      "expected_rank_after_path": 1.68,
+      "chip": "Bench Boost",
+      "chip_gw": 17,
+      "expected_points": 277.77,
+      "chip_incremental_expected_points": 18.32,
+      "p10_points": 239.9,
+      "p90_points": 318.13,
+      "expected_rank_after_path": 1.43,
       "prob_finish_ahead_each_rival": [
-        0.41,
-        0.914,
-        0.999,
+        0.696,
+        0.879,
+        1.0,
         1.0,
         1.0,
         1.0,
         1.0,
         1.0
       ],
-      "utility_score": 264.93
+      "utility_score": 276.097
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "ROLL"
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
+              "uplift": 0.27,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 334,
+          "in_id": 449
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Mendy",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hill → Mendy",
+              "out_id": 60,
+              "in_id": 586,
+              "uplift": 0.21,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 586
+        }
+      ],
+      "chip": "Bench Boost",
+      "chip_gw": 17,
+      "expected_points": 277.77,
+      "chip_incremental_expected_points": 18.32,
+      "p10_points": 239.9,
+      "p90_points": 318.13,
+      "expected_rank_after_path": 1.43,
+      "prob_finish_ahead_each_rival": [
+        0.696,
+        0.879,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "utility_score": 276.097
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "ROLL"
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
+              "uplift": 0.27,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 334,
+          "in_id": 449
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Ødegaard → Neto",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Ødegaard → Neto",
+              "out_id": 15,
+              "in_id": 156,
+              "uplift": 0.17,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 15,
+          "in_id": 156
+        }
+      ],
+      "chip": "Bench Boost",
+      "chip_gw": 20,
+      "expected_points": 277.49,
+      "chip_incremental_expected_points": 17.99,
+      "p10_points": 240.55,
+      "p90_points": 318.58,
+      "expected_rank_after_path": 1.42,
+      "prob_finish_ahead_each_rival": [
+        0.703,
+        0.88,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "utility_score": 275.968
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "ROLL"
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
+              "uplift": 0.27,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 334,
+          "in_id": 449
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Evanilson → Mateta",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Evanilson → Mateta",
+              "out_id": 79,
+              "in_id": 223,
+              "uplift": 0.23,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 79,
+          "in_id": 223
+        }
+      ],
+      "chip": "Bench Boost",
+      "chip_gw": 19,
+      "expected_points": 277.26,
+      "chip_incremental_expected_points": 17.87,
+      "p10_points": 240.66,
+      "p90_points": 317.14,
+      "expected_rank_after_path": 1.42,
+      "prob_finish_ahead_each_rival": [
+        0.693,
+        0.887,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "utility_score": 275.766
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "ROLL"
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
+              "uplift": 0.27,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 334,
+          "in_id": 449
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "O'Nien → Mendy",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "O'Nien → Mendy",
+              "out_id": 539,
+              "in_id": 586,
+              "uplift": 0.21,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 539,
+          "in_id": 586
+        }
+      ],
+      "chip": "Bench Boost",
+      "chip_gw": 19,
+      "expected_points": 277.32,
+      "chip_incremental_expected_points": 17.87,
+      "p10_points": 239.59,
+      "p90_points": 318.27,
+      "expected_rank_after_path": 1.43,
+      "prob_finish_ahead_each_rival": [
+        0.686,
+        0.884,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "utility_score": 275.642
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "ROLL"
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
+              "uplift": 0.27,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 334,
+          "in_id": 449
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Mendy",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hill → Mendy",
+              "out_id": 60,
+              "in_id": 586,
+              "uplift": 0.21,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 586
+        }
+      ],
+      "chip": "Bench Boost",
+      "chip_gw": 19,
+      "expected_points": 277.32,
+      "chip_incremental_expected_points": 17.87,
+      "p10_points": 239.59,
+      "p90_points": 318.27,
+      "expected_rank_after_path": 1.43,
+      "prob_finish_ahead_each_rival": [
+        0.686,
+        0.884,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "utility_score": 275.642
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "ROLL"
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
+              "uplift": 0.27,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 334,
+          "in_id": 449
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Ødegaard → Neto",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Ødegaard → Neto",
+              "out_id": 15,
+              "in_id": 156,
+              "uplift": 0.17,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 15,
+          "in_id": 156
+        }
+      ],
+      "chip": "Bench Boost",
+      "chip_gw": 19,
+      "expected_points": 277.37,
+      "chip_incremental_expected_points": 17.87,
+      "p10_points": 238.58,
+      "p90_points": 317.75,
+      "expected_rank_after_path": 1.42,
+      "prob_finish_ahead_each_rival": [
+        0.696,
+        0.888,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "utility_score": 275.638
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "ROLL"
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
+              "uplift": 0.27,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 334,
+          "in_id": 449
+        },
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Hall → Muharemović",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hall → Muharemović",
+              "out_id": 449,
+              "in_id": 334,
+              "uplift": 0.2,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 449,
+          "in_id": 334
+        },
+        {
+          "gw": 20,
+          "action": "ROLL"
+        }
+      ],
+      "chip": null,
+      "chip_gw": null,
+      "expected_points": 259.93,
+      "chip_incremental_expected_points": 0.0,
+      "p10_points": 223.53,
+      "p90_points": 299.76,
+      "expected_rank_after_path": 1.87,
+      "prob_finish_ahead_each_rival": [
+        0.435,
+        0.699,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "utility_score": 256.229
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "ROLL"
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
+              "uplift": 0.27,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 334,
+          "in_id": 449
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Ødegaard → Neto",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Ødegaard → Neto",
+              "out_id": 15,
+              "in_id": 156,
+              "uplift": 0.17,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 15,
+          "in_id": 156
+        }
+      ],
+      "chip": null,
+      "chip_gw": null,
+      "expected_points": 259.5,
+      "chip_incremental_expected_points": 0.0,
+      "p10_points": 222.94,
+      "p90_points": 300.39,
+      "expected_rank_after_path": 1.92,
+      "prob_finish_ahead_each_rival": [
+        0.426,
+        0.658,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "utility_score": 255.534
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "ROLL"
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
+              "uplift": 0.27,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 334,
+          "in_id": 449
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "O'Nien → Mendy",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "O'Nien → Mendy",
+              "out_id": 539,
+              "in_id": 586,
+              "uplift": 0.21,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 539,
+          "in_id": 586
+        }
+      ],
+      "chip": null,
+      "chip_gw": null,
+      "expected_points": 259.45,
+      "chip_incremental_expected_points": 0.0,
+      "p10_points": 222.8,
+      "p90_points": 298.49,
+      "expected_rank_after_path": 1.91,
+      "prob_finish_ahead_each_rival": [
+        0.422,
+        0.672,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "utility_score": 255.519
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "ROLL"
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
+              "uplift": 0.27,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 334,
+          "in_id": 449
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Mendy",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hill → Mendy",
+              "out_id": 60,
+              "in_id": 586,
+              "uplift": 0.21,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 586
+        }
+      ],
+      "chip": null,
+      "chip_gw": null,
+      "expected_points": 259.45,
+      "chip_incremental_expected_points": 0.0,
+      "p10_points": 222.8,
+      "p90_points": 298.49,
+      "expected_rank_after_path": 1.91,
+      "prob_finish_ahead_each_rival": [
+        0.422,
+        0.672,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "utility_score": 255.519
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "ROLL"
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Muharemović → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Muharemović → Hall",
+              "out_id": 334,
+              "in_id": 449,
+              "uplift": 0.27,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 334,
+          "in_id": 449
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Evanilson → Mateta",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Evanilson → Mateta",
+              "out_id": 79,
+              "in_id": 223,
+              "uplift": 0.23,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 79,
+          "in_id": 223
+        }
+      ],
+      "chip": null,
+      "chip_gw": null,
+      "expected_points": 259.39,
+      "chip_incremental_expected_points": 0.0,
+      "p10_points": 223.16,
+      "p90_points": 298.82,
+      "expected_rank_after_path": 1.91,
+      "prob_finish_ahead_each_rival": [
+        0.422,
+        0.67,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "utility_score": 255.497
     }
   ],
   "method_note": "Triple Captain and Bench Boost are scored exactly on calibrated transfer paths against probabilistic rival behaviour. Values are opportunity windows, not automatic play recommendations. Sampling precision increases as the official FPL deadline approaches. Wildcard and Free Hit are handled by the separate legal full-squad optimiser and activation gate."
