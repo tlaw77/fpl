@@ -2,17 +2,17 @@
   "budget_blocked": null,
   "budget_step": null,
   "status": "SUCCESS",
-  "generated_at_utc": "2026-12-19T15:47:51.368496+00:00",
+  "generated_at_utc": "2026-12-19T19:42:40.962345+00:00",
   "version": 4,
   "current_gw": 16,
   "next_gw": 17,
   "current_action": {
     "action": "HOLD",
     "headline": "Hold / roll",
-    "confidence": 74,
-    "execution_ready": false,
-    "execution_reason": "Review Free Hit for GW17 before making ordinary transfers. The full sequence projects +0.8 points versus banking through GW22. Verify prices, availability and the deadline in FPL before activating. Current team-news checks completed; recheck before the deadline.",
-    "reason": "The leading transfer edge is 0.0 projected points over holding and does not yet clear the full evidence hurdle with sufficient agreement on that exact route. Holding moves the bank from 3/5 to 4/5; no free transfer expires. No measured transfer route to compare.",
+    "confidence": 68,
+    "execution_ready": true,
+    "execution_reason": "Current team-news checks completed; recheck before the deadline.",
+    "reason": "The leading transfer edge is 1.0 projected points over holding and does not yet clear the full evidence hurdle with sufficient agreement on that exact route. Holding moves the bank from 3/5 to 4/5; no free transfer expires. The fixture swing is broadly balanced rather than time-critical.",
     "completed_transfer": null,
     "free_transfers_remaining": 3,
     "free_transfer_cap": 5,
@@ -22,14 +22,14 @@
   },
   "robustness": {
     "season_maturity_weight": 0.727,
-    "single_step_leader": "Roll / no transfer",
-    "single_step_edge_over_hold_6gw": 0.0,
-    "multi_gw_first_action": "ROLL",
-    "adaptive_rival_first_action": "ROLL",
-    "exact_route_consensus_models": 2,
-    "measured_leader_support_models": 1,
-    "same_incoming_target_consensus_models": 2,
-    "measured_target_support_models": 1,
+    "single_step_leader": "Evanilson → Calvert-Lewin",
+    "single_step_edge_over_hold_6gw": 0.96,
+    "multi_gw_first_action": "Evanilson → Calvert-Lewin",
+    "adaptive_rival_first_action": "Evanilson → Calvert-Lewin",
+    "exact_route_consensus_models": 3,
+    "measured_leader_support_models": 3,
+    "same_incoming_target_consensus_models": 3,
+    "measured_target_support_models": 3,
     "base_required_edge": 2.0,
     "required_edge": 2.0,
     "required_consensus_models": 2,
@@ -39,13 +39,13 @@
     "multi_transfer_count": 0,
     "multi_transfer_edge_over_roll": 0.0,
     "multi_transfer_required_edge": 3.5,
-    "active_route": "Roll / no transfer",
+    "active_route": "Evanilson → Calvert-Lewin",
     "active_route_type": "single_transfer_challenger",
-    "active_edge_over_hold_6gw": 0.0,
+    "active_edge_over_hold_6gw": 0.96,
     "active_required_edge": 2.0,
     "active_validation_kind": "model_agreement",
     "active_validation_label": "Model agreement",
-    "active_validation_clear": false,
+    "active_validation_clear": true,
     "active_transfer_gate_clear": false,
     "free_transfers_before_moves": 3,
     "free_transfers_before_decision": 3,
@@ -56,8 +56,22 @@
     "rollover_pressure": "bankable",
     "rollover_edge_credit": 0.0,
     "fixture_timing": {
-      "available": false,
-      "summary": "No measured transfer route to compare."
+      "available": true,
+      "route": "Evanilson → Calvert-Lewin",
+      "next_fixture_swing": 0.0,
+      "weighted_three_fixture_swing": -0.3,
+      "outgoing_difficulties": [
+        3.0,
+        2.0,
+        3.0
+      ],
+      "incoming_difficulties": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "timing": "balanced",
+      "summary": "The fixture swing is broadly balanced rather than time-critical."
     },
     "hit_timing": {
       "required": false,
@@ -68,11 +82,39 @@
   "forward_plan": {
     "primary_path_first_action": {
       "gw": 17,
-      "action": "ROLL"
+      "action": "TRANSFER",
+      "route": "Evanilson → Calvert-Lewin",
+      "transfer_count": 1,
+      "transfers": [
+        {
+          "route": "Evanilson → Calvert-Lewin",
+          "out_id": 79,
+          "in_id": 346,
+          "uplift": 0.49,
+          "addresses_short_term_risk": false
+        }
+      ],
+      "hit": 0,
+      "out_id": 79,
+      "in_id": 346
     },
     "adaptive_path_first_action": {
       "gw": 17,
-      "action": "ROLL"
+      "action": "TRANSFER",
+      "route": "Evanilson → Calvert-Lewin",
+      "transfer_count": 1,
+      "transfers": [
+        {
+          "route": "Evanilson → Calvert-Lewin",
+          "out_id": 79,
+          "in_id": 346,
+          "uplift": 0.49,
+          "addresses_short_term_risk": false
+        }
+      ],
+      "hit": 0,
+      "out_id": 79,
+      "in_id": 346
     },
     "note": "Forward paths are planning evidence, not instructions to pre-commit future transfers. Re-optimise after each deadline and new information."
   },
@@ -81,41 +123,41 @@
       "key": "roll",
       "label": "Roll to build the bank",
       "available": true,
-      "recommended_path": true,
+      "recommended_path": false,
       "adaptive_support": false,
       "first_action": {
         "gw": 17,
         "action": "ROLL"
       },
       "later_action": {
-        "gw": 18,
+        "gw": 20,
         "action": "TRANSFER",
-        "route": "Muharemović → Hall",
+        "route": "Ødegaard → Neto",
         "transfer_count": 1,
         "transfers": [
           {
-            "route": "Muharemović → Hall",
-            "out_id": 334,
-            "in_id": 449,
-            "uplift": 0.27,
+            "route": "Ødegaard → Neto",
+            "out_id": 15,
+            "in_id": 156,
+            "uplift": 0.17,
             "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
-        "out_id": 334,
-        "in_id": 449
+        "out_id": 15,
+        "in_id": 156
       },
       "transfer_count_now": 0,
       "free_transfers_before": 3,
       "free_transfers_after_deadline": 4,
       "hit_cost": 0,
-      "expected_points": 262.22,
-      "next_gw_expected_points": 65.26,
-      "next_two_gw_expected_points": 130.91,
-      "p10_points": 225.99,
-      "p90_points": 303.01,
+      "expected_points": 265.32,
+      "next_gw_expected_points": 66.44,
+      "next_two_gw_expected_points": 132.7,
+      "p10_points": 227.34,
+      "p90_points": 304.62,
       "edge_vs_roll": 0.0,
-      "ending_bank": 1.2,
+      "ending_bank": 1.0,
       "ending_free_transfers": 5,
       "actions": [
         {
@@ -124,21 +166,7 @@
         },
         {
           "gw": 18,
-          "action": "TRANSFER",
-          "route": "Muharemović → Hall",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Muharemović → Hall",
-              "out_id": 334,
-              "in_id": 449,
-              "uplift": 0.27,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 334,
-          "in_id": 449
+          "action": "ROLL"
         },
         {
           "gw": 19,
@@ -167,7 +195,103 @@
     {
       "key": "one_now",
       "label": "Use one free transfer now",
-      "available": false
+      "available": true,
+      "recommended_path": true,
+      "adaptive_support": false,
+      "first_action": {
+        "gw": 17,
+        "action": "TRANSFER",
+        "route": "Evanilson → Calvert-Lewin",
+        "transfer_count": 1,
+        "transfers": [
+          {
+            "route": "Evanilson → Calvert-Lewin",
+            "out_id": 79,
+            "in_id": 346,
+            "uplift": 0.49,
+            "addresses_short_term_risk": false
+          }
+        ],
+        "hit": 0,
+        "out_id": 79,
+        "in_id": 346
+      },
+      "later_action": {
+        "gw": 18,
+        "action": "TRANSFER",
+        "route": "O'Nien → Mendy",
+        "transfer_count": 1,
+        "transfers": [
+          {
+            "route": "O'Nien → Mendy",
+            "out_id": 539,
+            "in_id": 586,
+            "uplift": 0.22,
+            "addresses_short_term_risk": false
+          }
+        ],
+        "hit": 0,
+        "out_id": 539,
+        "in_id": 586
+      },
+      "transfer_count_now": 1,
+      "free_transfers_before": 3,
+      "free_transfers_after_deadline": 3,
+      "hit_cost": 0,
+      "expected_points": 265.61,
+      "next_gw_expected_points": 66.65,
+      "next_two_gw_expected_points": 132.94,
+      "p10_points": 226.35,
+      "p90_points": 306.39,
+      "edge_vs_roll": 0.29,
+      "ending_bank": 0.9,
+      "ending_free_transfers": 5,
+      "actions": [
+        {
+          "gw": 17,
+          "action": "TRANSFER",
+          "route": "Evanilson → Calvert-Lewin",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Evanilson → Calvert-Lewin",
+              "out_id": 79,
+              "in_id": 346,
+              "uplift": 0.49,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 79,
+          "in_id": 346
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "O'Nien → Mendy",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "O'Nien → Mendy",
+              "out_id": 539,
+              "in_id": 586,
+              "uplift": 0.22,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 539,
+          "in_id": 586
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "ROLL"
+        }
+      ]
     },
     {
       "key": "multiple_now",
@@ -178,41 +302,41 @@
       "key": "staged",
       "label": "Wait, then transfer later",
       "available": true,
-      "recommended_path": true,
+      "recommended_path": false,
       "adaptive_support": false,
       "first_action": {
         "gw": 17,
         "action": "ROLL"
       },
       "later_action": {
-        "gw": 18,
+        "gw": 20,
         "action": "TRANSFER",
-        "route": "Muharemović → Hall",
+        "route": "Ødegaard → Neto",
         "transfer_count": 1,
         "transfers": [
           {
-            "route": "Muharemović → Hall",
-            "out_id": 334,
-            "in_id": 449,
-            "uplift": 0.27,
+            "route": "Ødegaard → Neto",
+            "out_id": 15,
+            "in_id": 156,
+            "uplift": 0.17,
             "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
-        "out_id": 334,
-        "in_id": 449
+        "out_id": 15,
+        "in_id": 156
       },
       "transfer_count_now": 0,
       "free_transfers_before": 3,
       "free_transfers_after_deadline": 4,
       "hit_cost": 0,
-      "expected_points": 262.22,
-      "next_gw_expected_points": 65.26,
-      "next_two_gw_expected_points": 130.91,
-      "p10_points": 225.99,
-      "p90_points": 303.01,
+      "expected_points": 265.32,
+      "next_gw_expected_points": 66.44,
+      "next_two_gw_expected_points": 132.7,
+      "p10_points": 227.34,
+      "p90_points": 304.62,
       "edge_vs_roll": 0.0,
-      "ending_bank": 1.2,
+      "ending_bank": 1.0,
       "ending_free_transfers": 5,
       "actions": [
         {
@@ -221,21 +345,7 @@
         },
         {
           "gw": 18,
-          "action": "TRANSFER",
-          "route": "Muharemović → Hall",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Muharemović → Hall",
-              "out_id": 334,
-              "in_id": 449,
-              "uplift": 0.27,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 334,
-          "in_id": 449
+          "action": "ROLL"
         },
         {
           "gw": 19,
@@ -264,7 +374,7 @@
   ],
   "team_news_review": {
     "status": "SUCCESS",
-    "generated_at_utc": "2026-12-19T15:47:13.861588+00:00",
+    "generated_at_utc": "2026-12-19T19:42:01.233058+00:00",
     "next_gw": 17,
     "risks": [],
     "expired_reviews": [],
@@ -273,7 +383,7 @@
     "execution_ready": true,
     "method_note": "Official FPL availability plus dated, sourced analyst minutes scenarios. Caps are assumptions, not injury probabilities. Minimum of official availability and scenario cap avoids double counting. Missing review is not evidence of fitness.",
     "news_feed_healthy": true,
-    "news_checked_at_utc": "2026-12-19T15:47:10.494582+00:00",
+    "news_checked_at_utc": "2026-12-19T19:41:58.496921+00:00",
     "news_players_checked": 18,
     "news_query_failures": 0,
     "first_step_sensitivity": {
@@ -285,14 +395,20 @@
             {
               "option": "roll",
               "route": "Roll",
-              "next_gw": 65.26,
-              "next_two_gw": 130.43
+              "next_gw": 66.44,
+              "next_two_gw": 132.7
+            },
+            {
+              "option": "one_now",
+              "route": "Evanilson → Calvert-Lewin",
+              "next_gw": 66.65,
+              "next_two_gw": 132.82
             },
             {
               "option": "staged",
               "route": "Roll",
-              "next_gw": 65.26,
-              "next_two_gw": 130.43
+              "next_gw": 66.44,
+              "next_two_gw": 132.7
             }
           ]
         },
@@ -302,14 +418,20 @@
             {
               "option": "roll",
               "route": "Roll",
-              "next_gw": 65.26,
-              "next_two_gw": 130.43
+              "next_gw": 66.44,
+              "next_two_gw": 132.7
+            },
+            {
+              "option": "one_now",
+              "route": "Evanilson → Calvert-Lewin",
+              "next_gw": 66.65,
+              "next_two_gw": 132.82
             },
             {
               "option": "staged",
               "route": "Roll",
-              "next_gw": 65.26,
-              "next_two_gw": 130.43
+              "next_gw": 66.44,
+              "next_two_gw": 132.7
             }
           ]
         },
@@ -319,14 +441,20 @@
             {
               "option": "roll",
               "route": "Roll",
-              "next_gw": 65.26,
-              "next_two_gw": 130.43
+              "next_gw": 66.44,
+              "next_two_gw": 132.7
+            },
+            {
+              "option": "one_now",
+              "route": "Evanilson → Calvert-Lewin",
+              "next_gw": 66.65,
+              "next_two_gw": 132.82
             },
             {
               "option": "staged",
               "route": "Roll",
-              "next_gw": 65.26,
-              "next_two_gw": 130.43
+              "next_gw": 66.44,
+              "next_two_gw": 132.7
             }
           ]
         }
@@ -334,173 +462,9 @@
     }
   },
   "chips": {
-    "action": "CONSIDER",
-    "review": {
-      "chip": "Free Hit",
-      "points": 412.42,
-      "bank": 1.5,
-      "after": 3,
-      "trials": 3000,
-      "through": 22,
-      "expiry": 19,
-      "slack": 1,
-      "remaining": [
-        "Free Hit",
-        "Bench Boost"
-      ],
-      "schedule": [
-        {
-          "gw": 17,
-          "chip": "Free Hit"
-        },
-        {
-          "gw": 18,
-          "chip": "Bench Boost"
-        }
-      ],
-      "moves": [],
-      "squad": [
-        {
-          "id": 4,
-          "name": "Gabriel",
-          "club": "Arsenal",
-          "new": false,
-          "price": 8.3
-        },
-        {
-          "id": 40,
-          "name": "Rogers",
-          "club": "Chelsea",
-          "new": true,
-          "price": 8.0
-        },
-        {
-          "id": 98,
-          "name": "Janelt",
-          "club": "Brentford",
-          "new": true,
-          "price": 5.0
-        },
-        {
-          "id": 109,
-          "name": "Verbruggen",
-          "club": "Brighton",
-          "new": false,
-          "price": 4.9
-        },
-        {
-          "id": 124,
-          "name": "Groß",
-          "club": "Brighton",
-          "new": false,
-          "price": 6.4
-        },
-        {
-          "id": 230,
-          "name": "Branthwaite",
-          "club": "Everton",
-          "new": true,
-          "price": 5.5
-        },
-        {
-          "id": 236,
-          "name": "Dewsbury-Hall",
-          "club": "Everton",
-          "new": true,
-          "price": 6.7
-        },
-        {
-          "id": 249,
-          "name": "Barry",
-          "club": "Everton",
-          "new": true,
-          "price": 5.7
-        },
-        {
-          "id": 334,
-          "name": "Muharemović",
-          "club": "Leeds",
-          "new": false,
-          "price": 5.4
-        },
-        {
-          "id": 346,
-          "name": "Calvert-Lewin",
-          "club": "Leeds",
-          "new": true,
-          "price": 6.4
-        },
-        {
-          "id": 366,
-          "name": "Wirtz",
-          "club": "Liverpool",
-          "new": false,
-          "price": 8.1
-        },
-        {
-          "id": 411,
-          "name": "Haaland",
-          "club": "Man City",
-          "new": false,
-          "price": 15.8
-        },
-        {
-          "id": 504,
-          "name": "Vuskovic",
-          "club": "Brighton",
-          "new": false,
-          "price": 5.6
-        },
-        {
-          "id": 539,
-          "name": "O'Nien",
-          "club": "Sunderland",
-          "new": false,
-          "price": 3.9
-        },
-        {
-          "id": 572,
-          "name": "Tzolakis",
-          "club": "Hull City",
-          "new": false,
-          "price": 4.7
-        }
-      ],
-      "watch": [],
-      "roll": {
-        "points": 411.62,
-        "edge": 0.8,
-        "better": 1584,
-        "tied": 0,
-        "low": -12.330661658394149,
-        "high": 13.647970887049723,
-        "moves": [],
-        "schedule": [
-          {
-            "gw": 18,
-            "chip": "Bench Boost"
-          }
-        ]
-      },
-      "defer": {
-        "points": 411.62,
-        "edge": 0.8,
-        "better": 1584,
-        "tied": 0,
-        "low": -12.330661658394149,
-        "high": 13.647970887049723,
-        "moves": [],
-        "schedule": [
-          {
-            "gw": 18,
-            "chip": "Bench Boost"
-          }
-        ]
-      },
-      "gw": 17,
-      "source_utc": "2026-12-19T15:46:54.825394+00:00"
-    },
-    "reason": "Review Free Hit for GW17 before making ordinary transfers. The full sequence projects +0.8 points versus banking through GW22. Verify prices, availability and the deadline in FPL before activating.",
+    "action": "HOLD",
+    "review": null,
+    "reason": "Hold chips. Best visible TC uplift is 0.0 and BB uplift is 19.1, but the first-half portfolio remains tight with 1 slack Gameweeks. Preserve option value for stronger blank/double or squad-structure windows.",
     "best_visible_triple_captain": {},
     "best_visible_bench_boost": {
       "actions": [
@@ -510,55 +474,48 @@
         },
         {
           "gw": 18,
-          "action": "TRANSFER",
-          "route": "Muharemović → Hall",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Muharemović → Hall",
-              "out_id": 334,
-              "in_id": 449,
-              "uplift": 0.27,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 334,
-          "in_id": 449
+          "action": "ROLL"
         },
         {
           "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
           "action": "TRANSFER",
-          "route": "Hall → Muharemović",
-          "transfer_count": 1,
+          "route": "Hill → Mendy + Ødegaard → Rogers",
+          "transfer_count": 2,
           "transfers": [
             {
-              "route": "Hall → Muharemović",
-              "out_id": 449,
-              "in_id": 334,
-              "uplift": 0.2,
+              "route": "Hill → Mendy",
+              "out_id": 60,
+              "in_id": 586,
+              "uplift": 0.21,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Ødegaard → Rogers",
+              "out_id": 15,
+              "in_id": 40,
+              "uplift": 0.37,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 449,
-          "in_id": 334
-        },
-        {
-          "gw": 20,
-          "action": "ROLL"
+          "out_id": 60,
+          "in_id": 586
         }
       ],
       "chip": "Bench Boost",
       "chip_gw": 18,
-      "expected_points": 279.45,
-      "chip_incremental_expected_points": 19.52,
-      "p10_points": 240.92,
-      "p90_points": 318.76,
-      "expected_rank_after_path": 1.35,
+      "expected_points": 283.99,
+      "chip_incremental_expected_points": 19.08,
+      "p10_points": 244.94,
+      "p90_points": 321.67,
+      "expected_rank_after_path": 1.18,
       "prob_finish_ahead_each_rival": [
-        0.734,
-        0.914,
+        0.905,
+        0.911,
         1.0,
         1.0,
         1.0,
@@ -566,7 +523,7 @@
         1.0,
         1.0
       ],
-      "utility_score": 278.067
+      "utility_score": 283.388
     },
     "portfolio_pressure": "tight",
     "latest_safe_start_gw": 18
