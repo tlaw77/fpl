@@ -26,19 +26,23 @@ function chipPanel(c){
  const schedule=steps=>steps.map(p=>'GW'+p.gw+' '+esc(p.chip)).join(' → ');
  const comparison=(title,x)=>{
   if(!x)return '';
-  const ahead=(100*x.better/c.trials).toFixed(1);
-  return `<p><b>${title}</b> · ${x.points.toFixed(1)} pts<br>Adaptive ${x.edge>=0?'+':''}${x.edge.toFixed(1)} pts · ahead in ${ahead}% of simulations</p>
+  const ahead=c.trials>0?` · ahead in ${(100*x.better/c.trials).toFixed(1)}% of simulations`:"";
+  return `<p><b>${title}</b> · ${x.points.toFixed(1)} pts<br>Adaptive ${x.edge>=0?'+':''}${x.edge.toFixed(1)} pts${ahead}</p>
   <small>${x.moves.map(esc).join(' + ')||'No ordinary transfer'} · ${schedule(x.schedule)||'No chip planned'}</small>`;
  };
  return `<div style="border-left:3px solid #78e2dd;padding-left:12px;overflow-wrap:anywhere">
- <p><b>Adaptive · ${c.points.toFixed(1)} pts through GW${c.through}</b><br>${schedule(c.schedule)}</p>
- ${c.moves.length?'<p>'+c.moves.map(esc).join(' + ')+'</p>':''}
- <p>Review the chip before making separate transfers. ${c.after} free transfers next week · £${c.bank.toFixed(1)}m estimated spare.</p>
- <p>${c.remaining.length} chips left through GW${c.expiry}. ${c.slack<=0?'Delaying risks a chip expiring.':c.slack+' week'+(c.slack===1?'':'s')+' available to skip.'}</p>
- ${comparison('Bank this week',c.roll)}
- ${c.defer&&c.defer.moves.length?comparison('Best plan delaying the chip',c.defer):''}
- <small>These differences compare complete plans, including later moves. They are not the chip’s standalone value.</small>
+ <p><b>Recommended GW${c.gw} plan · Adaptive</b></p>
+ <p><b>${['Free Hit','Wildcard'].includes(c.chip)?'Squad changes':'Transfer'} this week</b><br>${c.moves.map(esc).join('<br>')||'Keep your squad'}</p>
+ <p><b>Chip this week</b> · ${esc(c.chip)}${c.schedule.length>1?'<br>Then '+schedule(c.schedule.filter(p=>p.gw>c.gw)):''}</p>
+ <p>£${c.bank.toFixed(1)}m estimated spare · ${c.after} free transfer${c.after===1?'':'s'} projected next week</p>
+ <p>${c.points.toFixed(1)} pts through GW${c.through}${c.roll&&c.trials>0?'<br><b style="color:#ffd589">'+(Math.abs(c.roll.better/c.trials-.5)<=.05?'Close call · ':'')+'Adaptive beats banking in '+(100*c.roll.better/c.trials).toFixed(1)+'% of simulations</b>':''}</p>
  <p><button type="button" style="padding:12px;background:#12675b;color:white;border:1px solid #68d7bd;border-radius:10px;font-weight:700" data-apply-strategy="Adaptive" data-snapshot="${esc(c.source_utc)}">Use Adaptive as draft · Pick Team</button></p>
+ ${c.roll||c.defer?.moves.length?`<details><summary>Compare alternatives</summary>
+ <p>Scores cover the full plan through GW${c.through}, including later moves. They don’t isolate the value of one transfer or chip.</p>
+ ${comparison('Bank the transfer this week',c.roll)}
+ ${c.defer?.moves.length?comparison('Make transfers and delay the chip',c.defer):''}
+ </details>`:''}
+ <p>${c.remaining.length} chips left through GW${c.expiry}. ${c.slack<=0?'Delaying risks a chip expiring.':c.slack+' week'+(c.slack===1?'':'s')+' available to skip.'}</p>
  <details><summary>Review the 15 players and checks</summary>
  ${c.squad.map(p=>'<p>'+(p.new?'+ ':'')+esc(p.name)+' · '+esc(p.club)+' · £'+Number(p.price).toFixed(1)+'m</p>').join('')}
  <p>+ means a new player. ${c.watch.length?'Check availability for '+c.watch.map(esc).join(', ')+'. ':''}Verify selling prices, starting news and the deadline in FPL. No chip has been activated by this dashboard.</p></details></div>`;
