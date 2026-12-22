@@ -2,14 +2,14 @@
   "budget_blocked": null,
   "budget_step": null,
   "status": "SUCCESS",
-  "generated_at_utc": "2026-12-22T15:44:50.630740+00:00",
+  "generated_at_utc": "2026-12-22T21:22:12.943355+00:00",
   "version": 4,
   "current_gw": 16,
   "next_gw": 17,
   "current_action": {
     "action": "HOLD",
     "headline": "Hold / roll",
-    "confidence": 74,
+    "confidence": 71,
     "execution_ready": true,
     "execution_reason": "Current team-news checks completed; recheck before the deadline.",
     "reason": "The leading transfer edge is 1.1 projected points over holding and does not yet clear the full evidence hurdle with sufficient agreement on that exact route. Holding moves the bank from 3/5 to 4/5; no free transfer expires. The fixture swing is broadly balanced rather than time-critical.",
@@ -23,13 +23,13 @@
   "robustness": {
     "season_maturity_weight": 0.727,
     "single_step_leader": "Evanilson → Calvert-Lewin",
-    "single_step_edge_over_hold_6gw": 1.12,
-    "multi_gw_first_action": "Evanilson → Calvert-Lewin + Ødegaard → Rice",
+    "single_step_edge_over_hold_6gw": 1.1,
+    "multi_gw_first_action": "Evanilson → Calvert-Lewin",
     "adaptive_rival_first_action": "Evanilson → Calvert-Lewin + Ødegaard → Rice",
     "exact_route_consensus_models": 2,
-    "measured_leader_support_models": 1,
+    "measured_leader_support_models": 2,
     "same_incoming_target_consensus_models": 2,
-    "measured_target_support_models": 1,
+    "measured_target_support_models": 2,
     "base_required_edge": 2.0,
     "required_edge": 2.0,
     "required_consensus_models": 2,
@@ -37,15 +37,15 @@
     "multi_transfer_clears_gate": false,
     "multi_transfer_route": "Evanilson → Calvert-Lewin + Ødegaard → Rice",
     "multi_transfer_count": 2,
-    "multi_transfer_edge_over_roll": 0.24,
+    "multi_transfer_edge_over_roll": 0.25,
     "multi_transfer_required_edge": 3.5,
     "active_route": "Evanilson → Calvert-Lewin",
     "active_route_type": "single_transfer_challenger",
-    "active_edge_over_hold_6gw": 1.12,
+    "active_edge_over_hold_6gw": 1.1,
     "active_required_edge": 2.0,
     "active_validation_kind": "model_agreement",
     "active_validation_label": "Model agreement",
-    "active_validation_clear": false,
+    "active_validation_clear": true,
     "active_transfer_gate_clear": false,
     "free_transfers_before_moves": 3,
     "free_transfers_before_decision": 3,
@@ -83,21 +83,14 @@
     "primary_path_first_action": {
       "gw": 17,
       "action": "TRANSFER",
-      "route": "Evanilson → Calvert-Lewin + Ødegaard → Rice",
-      "transfer_count": 2,
+      "route": "Evanilson → Calvert-Lewin",
+      "transfer_count": 1,
       "transfers": [
         {
           "route": "Evanilson → Calvert-Lewin",
           "out_id": 79,
           "in_id": 346,
           "uplift": 0.92,
-          "addresses_short_term_risk": false
-        },
-        {
-          "route": "Ødegaard → Rice",
-          "out_id": 15,
-          "in_id": 13,
-          "uplift": 0.32,
           "addresses_short_term_risk": false
         }
       ],
@@ -172,11 +165,11 @@
       "free_transfers_before": 3,
       "free_transfers_after_deadline": 4,
       "hit_cost": 0,
-      "expected_points": 264.98,
+      "expected_points": 264.56,
       "next_gw_expected_points": 66.11,
       "next_two_gw_expected_points": 132.64,
-      "p10_points": 227.13,
-      "p90_points": 304.49,
+      "p10_points": 224.88,
+      "p90_points": 304.92,
       "edge_vs_roll": 0.0,
       "ending_bank": 0.1,
       "ending_free_transfers": 5,
@@ -224,7 +217,7 @@
       "key": "one_now",
       "label": "Use one free transfer now",
       "available": true,
-      "recommended_path": false,
+      "recommended_path": true,
       "adaptive_support": false,
       "first_action": {
         "gw": 17,
@@ -266,12 +259,12 @@
       "free_transfers_before": 3,
       "free_transfers_after_deadline": 3,
       "hit_cost": 0,
-      "expected_points": 265.12,
+      "expected_points": 265.1,
       "next_gw_expected_points": 66.33,
       "next_two_gw_expected_points": 132.53,
-      "p10_points": 226.47,
-      "p90_points": 306.63,
-      "edge_vs_roll": 0.14,
+      "p10_points": 226.34,
+      "p90_points": 307.06,
+      "edge_vs_roll": 0.54,
       "ending_bank": 0.8,
       "ending_free_transfers": 5,
       "actions": [
@@ -325,8 +318,8 @@
       "key": "multiple_now",
       "label": "Use multiple free transfers now",
       "available": true,
-      "recommended_path": true,
-      "adaptive_support": false,
+      "recommended_path": false,
+      "adaptive_support": true,
       "first_action": {
         "gw": 17,
         "action": "TRANSFER",
@@ -357,12 +350,12 @@
       "free_transfers_before": 3,
       "free_transfers_after_deadline": 2,
       "hit_cost": 0,
-      "expected_points": 265.22,
+      "expected_points": 264.81,
       "next_gw_expected_points": 66.35,
       "next_two_gw_expected_points": 132.44,
-      "p10_points": 226.45,
-      "p90_points": 305.5,
-      "edge_vs_roll": 0.24,
+      "p10_points": 226.46,
+      "p90_points": 306.74,
+      "edge_vs_roll": 0.25,
       "ending_bank": 0.3,
       "ending_free_transfers": 5,
       "actions": [
@@ -444,11 +437,11 @@
       "free_transfers_before": 3,
       "free_transfers_after_deadline": 4,
       "hit_cost": 0,
-      "expected_points": 264.98,
+      "expected_points": 264.56,
       "next_gw_expected_points": 66.11,
       "next_two_gw_expected_points": 132.64,
-      "p10_points": 227.13,
-      "p90_points": 304.49,
+      "p10_points": 224.88,
+      "p90_points": 304.92,
       "edge_vs_roll": 0.0,
       "ending_bank": 0.1,
       "ending_free_transfers": 5,
@@ -495,7 +488,7 @@
   ],
   "team_news_review": {
     "status": "SUCCESS",
-    "generated_at_utc": "2026-12-22T15:44:17.914429+00:00",
+    "generated_at_utc": "2026-12-22T21:21:30.024581+00:00",
     "next_gw": 17,
     "risks": [],
     "expired_reviews": [],
@@ -504,9 +497,9 @@
     "execution_ready": true,
     "method_note": "Official FPL availability plus dated, sourced analyst minutes scenarios. Caps are assumptions, not injury probabilities. Minimum of official availability and scenario cap avoids double counting. Missing review is not evidence of fitness.",
     "news_feed_healthy": true,
-    "news_checked_at_utc": "2026-12-22T15:44:14.897971+00:00",
+    "news_checked_at_utc": "2026-12-22T21:21:26.643980+00:00",
     "news_players_checked": 20,
-    "news_query_failures": 0,
+    "news_query_failures": 6,
     "first_step_sensitivity": {
       "method": "Deterministic first-transfer comparison; hold each resulting squad for two GWs, no future transfers or Monte Carlo. Both-cleared and both-miss are hypothetical, not forecasts.",
       "scenarios": [
@@ -603,37 +596,51 @@
   "chips": {
     "action": "HOLD",
     "review": null,
-    "reason": "Hold chips. Best visible TC uplift is 0.0 and BB uplift is 19.4, but the first-half portfolio remains tight with 1 slack Gameweeks. Preserve option value for stronger blank/double or squad-structure windows.",
+    "reason": "Hold chips. Best visible TC uplift is 0.0 and BB uplift is 19.2, but the first-half portfolio remains tight with 1 slack Gameweeks. Preserve option value for stronger blank/double or squad-structure windows.",
     "best_visible_triple_captain": {},
     "best_visible_bench_boost": {
       "actions": [
         {
           "gw": 17,
-          "action": "ROLL"
-        },
-        {
-          "gw": 18,
           "action": "TRANSFER",
-          "route": "N.Jackson → Calvert-Lewin + O'Nien → Hall",
-          "transfer_count": 2,
+          "route": "Evanilson → Barry",
+          "transfer_count": 1,
           "transfers": [
             {
-              "route": "N.Jackson → Calvert-Lewin",
-              "out_id": 166,
-              "in_id": 346,
-              "uplift": 0.17,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "O'Nien → Hall",
-              "out_id": 539,
-              "in_id": 449,
-              "uplift": 0.55,
+              "route": "Evanilson → Barry",
+              "out_id": 79,
+              "in_id": 249,
+              "uplift": 0.18,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 166,
+          "out_id": 79,
+          "in_id": 249
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Barry → Calvert-Lewin + O'Nien → Mendy",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Barry → Calvert-Lewin",
+              "out_id": 249,
+              "in_id": 346,
+              "uplift": 0.86,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "O'Nien → Mendy",
+              "out_id": 539,
+              "in_id": 586,
+              "uplift": 0.42,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 249,
           "in_id": 346
         },
         {
@@ -647,14 +654,14 @@
       ],
       "chip": "Bench Boost",
       "chip_gw": 18,
-      "expected_points": 283.86,
-      "chip_incremental_expected_points": 19.41,
-      "p10_points": 242.53,
-      "p90_points": 325.41,
-      "expected_rank_after_path": 1.39,
+      "expected_points": 285.28,
+      "chip_incremental_expected_points": 19.18,
+      "p10_points": 248.02,
+      "p90_points": 327.64,
+      "expected_rank_after_path": 1.35,
       "prob_finish_ahead_each_rival": [
-        0.738,
-        0.869,
+        0.787,
+        0.866,
         1.0,
         1.0,
         1.0,
@@ -662,7 +669,7 @@
         1.0,
         1.0
       ],
-      "utility_score": 286.931
+      "utility_score": 289.073
     },
     "portfolio_pressure": "tight",
     "latest_safe_start_gw": 18
