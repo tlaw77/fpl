@@ -1,6 +1,6 @@
 {
   "status": "SUCCESS",
-  "generated_at_utc": "2026-12-22T01:18:19.709546+00:00",
+  "generated_at_utc": "2026-12-22T07:55:11.505392+00:00",
   "engine_version": 7,
   "planner": "bounded same-deadline multi-transfer beam search + GW-specific shared-outcome Monte Carlo + live FT state + season calibration + shared captaincy + deadline-aware sampling + enabling-downgrade retention",
   "projection_model": "season-maturity calibrated + shared captaincy model",
@@ -16,7 +16,7 @@
   "iteration_policy": {
     "layer": "path",
     "deadline_phase": "normal",
-    "hours_to_deadline": 105.72,
+    "hours_to_deadline": 99.11,
     "iterations": 1200,
     "policy": "lighter normal-week sampling; higher precision inside 72h/24h/6h of official FPL deadline"
   },
@@ -124,519 +124,123 @@
     "actions": [
       {
         "gw": 17,
-        "action": "TRANSFER",
-        "route": "Evanilson → Calvert-Lewin",
-        "transfer_count": 1,
-        "transfers": [
-          {
-            "route": "Evanilson → Calvert-Lewin",
-            "out_id": 79,
-            "in_id": 346,
-            "uplift": 0.62,
-            "addresses_short_term_risk": false
-          }
-        ],
-        "hit": 0,
-        "out_id": 79,
-        "in_id": 346,
-        "enabler": false,
-        "bank_released": 0.2
+        "action": "ROLL"
       },
       {
         "gw": 18,
         "action": "TRANSFER",
-        "route": "N.Jackson → Kusi-Asare + O'Nien → Hall",
+        "route": "O'Nien → Mendy + Ødegaard → George Hemmings",
         "transfer_count": 2,
         "transfers": [
           {
-            "route": "N.Jackson → Kusi-Asare",
-            "out_id": 166,
-            "in_id": 272,
-            "uplift": -0.38,
-            "addresses_short_term_risk": false
-          },
-          {
-            "route": "O'Nien → Hall",
+            "route": "O'Nien → Mendy",
             "out_id": 539,
-            "in_id": 449,
-            "uplift": 0.62,
-            "addresses_short_term_risk": false
-          }
-        ],
-        "hit": 0,
-        "out_id": 166,
-        "in_id": 272,
-        "enabler": true,
-        "bank_released": 2.9
-      },
-      {
-        "gw": 19,
-        "action": "TRANSFER",
-        "route": "Hall → Mendy + Ødegaard → George Hemmings",
-        "transfer_count": 2,
-        "transfers": [
-          {
-            "route": "Hall → Mendy",
-            "out_id": 449,
             "in_id": 586,
-            "uplift": 0.3,
+            "uplift": 0.53,
             "addresses_short_term_risk": false
           },
           {
             "route": "Ødegaard → George Hemmings",
             "out_id": 15,
             "in_id": 51,
-            "uplift": -0.32,
+            "uplift": -0.23,
             "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
-        "out_id": 449,
+        "out_id": 539,
         "in_id": 586,
         "enabler": true,
-        "bank_released": 3.6
+        "bank_released": 2.5
+      },
+      {
+        "gw": 19,
+        "action": "TRANSFER",
+        "route": "Evanilson → Kusi-Asare + George Hemmings → Gibbs-White + N.Jackson → Calvert-Lewin",
+        "transfer_count": 3,
+        "transfers": [
+          {
+            "route": "Evanilson → Kusi-Asare",
+            "out_id": 79,
+            "in_id": 272,
+            "uplift": -0.09,
+            "addresses_short_term_risk": false
+          },
+          {
+            "route": "George Hemmings → Gibbs-White",
+            "out_id": 51,
+            "in_id": 480,
+            "uplift": 0.33,
+            "addresses_short_term_risk": false
+          },
+          {
+            "route": "N.Jackson → Calvert-Lewin",
+            "out_id": 166,
+            "in_id": 346,
+            "uplift": 0.21,
+            "addresses_short_term_risk": false
+          }
+        ],
+        "hit": 0,
+        "out_id": 79,
+        "in_id": 272,
+        "enabler": true,
+        "bank_released": 3.1
       },
       {
         "gw": 20,
         "action": "TRANSFER",
-        "route": "Gabriel → Hall",
+        "route": "Gibbs-White → George Hemmings",
         "transfer_count": 1,
         "transfers": [
           {
-            "route": "Gabriel → Hall",
-            "out_id": 4,
-            "in_id": 449,
-            "uplift": -0.39,
+            "route": "Gibbs-White → George Hemmings",
+            "out_id": 480,
+            "in_id": 51,
+            "uplift": 0.0,
             "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
-        "out_id": 4,
-        "in_id": 449,
+        "out_id": 480,
+        "in_id": 51,
         "enabler": true,
-        "bank_released": 2.9
+        "bank_released": 3.8
       }
     ],
-    "expected_points": 262.7,
-    "p10_points": 226.11,
-    "p90_points": 302.01,
-    "expected_rank_after_path": 1.78,
-    "prob_gain_league_place": 0.764,
+    "expected_points": 265.43,
+    "p10_points": 226.04,
+    "p90_points": 305.49,
+    "expected_rank_after_path": 1.74,
+    "prob_gain_league_place": 0.787,
     "prob_finish_ahead_each_rival": [
-      0.577,
-      0.647,
-      1.0,
-      1.0,
+      0.609,
+      0.655,
+      0.999,
+      0.999,
       1.0,
       1.0,
       1.0,
       1.0
     ],
-    "next_gw_expected_points": 66.34,
-    "next_two_gw_expected_points": 133.01,
-    "ending_bank": 9.1,
+    "next_gw_expected_points": 66.18,
+    "next_two_gw_expected_points": 132.6,
+    "ending_bank": 6.2,
     "ending_free_transfers": 1,
-    "first_transfer_incoming_starts": true,
-    "first_deadline_transfer_count": 1,
-    "utility_score": 264.778,
+    "first_transfer_incoming_starts": null,
+    "first_deadline_transfer_count": 0,
+    "utility_score": 267.361,
     "contains_enabler": true,
     "unlock_sequence": {
       "enabler_gw": 18,
-      "enabler_route": "N.Jackson → Kusi-Asare + O'Nien → Hall",
-      "bank_released": 2.9,
+      "enabler_route": "O'Nien → Mendy + Ødegaard → George Hemmings",
+      "bank_released": 2.5,
       "follow_up_gw": 19,
-      "follow_up_route": "Hall → Mendy + Ødegaard → George Hemmings",
+      "follow_up_route": "Evanilson → Kusi-Asare + George Hemmings → Gibbs-White + N.Jackson → Calvert-Lewin",
       "completed_unlock": true
     }
   },
   "paths": [
-    {
-      "actions": [
-        {
-          "gw": 17,
-          "action": "TRANSFER",
-          "route": "Evanilson → Calvert-Lewin",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Evanilson → Calvert-Lewin",
-              "out_id": 79,
-              "in_id": 346,
-              "uplift": 0.62,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 79,
-          "in_id": 346,
-          "enabler": false,
-          "bank_released": 0.2
-        },
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "N.Jackson → Kusi-Asare + O'Nien → Hall",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "N.Jackson → Kusi-Asare",
-              "out_id": 166,
-              "in_id": 272,
-              "uplift": -0.38,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "O'Nien → Hall",
-              "out_id": 539,
-              "in_id": 449,
-              "uplift": 0.62,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 166,
-          "in_id": 272,
-          "enabler": true,
-          "bank_released": 2.9
-        },
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "Hall → Mendy + Ødegaard → George Hemmings",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Hall → Mendy",
-              "out_id": 449,
-              "in_id": 586,
-              "uplift": 0.3,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Ødegaard → George Hemmings",
-              "out_id": 15,
-              "in_id": 51,
-              "uplift": -0.32,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 449,
-          "in_id": 586,
-          "enabler": true,
-          "bank_released": 3.6
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Gabriel → Hall",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Hall",
-              "out_id": 4,
-              "in_id": 449,
-              "uplift": -0.39,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 449,
-          "enabler": true,
-          "bank_released": 2.9
-        }
-      ],
-      "expected_points": 262.7,
-      "p10_points": 226.11,
-      "p90_points": 302.01,
-      "expected_rank_after_path": 1.78,
-      "prob_gain_league_place": 0.764,
-      "prob_finish_ahead_each_rival": [
-        0.577,
-        0.647,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.34,
-      "next_two_gw_expected_points": 133.01,
-      "ending_bank": 9.1,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 264.778,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 18,
-        "enabler_route": "N.Jackson → Kusi-Asare + O'Nien → Hall",
-        "bank_released": 2.9,
-        "follow_up_gw": 19,
-        "follow_up_route": "Hall → Mendy + Ødegaard → George Hemmings",
-        "completed_unlock": true
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 17,
-          "action": "TRANSFER",
-          "route": "Evanilson → Calvert-Lewin",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Evanilson → Calvert-Lewin",
-              "out_id": 79,
-              "in_id": 346,
-              "uplift": 0.62,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 79,
-          "in_id": 346,
-          "enabler": false,
-          "bank_released": 0.2
-        },
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "N.Jackson → Kusi-Asare + O'Nien → Hall",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "N.Jackson → Kusi-Asare",
-              "out_id": 166,
-              "in_id": 272,
-              "uplift": -0.38,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "O'Nien → Hall",
-              "out_id": 539,
-              "in_id": 449,
-              "uplift": 0.62,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 166,
-          "in_id": 272,
-          "enabler": true,
-          "bank_released": 2.9
-        },
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "Hall → Mendy + Ødegaard → McAteer",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Hall → Mendy",
-              "out_id": 449,
-              "in_id": 586,
-              "uplift": 0.3,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Ødegaard → McAteer",
-              "out_id": 15,
-              "in_id": 323,
-              "uplift": -0.32,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 449,
-          "in_id": 586,
-          "enabler": true,
-          "bank_released": 3.6
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Gabriel → Hall",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Hall",
-              "out_id": 4,
-              "in_id": 449,
-              "uplift": -0.39,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 449,
-          "enabler": true,
-          "bank_released": 2.9
-        }
-      ],
-      "expected_points": 262.7,
-      "p10_points": 226.11,
-      "p90_points": 302.01,
-      "expected_rank_after_path": 1.78,
-      "prob_gain_league_place": 0.764,
-      "prob_finish_ahead_each_rival": [
-        0.577,
-        0.647,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.34,
-      "next_two_gw_expected_points": 133.01,
-      "ending_bank": 9.1,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 264.778,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 18,
-        "enabler_route": "N.Jackson → Kusi-Asare + O'Nien → Hall",
-        "bank_released": 2.9,
-        "follow_up_gw": 19,
-        "follow_up_route": "Hall → Mendy + Ødegaard → McAteer",
-        "completed_unlock": true
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 17,
-          "action": "TRANSFER",
-          "route": "Evanilson → Calvert-Lewin",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Evanilson → Calvert-Lewin",
-              "out_id": 79,
-              "in_id": 346,
-              "uplift": 0.62,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 79,
-          "in_id": 346,
-          "enabler": false,
-          "bank_released": 0.2
-        },
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "N.Jackson → Walle Egeli + O'Nien → Hall",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "N.Jackson → Walle Egeli",
-              "out_id": 166,
-              "in_id": 321,
-              "uplift": -0.38,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "O'Nien → Hall",
-              "out_id": 539,
-              "in_id": 449,
-              "uplift": 0.62,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 166,
-          "in_id": 321,
-          "enabler": true,
-          "bank_released": 2.8
-        },
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "Hall → Mendy + Ødegaard → George Hemmings",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Hall → Mendy",
-              "out_id": 449,
-              "in_id": 586,
-              "uplift": 0.3,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Ødegaard → George Hemmings",
-              "out_id": 15,
-              "in_id": 51,
-              "uplift": -0.32,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 449,
-          "in_id": 586,
-          "enabler": true,
-          "bank_released": 3.6
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Gabriel → Hall",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Hall",
-              "out_id": 4,
-              "in_id": 449,
-              "uplift": -0.39,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 449,
-          "enabler": true,
-          "bank_released": 2.9
-        }
-      ],
-      "expected_points": 262.7,
-      "p10_points": 226.11,
-      "p90_points": 302.01,
-      "expected_rank_after_path": 1.78,
-      "prob_gain_league_place": 0.764,
-      "prob_finish_ahead_each_rival": [
-        0.577,
-        0.647,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.34,
-      "next_two_gw_expected_points": 133.01,
-      "ending_bank": 9.0,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 264.778,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 18,
-        "enabler_route": "N.Jackson → Walle Egeli + O'Nien → Hall",
-        "bank_released": 2.8,
-        "follow_up_gw": 19,
-        "follow_up_route": "Hall → Mendy + Ødegaard → George Hemmings",
-        "completed_unlock": true
-      }
-    },
     {
       "actions": [
         {
@@ -725,16 +329,16 @@
           "bank_released": 3.8
         }
       ],
-      "expected_points": 262.94,
-      "p10_points": 224.37,
-      "p90_points": 302.52,
-      "expected_rank_after_path": 1.78,
-      "prob_gain_league_place": 0.767,
+      "expected_points": 265.43,
+      "p10_points": 226.04,
+      "p90_points": 305.49,
+      "expected_rank_after_path": 1.74,
+      "prob_gain_league_place": 0.787,
       "prob_finish_ahead_each_rival": [
-        0.573,
-        0.648,
-        1.0,
-        1.0,
+        0.609,
+        0.655,
+        0.999,
+        0.999,
         1.0,
         1.0,
         1.0,
@@ -746,7 +350,7 @@
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 264.767,
+      "utility_score": 267.361,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 18,
@@ -845,16 +449,16 @@
           "bank_released": 3.8
         }
       ],
-      "expected_points": 262.94,
-      "p10_points": 224.37,
-      "p90_points": 302.52,
-      "expected_rank_after_path": 1.78,
-      "prob_gain_league_place": 0.767,
+      "expected_points": 265.43,
+      "p10_points": 226.04,
+      "p90_points": 305.49,
+      "expected_rank_after_path": 1.74,
+      "prob_gain_league_place": 0.787,
       "prob_finish_ahead_each_rival": [
-        0.573,
-        0.648,
-        1.0,
-        1.0,
+        0.609,
+        0.655,
+        0.999,
+        0.999,
         1.0,
         1.0,
         1.0,
@@ -866,7 +470,7 @@
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 264.767,
+      "utility_score": 267.361,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 18,
@@ -965,16 +569,16 @@
           "bank_released": 3.8
         }
       ],
-      "expected_points": 262.94,
-      "p10_points": 224.37,
-      "p90_points": 302.52,
-      "expected_rank_after_path": 1.78,
-      "prob_gain_league_place": 0.767,
+      "expected_points": 265.43,
+      "p10_points": 226.04,
+      "p90_points": 305.49,
+      "expected_rank_after_path": 1.74,
+      "prob_gain_league_place": 0.787,
       "prob_finish_ahead_each_rival": [
-        0.573,
-        0.648,
-        1.0,
-        1.0,
+        0.609,
+        0.655,
+        0.999,
+        0.999,
         1.0,
         1.0,
         1.0,
@@ -986,7 +590,7 @@
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 264.767,
+      "utility_score": 267.361,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 18,
@@ -1085,16 +689,16 @@
           "bank_released": 3.8
         }
       ],
-      "expected_points": 262.94,
-      "p10_points": 224.37,
-      "p90_points": 302.52,
-      "expected_rank_after_path": 1.78,
-      "prob_gain_league_place": 0.767,
+      "expected_points": 265.43,
+      "p10_points": 226.04,
+      "p90_points": 305.49,
+      "expected_rank_after_path": 1.74,
+      "prob_gain_league_place": 0.787,
       "prob_finish_ahead_each_rival": [
-        0.573,
-        0.648,
-        1.0,
-        1.0,
+        0.609,
+        0.655,
+        0.999,
+        0.999,
         1.0,
         1.0,
         1.0,
@@ -1106,7 +710,7 @@
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 264.767,
+      "utility_score": 267.361,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 18,
@@ -1214,16 +818,16 @@
           "bank_released": 3.8
         }
       ],
-      "expected_points": 262.65,
-      "p10_points": 222.85,
-      "p90_points": 303.7,
-      "expected_rank_after_path": 1.75,
-      "prob_gain_league_place": 0.795,
+      "expected_points": 265.26,
+      "p10_points": 225.88,
+      "p90_points": 306.35,
+      "expected_rank_after_path": 1.71,
+      "prob_gain_league_place": 0.803,
       "prob_finish_ahead_each_rival": [
-        0.578,
-        0.673,
-        1.0,
-        1.0,
+        0.617,
+        0.679,
+        0.999,
+        0.999,
         1.0,
         1.0,
         1.0,
@@ -1235,7 +839,7 @@
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": false,
       "first_deadline_transfer_count": 2,
-      "utility_score": 264.484,
+      "utility_score": 267.358,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 18,
@@ -1343,16 +947,16 @@
           "bank_released": 3.8
         }
       ],
-      "expected_points": 262.65,
-      "p10_points": 222.85,
-      "p90_points": 303.7,
-      "expected_rank_after_path": 1.75,
-      "prob_gain_league_place": 0.795,
+      "expected_points": 265.26,
+      "p10_points": 225.88,
+      "p90_points": 306.35,
+      "expected_rank_after_path": 1.71,
+      "prob_gain_league_place": 0.803,
       "prob_finish_ahead_each_rival": [
-        0.578,
-        0.673,
-        1.0,
-        1.0,
+        0.617,
+        0.679,
+        0.999,
+        0.999,
         1.0,
         1.0,
         1.0,
@@ -1364,7 +968,7 @@
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": false,
       "first_deadline_transfer_count": 2,
-      "utility_score": 264.484,
+      "utility_score": 267.358,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 18,
@@ -1472,16 +1076,16 @@
           "bank_released": 2.9
         }
       ],
-      "expected_points": 262.65,
-      "p10_points": 222.85,
-      "p90_points": 303.7,
-      "expected_rank_after_path": 1.75,
-      "prob_gain_league_place": 0.795,
+      "expected_points": 265.26,
+      "p10_points": 225.88,
+      "p90_points": 306.35,
+      "expected_rank_after_path": 1.71,
+      "prob_gain_league_place": 0.803,
       "prob_finish_ahead_each_rival": [
-        0.578,
-        0.673,
-        1.0,
-        1.0,
+        0.617,
+        0.679,
+        0.999,
+        0.999,
         1.0,
         1.0,
         1.0,
@@ -1493,7 +1097,7 @@
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": false,
       "first_deadline_transfer_count": 2,
-      "utility_score": 264.484,
+      "utility_score": 267.358,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 18,
@@ -1501,6 +1105,393 @@
         "bank_released": 2.6,
         "follow_up_gw": 19,
         "follow_up_route": "Rogers → Hughes",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "TRANSFER",
+          "route": "Evanilson → Calvert-Lewin",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Evanilson → Calvert-Lewin",
+              "out_id": 79,
+              "in_id": 346,
+              "uplift": 0.62,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 79,
+          "in_id": 346,
+          "enabler": false,
+          "bank_released": 0.2
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "N.Jackson → Kusi-Asare + O'Nien → Hall",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "N.Jackson → Kusi-Asare",
+              "out_id": 166,
+              "in_id": 272,
+              "uplift": -0.38,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "O'Nien → Hall",
+              "out_id": 539,
+              "in_id": 449,
+              "uplift": 0.62,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 166,
+          "in_id": 272,
+          "enabler": true,
+          "bank_released": 2.9
+        },
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Hall → Mendy + Ødegaard → George Hemmings",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Hall → Mendy",
+              "out_id": 449,
+              "in_id": 586,
+              "uplift": 0.3,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Ødegaard → George Hemmings",
+              "out_id": 15,
+              "in_id": 51,
+              "uplift": -0.32,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 449,
+          "in_id": 586,
+          "enabler": true,
+          "bank_released": 3.6
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Gabriel → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Hall",
+              "out_id": 4,
+              "in_id": 449,
+              "uplift": -0.39,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 449,
+          "enabler": true,
+          "bank_released": 2.9
+        }
+      ],
+      "expected_points": 265.41,
+      "p10_points": 224.68,
+      "p90_points": 307.54,
+      "expected_rank_after_path": 1.72,
+      "prob_gain_league_place": 0.792,
+      "prob_finish_ahead_each_rival": [
+        0.62,
+        0.667,
+        0.999,
+        0.999,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 66.34,
+      "next_two_gw_expected_points": 133.01,
+      "ending_bank": 9.1,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 267.296,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 18,
+        "enabler_route": "N.Jackson → Kusi-Asare + O'Nien → Hall",
+        "bank_released": 2.9,
+        "follow_up_gw": 19,
+        "follow_up_route": "Hall → Mendy + Ødegaard → George Hemmings",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "TRANSFER",
+          "route": "Evanilson → Calvert-Lewin",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Evanilson → Calvert-Lewin",
+              "out_id": 79,
+              "in_id": 346,
+              "uplift": 0.62,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 79,
+          "in_id": 346,
+          "enabler": false,
+          "bank_released": 0.2
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "N.Jackson → Kusi-Asare + O'Nien → Hall",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "N.Jackson → Kusi-Asare",
+              "out_id": 166,
+              "in_id": 272,
+              "uplift": -0.38,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "O'Nien → Hall",
+              "out_id": 539,
+              "in_id": 449,
+              "uplift": 0.62,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 166,
+          "in_id": 272,
+          "enabler": true,
+          "bank_released": 2.9
+        },
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Hall → Mendy + Ødegaard → McAteer",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Hall → Mendy",
+              "out_id": 449,
+              "in_id": 586,
+              "uplift": 0.3,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Ødegaard → McAteer",
+              "out_id": 15,
+              "in_id": 323,
+              "uplift": -0.32,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 449,
+          "in_id": 586,
+          "enabler": true,
+          "bank_released": 3.6
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Gabriel → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Hall",
+              "out_id": 4,
+              "in_id": 449,
+              "uplift": -0.39,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 449,
+          "enabler": true,
+          "bank_released": 2.9
+        }
+      ],
+      "expected_points": 265.41,
+      "p10_points": 224.68,
+      "p90_points": 307.54,
+      "expected_rank_after_path": 1.72,
+      "prob_gain_league_place": 0.792,
+      "prob_finish_ahead_each_rival": [
+        0.62,
+        0.667,
+        0.999,
+        0.999,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 66.34,
+      "next_two_gw_expected_points": 133.01,
+      "ending_bank": 9.1,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 267.296,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 18,
+        "enabler_route": "N.Jackson → Kusi-Asare + O'Nien → Hall",
+        "bank_released": 2.9,
+        "follow_up_gw": 19,
+        "follow_up_route": "Hall → Mendy + Ødegaard → McAteer",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "TRANSFER",
+          "route": "Evanilson → Calvert-Lewin",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Evanilson → Calvert-Lewin",
+              "out_id": 79,
+              "in_id": 346,
+              "uplift": 0.62,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 79,
+          "in_id": 346,
+          "enabler": false,
+          "bank_released": 0.2
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "N.Jackson → Walle Egeli + O'Nien → Hall",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "N.Jackson → Walle Egeli",
+              "out_id": 166,
+              "in_id": 321,
+              "uplift": -0.38,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "O'Nien → Hall",
+              "out_id": 539,
+              "in_id": 449,
+              "uplift": 0.62,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 166,
+          "in_id": 321,
+          "enabler": true,
+          "bank_released": 2.8
+        },
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Hall → Mendy + Ødegaard → George Hemmings",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Hall → Mendy",
+              "out_id": 449,
+              "in_id": 586,
+              "uplift": 0.3,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Ødegaard → George Hemmings",
+              "out_id": 15,
+              "in_id": 51,
+              "uplift": -0.32,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 449,
+          "in_id": 586,
+          "enabler": true,
+          "bank_released": 3.6
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Gabriel → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Hall",
+              "out_id": 4,
+              "in_id": 449,
+              "uplift": -0.39,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 449,
+          "enabler": true,
+          "bank_released": 2.9
+        }
+      ],
+      "expected_points": 265.41,
+      "p10_points": 224.68,
+      "p90_points": 307.54,
+      "expected_rank_after_path": 1.72,
+      "prob_gain_league_place": 0.792,
+      "prob_finish_ahead_each_rival": [
+        0.62,
+        0.667,
+        0.999,
+        0.999,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 66.34,
+      "next_two_gw_expected_points": 133.01,
+      "ending_bank": 9.0,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 267.296,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 18,
+        "enabler_route": "N.Jackson → Walle Egeli + O'Nien → Hall",
+        "bank_released": 2.8,
+        "follow_up_gw": 19,
+        "follow_up_route": "Hall → Mendy + Ødegaard → George Hemmings",
         "completed_unlock": true
       }
     },
@@ -1592,16 +1583,16 @@
           "bank_released": 3.7
         }
       ],
-      "expected_points": 262.75,
-      "p10_points": 223.45,
-      "p90_points": 302.08,
-      "expected_rank_after_path": 1.78,
-      "prob_gain_league_place": 0.769,
+      "expected_points": 264.85,
+      "p10_points": 224.9,
+      "p90_points": 305.64,
+      "expected_rank_after_path": 1.74,
+      "prob_gain_league_place": 0.785,
       "prob_finish_ahead_each_rival": [
-        0.566,
-        0.65,
-        1.0,
-        1.0,
+        0.613,
+        0.646,
+        0.999,
+        0.999,
         1.0,
         1.0,
         1.0,
@@ -1613,7 +1604,7 @@
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 264.462,
+      "utility_score": 266.689,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 18,
@@ -1712,16 +1703,16 @@
           "bank_released": 3.7
         }
       ],
-      "expected_points": 262.75,
-      "p10_points": 223.45,
-      "p90_points": 302.08,
-      "expected_rank_after_path": 1.78,
-      "prob_gain_league_place": 0.769,
+      "expected_points": 264.85,
+      "p10_points": 224.9,
+      "p90_points": 305.64,
+      "expected_rank_after_path": 1.74,
+      "prob_gain_league_place": 0.785,
       "prob_finish_ahead_each_rival": [
-        0.566,
-        0.65,
-        1.0,
-        1.0,
+        0.613,
+        0.646,
+        0.999,
+        0.999,
         1.0,
         1.0,
         1.0,
@@ -1733,7 +1724,7 @@
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 264.462,
+      "utility_score": 266.689,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 18,
