@@ -9,7 +9,7 @@ async function json(name){const r=await fetch(`${BASE}${name}?m82=${Date.now()}`
 async function loadAux(){if(aux)return aux;if(promise)return promise;promise=Promise.allSettled([json('simulation_stability.json'),json('decision_signal_history.json'),json('player_pool.json'),json('backtest_summary.json')]).then(rs=>{aux={stability:rs[0].value||null,signal:rs[1].value||null,pool:rs[2].value||null,backtest:rs[3].value||null};return aux}).finally(()=>promise=null);return promise}
 function data(){return window.FPLCoreData||{}}
 function phase(d){const fs=Array.isArray(d.current_gw_fixtures)?d.current_gw_fixtures:[];if(!fs.length)return'unknown';if(fs.some(f=>f.started&&!f.finished))return'live';if(fs.some(f=>!f.finished&&!f.finished_provisional))return'active';return'complete'}
-function liveOverall(x){return n(x.total_points)-n(x.gw_points)+n(x.live_calculated_points,x.gw_points)}
+function liveOverall(x){return n(x.total_points)}
 function standings(d){return [{...(d.me||{}),isMe:true},...(d.rivals||[])].map(x=>({...x,live_overall:liveOverall(x)})).sort((a,b)=>b.live_overall-a.live_overall)}
 function add(host,sec,pos='append'){if(!host||!sec)return;if(pos==='prepend')host.prepend(sec);else host.appendChild(sec)}
 function sec(key,cls=''){let x=document.createElement('section');x.className=`mon-card ${cls}`.trim();x.dataset.monitor=key;return x}

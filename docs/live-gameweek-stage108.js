@@ -96,6 +96,20 @@ function render(d){
  consolidateLiveDuplicates();
  schedulePriority();
 }
+// Version 3 subtracted the hit again when replacing gross gameweek points.
+function reconcileStandings(d,core){
+ if(!d?.managers?.length)return d;
+ const settled=d.phase==='COMPLETE'&&core?.current_gw===d.gw&&core.league?.id===d.league?.id&&Date.parse(core.generated_at_utc)>=Date.parse(d.generated_at_utc);
+ const official=new Map(settled?[core.me,...core.rivals].map(x=>[x.entry_id,x]):[]);
+ const useOfficial=settled&&d.managers.every(m=>official.has(m.entry_id));
+ if(!useOfficial&&d.version!==3)return d;
+ const managers=d.managers.map(m=>{
+  const row=useOfficial&&official.get(m.entry_id);
+  return {...m,live_overall_points:row?row.total_points:m.live_overall_points+n(m.hit_cost),official_rank:row?row.rank:m.official_rank};
+ }).sort((a,b)=>b.live_overall_points-a.live_overall_points||a.official_rank-b.official_rank);
+ managers.forEach((m,i)=>m.live_rank=useOfficial?m.official_rank:i+1);
+ return {...d,version:4,managers,me:managers.find(m=>m.entry_id===d.me?.entry_id)||d.me};
+}
 async function requestData(signal){
  const local=location.hostname==='localhost'||location.hostname==='127.0.0.1',sources=local?[{url:'../data/live_gameweek.json',source:'local'},{url:LIVE_URL,source:'live-data'},{url:ARCHIVE_URL,source:'main'}]:[{url:LIVE_URL,source:'live-data'},{url:ARCHIVE_URL,source:'main'}];
  const settled=await Promise.allSettled(sources.map(async item=>{const response=await fetch(`${item.url}?v=${Date.now()}`,{cache:'no-store',signal});if(!response.ok)throw new Error(`HTTP ${response.status}`);const data=await response.json();data._client_source=item.source;return data})),available=settled.filter(x=>x.status==='fulfilled').map(x=>x.value);
@@ -104,8 +118,8 @@ async function requestData(signal){
 }
 async function load(manual=false){
  if(loading)return;loading=true;lastCheckedAt=Date.now();refreshStatus();
- try{const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),10000);current=trackPlayerScores(await requestData(ctl.signal));clearTimeout(timeout);render(current)}catch(error){console.warn('Live Gameweek snapshot unavailable',error)}finally{loading=false;clearTimeout(timer);const core=window.FPLCoreData,waiting=Date.parse(core?.next_deadline_utc)<=Date.now()&&Number(current?.gw||0)<Number(core?.next_gw);const delay=waiting||isLivePhase(current?.phase)?LIVE_POLL_MS:IDLE_POLL_MS;nextPollAt=Date.now()+delay;timer=setTimeout(load,delay);refreshStatus();if(manual)document.documentElement.dataset.liveManualRefresh=String(lastCheckedAt)}
+ try{const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),10000);current=trackPlayerScores(reconcileStandings(await requestData(ctl.signal),window.FPLCoreData));clearTimeout(timeout);render(current)}catch(error){console.warn('Live Gameweek snapshot unavailable',error)}finally{loading=false;clearTimeout(timer);const core=window.FPLCoreData,waiting=Date.parse(core?.next_deadline_utc)<=Date.now()&&Number(current?.gw||0)<Number(core?.next_gw);const delay=waiting||isLivePhase(current?.phase)?LIVE_POLL_MS:IDLE_POLL_MS;nextPollAt=Date.now()+delay;timer=setTimeout(load,delay);refreshStatus();if(manual)document.documentElement.dataset.liveManualRefresh=String(lastCheckedAt)}
 }
-function start(){watchPriority();clearInterval(heartbeat);heartbeat=setInterval(refreshStatus,1000);load();document.querySelectorAll('#decision-nav button[data-view]').forEach(button=>button.addEventListener('click',()=>setTimeout(prioritizeLiveScore,0),{passive:true}));window.addEventListener('fplLeagueIntelRendered',()=>{if(REVIEW_REMOVED||isLivePhase(current?.phase))setTimeout(()=>render(current),0)},{passive:true});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()},{passive:true})}
+function start(){window.addEventListener('fplCoreDataReady',e=>{if(current?.phase==='COMPLETE'){current=reconcileStandings(current,e.detail);render(current)}});watchPriority();clearInterval(heartbeat);heartbeat=setInterval(refreshStatus,1000);load();document.querySelectorAll('#decision-nav button[data-view]').forEach(button=>button.addEventListener('click',()=>setTimeout(prioritizeLiveScore,0),{passive:true}));window.addEventListener('fplLeagueIntelRendered',()=>{if(REVIEW_REMOVED||isLivePhase(current?.phase))setTimeout(()=>render(current),0)},{passive:true});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()},{passive:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();

@@ -308,7 +308,7 @@ def build_snapshot(
             "raw_gw_points": raw_score,
             "net_gw_points": live_score,
             "live_gw_points": live_score,
-            "live_overall_points": baseline + live_score,
+            "live_overall_points": official_total if event.get("finished") else baseline + raw_score,
             "players_complete": sum(item["state"] == "complete" for item in active),
             "players_live": sum(item["state"] == "live" for item in active),
             "players_remaining": sum(item["state"] in ("live", "upcoming", "unknown") for item in active),
@@ -391,7 +391,7 @@ def build_snapshot(
     avg_raw = round(sum(manager["raw_gw_points"] for manager in managers) / max(1, len(managers)), 2)
     return {
         "status": "SUCCESS" if not failures else "PARTIAL",
-        "version": 3,
+        "version": 4,
         "generated_at_utc": now.isoformat(),
         "gw": int(event["id"]),
         "phase": phase,
@@ -414,7 +414,7 @@ def build_snapshot(
         "methodology": {
             "raw_score": "Expected final score: official live points × projected multiplier after confirmed-DNP autosubs.",
             "live_score": "Raw score minus transfer hit cost; this net score drives live rank.",
-            "live_overall": "Official total minus official GW total, plus calculated live GW score.",
+            "live_overall": "Replace gross GW points with projected gross points. Official totals already include hits. Use official totals when final.",
             "damage_per_point": "League-average multiplier minus your multiplier, floored at zero.",
             "remaining": "Expected counting picks whose club fixture is live, upcoming or awaiting status. Autosubs project only after a starter's full GW schedule is complete on zero minutes and an eligible bench player has appeared.",
             "autosubs": "Provisional FPL bench-order and legal-formation projection; official scores may update later.",
