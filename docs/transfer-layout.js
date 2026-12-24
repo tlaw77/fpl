@@ -5,7 +5,7 @@ let mode='decision',queued=false,observer;
 function group(el,hasSignal,hasPortfolio){
  if(el.matches('[data-transfer-layout]'))return 'navigation';
  if(el.matches('[data-executed-plan],[data-working-plan-banner]'))return 'decision';
- if(el.matches('[data-decision-signal]'))return 'decision';
+ if(el.matches('[data-decision-signal],#transfer-timing'))return 'decision';
  if(el.matches('#decision-history-panel,.history-panel,[data-tx-label="history"]'))return 'history';
  if(el.matches('[data-strategy-review]'))return 'compare';
  if(el.matches('[data-ft-portfolio]'))return 'compare';

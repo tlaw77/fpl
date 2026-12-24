@@ -77,12 +77,26 @@ def run():
         'next_transfer_hit_cost': action.get('next_transfer_hit_cost'),
     }
 
+    # Keep chip scenarios separate from ordinary transfer decisions.
+    review = (syn.get('chips') or {}).get('review') or {}
+    snapshot['chip_review'] = review.get('chip')
+    snapshot['chip_moves'] = review.get('moves') or []
+    snapshot['reason'] = action.get('reason')
+    market = load(Path('data/market.json'), {})
+    names = set()
+    for line in [route, *snapshot['chip_moves']]:
+        for pair in str(line or '').split(' + '):
+            names.update(part.strip() for part in pair.split('→'))
+    snapshot['market_at'] = market.get('generated_at_utc')
+    snapshot['market_rows'] = [[p.get('player_id'), p.get('price'), p.get('net_transfers_event')]
+                               for p in market.get('players', []) if p.get('player') in names]
+
     history = load(OUT, {'version': 1, 'snapshots': []})
     snapshots = history.get('snapshots') or []
 
     def fingerprint(x):
         return (
-            x.get('next_gw'), x.get('action'), x.get('leader'),
+            x.get('captured_at_utc'), x.get('next_gw'), x.get('action'), x.get('leader'),
             x.get('edge_over_hold_6gw'), x.get('required_edge'),
             x.get('leader_support_models'), x.get('required_support_models'),
             x.get('transfer_clears_gate'), x.get('signal_band'),
