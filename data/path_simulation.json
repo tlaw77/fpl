@@ -1,6 +1,6 @@
 {
   "status": "SUCCESS",
-  "generated_at_utc": "2026-12-25T08:52:04.473121+00:00",
+  "generated_at_utc": "2026-12-25T16:26:31.899572+00:00",
   "engine_version": 7,
   "planner": "bounded same-deadline multi-transfer beam search + GW-specific shared-outcome Monte Carlo + live FT state + season calibration + shared captaincy + deadline-aware sampling",
   "projection_model": "season-maturity calibrated + shared captaincy model",
@@ -12,12 +12,12 @@
     20
   ],
   "beam_width": 18,
-  "iterations": 1600,
+  "iterations": 2200,
   "iteration_policy": {
     "layer": "path",
-    "deadline_phase": "approaching",
-    "hours_to_deadline": 26.14,
-    "iterations": 1600,
+    "deadline_phase": "deadline_day",
+    "hours_to_deadline": 18.57,
+    "iterations": 2200,
     "policy": "lighter normal-week sampling; higher precision inside 72h/24h/6h of official FPL deadline"
   },
   "starting_free_transfers": 3,
@@ -125,14 +125,21 @@
       {
         "gw": 17,
         "action": "TRANSFER",
-        "route": "Evanilson → Calvert-Lewin",
-        "transfer_count": 1,
+        "route": "Evanilson → Calvert-Lewin + Ødegaard → Rice",
+        "transfer_count": 2,
         "transfers": [
           {
             "route": "Evanilson → Calvert-Lewin",
             "out_id": 79,
             "in_id": 346,
             "uplift": 0.81,
+            "addresses_short_term_risk": false
+          },
+          {
+            "route": "Ødegaard → Rice",
+            "out_id": 15,
+            "in_id": 13,
+            "uplift": 0.46,
             "addresses_short_term_risk": false
           }
         ],
@@ -142,21 +149,7 @@
       },
       {
         "gw": 18,
-        "action": "TRANSFER",
-        "route": "O'Nien → Mendy",
-        "transfer_count": 1,
-        "transfers": [
-          {
-            "route": "O'Nien → Mendy",
-            "out_id": 539,
-            "in_id": 586,
-            "uplift": 0.6,
-            "addresses_short_term_risk": false
-          }
-        ],
-        "hit": 0,
-        "out_id": 539,
-        "in_id": 586
+        "action": "ROLL"
       },
       {
         "gw": 19,
@@ -167,317 +160,30 @@
         "action": "ROLL"
       }
     ],
-    "expected_points": 264.51,
-    "p10_points": 226.63,
-    "p90_points": 304.3,
-    "expected_rank_after_path": 1.82,
-    "prob_gain_league_place": 0.761,
+    "expected_points": 264.39,
+    "p10_points": 227.0,
+    "p90_points": 303.76,
+    "expected_rank_after_path": 1.8,
+    "prob_gain_league_place": 0.759,
     "prob_finish_ahead_each_rival": [
-      0.554,
-      0.623,
-      1.0,
+      0.57,
+      0.629,
+      0.999,
       1.0,
       1.0,
       1.0,
       1.0,
       1.0
     ],
-    "next_gw_expected_points": 66.23,
-    "next_two_gw_expected_points": 132.44,
-    "ending_bank": 0.8,
+    "next_gw_expected_points": 66.24,
+    "next_two_gw_expected_points": 132.34,
+    "ending_bank": 0.3,
     "ending_free_transfers": 5,
     "first_transfer_incoming_starts": true,
-    "first_deadline_transfer_count": 1,
-    "utility_score": 267.602
+    "first_deadline_transfer_count": 2,
+    "utility_score": 267.637
   },
   "paths": [
-    {
-      "actions": [
-        {
-          "gw": 17,
-          "action": "TRANSFER",
-          "route": "Evanilson → Calvert-Lewin",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Evanilson → Calvert-Lewin",
-              "out_id": 79,
-              "in_id": 346,
-              "uplift": 0.81,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 79,
-          "in_id": 346
-        },
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "O'Nien → Mendy",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "O'Nien → Mendy",
-              "out_id": 539,
-              "in_id": 586,
-              "uplift": 0.6,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 539,
-          "in_id": 586
-        },
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "ROLL"
-        }
-      ],
-      "expected_points": 264.51,
-      "p10_points": 226.63,
-      "p90_points": 304.3,
-      "expected_rank_after_path": 1.82,
-      "prob_gain_league_place": 0.761,
-      "prob_finish_ahead_each_rival": [
-        0.554,
-        0.623,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.23,
-      "next_two_gw_expected_points": 132.44,
-      "ending_bank": 0.8,
-      "ending_free_transfers": 5,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 267.602
-    },
-    {
-      "actions": [
-        {
-          "gw": 17,
-          "action": "TRANSFER",
-          "route": "O'Nien → Mendy + Evanilson → Barry",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "O'Nien → Mendy",
-              "out_id": 539,
-              "in_id": 586,
-              "uplift": 0.71,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Evanilson → Barry",
-              "out_id": 79,
-              "in_id": 249,
-              "uplift": 0.18,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 539,
-          "in_id": 586
-        },
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "Barry → Calvert-Lewin",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Barry → Calvert-Lewin",
-              "out_id": 249,
-              "in_id": 346,
-              "uplift": 0.63,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 249,
-          "in_id": 346
-        },
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "ROLL"
-        }
-      ],
-      "expected_points": 264.67,
-      "p10_points": 226.3,
-      "p90_points": 305.0,
-      "expected_rank_after_path": 1.8,
-      "prob_gain_league_place": 0.766,
-      "prob_finish_ahead_each_rival": [
-        0.561,
-        0.642,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.35,
-      "next_two_gw_expected_points": 132.55,
-      "ending_bank": 0.8,
-      "ending_free_transfers": 4,
-      "first_transfer_incoming_starts": false,
-      "first_deadline_transfer_count": 2,
-      "utility_score": 267.478
-    },
-    {
-      "actions": [
-        {
-          "gw": 17,
-          "action": "ROLL"
-        },
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "O'Nien → Mendy",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "O'Nien → Mendy",
-              "out_id": 539,
-              "in_id": 586,
-              "uplift": 0.71,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 539,
-          "in_id": 586
-        },
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Ødegaard → Neto",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Ødegaard → Neto",
-              "out_id": 15,
-              "in_id": 156,
-              "uplift": 0.33,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 15,
-          "in_id": 156
-        }
-      ],
-      "expected_points": 264.5,
-      "p10_points": 225.89,
-      "p90_points": 303.79,
-      "expected_rank_after_path": 1.83,
-      "prob_gain_league_place": 0.743,
-      "prob_finish_ahead_each_rival": [
-        0.555,
-        0.613,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.0,
-      "next_two_gw_expected_points": 132.3,
-      "ending_bank": 0.7,
-      "ending_free_transfers": 5,
-      "first_transfer_incoming_starts": null,
-      "first_deadline_transfer_count": 0,
-      "utility_score": 267.454
-    },
-    {
-      "actions": [
-        {
-          "gw": 17,
-          "action": "TRANSFER",
-          "route": "Evanilson → Calvert-Lewin",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Evanilson → Calvert-Lewin",
-              "out_id": 79,
-              "in_id": 346,
-              "uplift": 0.81,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 79,
-          "in_id": 346
-        },
-        {
-          "gw": 18,
-          "action": "ROLL"
-        },
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Ødegaard → Neto",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Ødegaard → Neto",
-              "out_id": 15,
-              "in_id": 156,
-              "uplift": 0.33,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 15,
-          "in_id": 156
-        }
-      ],
-      "expected_points": 264.1,
-      "p10_points": 225.96,
-      "p90_points": 303.76,
-      "expected_rank_after_path": 1.83,
-      "prob_gain_league_place": 0.758,
-      "prob_finish_ahead_each_rival": [
-        0.543,
-        0.624,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.23,
-      "next_two_gw_expected_points": 132.18,
-      "ending_bank": 1.1,
-      "ending_free_transfers": 5,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 267.112
-    },
     {
       "actions": [
         {
@@ -518,15 +224,15 @@
           "action": "ROLL"
         }
       ],
-      "expected_points": 264.13,
-      "p10_points": 226.17,
-      "p90_points": 304.74,
-      "expected_rank_after_path": 1.85,
-      "prob_gain_league_place": 0.741,
+      "expected_points": 264.39,
+      "p10_points": 227.0,
+      "p90_points": 303.76,
+      "expected_rank_after_path": 1.8,
+      "prob_gain_league_place": 0.759,
       "prob_finish_ahead_each_rival": [
-        0.536,
-        0.618,
-        1.0,
+        0.57,
+        0.629,
+        0.999,
         1.0,
         1.0,
         1.0,
@@ -539,147 +245,7 @@
       "ending_free_transfers": 5,
       "first_transfer_incoming_starts": true,
       "first_deadline_transfer_count": 2,
-      "utility_score": 267.089
-    },
-    {
-      "actions": [
-        {
-          "gw": 17,
-          "action": "TRANSFER",
-          "route": "O'Nien → Mendy + Ødegaard → Dewsbury-Hall + Evanilson → Calvert-Lewin",
-          "transfer_count": 3,
-          "transfers": [
-            {
-              "route": "O'Nien → Mendy",
-              "out_id": 539,
-              "in_id": 586,
-              "uplift": 0.71,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Ødegaard → Dewsbury-Hall",
-              "out_id": 15,
-              "in_id": 236,
-              "uplift": 0.26,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Evanilson → Calvert-Lewin",
-              "out_id": 79,
-              "in_id": 346,
-              "uplift": 0.49,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 539,
-          "in_id": 586
-        },
-        {
-          "gw": 18,
-          "action": "ROLL"
-        },
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "ROLL"
-        }
-      ],
-      "expected_points": 264.45,
-      "p10_points": 225.6,
-      "p90_points": 303.55,
-      "expected_rank_after_path": 1.82,
-      "prob_gain_league_place": 0.758,
-      "prob_finish_ahead_each_rival": [
-        0.554,
-        0.623,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.4,
-      "next_two_gw_expected_points": 132.61,
-      "ending_bank": 0.8,
-      "ending_free_transfers": 4,
-      "first_transfer_incoming_starts": false,
-      "first_deadline_transfer_count": 3,
-      "utility_score": 267.074
-    },
-    {
-      "actions": [
-        {
-          "gw": 17,
-          "action": "TRANSFER",
-          "route": "Evanilson → Calvert-Lewin",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Evanilson → Calvert-Lewin",
-              "out_id": 79,
-              "in_id": 346,
-              "uplift": 0.81,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 79,
-          "in_id": 346
-        },
-        {
-          "gw": 18,
-          "action": "ROLL"
-        },
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Hill → Mendy",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Hill → Mendy",
-              "out_id": 60,
-              "in_id": 586,
-              "uplift": 0.34,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 60,
-          "in_id": 586
-        }
-      ],
-      "expected_points": 264.05,
-      "p10_points": 225.78,
-      "p90_points": 303.85,
-      "expected_rank_after_path": 1.83,
-      "prob_gain_league_place": 0.764,
-      "prob_finish_ahead_each_rival": [
-        0.543,
-        0.627,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.23,
-      "next_two_gw_expected_points": 132.18,
-      "ending_bank": 2.8,
-      "ending_free_transfers": 5,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 267.061
+      "utility_score": 267.637
     },
     {
       "actions": [
@@ -735,15 +301,15 @@
           "action": "ROLL"
         }
       ],
-      "expected_points": 264.32,
-      "p10_points": 226.47,
-      "p90_points": 304.11,
-      "expected_rank_after_path": 1.85,
-      "prob_gain_league_place": 0.739,
+      "expected_points": 264.65,
+      "p10_points": 227.06,
+      "p90_points": 305.85,
+      "expected_rank_after_path": 1.8,
+      "prob_gain_league_place": 0.765,
       "prob_finish_ahead_each_rival": [
-        0.531,
-        0.622,
-        1.0,
+        0.568,
+        0.638,
+        0.999,
         1.0,
         1.0,
         1.0,
@@ -756,28 +322,21 @@
       "ending_free_transfers": 4,
       "first_transfer_incoming_starts": true,
       "first_deadline_transfer_count": 2,
-      "utility_score": 266.94
+      "utility_score": 267.556
     },
     {
       "actions": [
         {
           "gw": 17,
           "action": "TRANSFER",
-          "route": "Evanilson → Calvert-Lewin + Ødegaard → Rice",
-          "transfer_count": 2,
+          "route": "Evanilson → Calvert-Lewin",
+          "transfer_count": 1,
           "transfers": [
             {
               "route": "Evanilson → Calvert-Lewin",
               "out_id": 79,
               "in_id": 346,
               "uplift": 0.81,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Ødegaard → Rice",
-              "out_id": 15,
-              "in_id": 13,
-              "uplift": 0.46,
               "addresses_short_term_risk": false
             }
           ],
@@ -787,7 +346,21 @@
         },
         {
           "gw": 18,
-          "action": "ROLL"
+          "action": "TRANSFER",
+          "route": "O'Nien → Mendy",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "O'Nien → Mendy",
+              "out_id": 539,
+              "in_id": 586,
+              "uplift": 0.6,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 539,
+          "in_id": 586
         },
         {
           "gw": 19,
@@ -795,31 +368,17 @@
         },
         {
           "gw": 20,
-          "action": "TRANSFER",
-          "route": "Hill → Mendy",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Hill → Mendy",
-              "out_id": 60,
-              "in_id": 586,
-              "uplift": 0.2,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 60,
-          "in_id": 586
+          "action": "ROLL"
         }
       ],
-      "expected_points": 264.27,
-      "p10_points": 226.67,
-      "p90_points": 304.38,
-      "expected_rank_after_path": 1.85,
-      "prob_gain_league_place": 0.738,
+      "expected_points": 264.25,
+      "p10_points": 225.85,
+      "p90_points": 305.35,
+      "expected_rank_after_path": 1.79,
+      "prob_gain_league_place": 0.768,
       "prob_finish_ahead_each_rival": [
-        0.536,
-        0.613,
+        0.568,
+        0.642,
         1.0,
         1.0,
         1.0,
@@ -827,13 +386,13 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 66.24,
-      "next_two_gw_expected_points": 132.34,
-      "ending_bank": 2.1,
-      "ending_free_transfers": 4,
+      "next_gw_expected_points": 66.23,
+      "next_two_gw_expected_points": 132.44,
+      "ending_bank": 0.8,
+      "ending_free_transfers": 5,
       "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 2,
-      "utility_score": 266.906
+      "first_deadline_transfer_count": 1,
+      "utility_score": 267.436
     },
     {
       "actions": [
@@ -889,15 +448,15 @@
           "in_id": 156
         }
       ],
-      "expected_points": 264.32,
-      "p10_points": 225.75,
-      "p90_points": 304.53,
-      "expected_rank_after_path": 1.84,
-      "prob_gain_league_place": 0.745,
+      "expected_points": 264.53,
+      "p10_points": 227.03,
+      "p90_points": 304.8,
+      "expected_rank_after_path": 1.8,
+      "prob_gain_league_place": 0.762,
       "prob_finish_ahead_each_rival": [
-        0.544,
-        0.613,
-        1.0,
+        0.565,
+        0.638,
+        0.999,
         1.0,
         1.0,
         1.0,
@@ -910,7 +469,231 @@
       "ending_free_transfers": 4,
       "first_transfer_incoming_starts": true,
       "first_deadline_transfer_count": 2,
-      "utility_score": 266.88
+      "utility_score": 267.436
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "TRANSFER",
+          "route": "Evanilson → Calvert-Lewin + Ødegaard → Rice",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Evanilson → Calvert-Lewin",
+              "out_id": 79,
+              "in_id": 346,
+              "uplift": 0.81,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Ødegaard → Rice",
+              "out_id": 15,
+              "in_id": 13,
+              "uplift": 0.46,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 79,
+          "in_id": 346
+        },
+        {
+          "gw": 18,
+          "action": "ROLL"
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Mendy",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hill → Mendy",
+              "out_id": 60,
+              "in_id": 586,
+              "uplift": 0.2,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 586
+        }
+      ],
+      "expected_points": 264.55,
+      "p10_points": 226.66,
+      "p90_points": 304.62,
+      "expected_rank_after_path": 1.8,
+      "prob_gain_league_place": 0.762,
+      "prob_finish_ahead_each_rival": [
+        0.571,
+        0.635,
+        0.999,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 66.24,
+      "next_two_gw_expected_points": 132.34,
+      "ending_bank": 2.1,
+      "ending_free_transfers": 4,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 2,
+      "utility_score": 267.421
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "TRANSFER",
+          "route": "O'Nien → Mendy + Ødegaard → Dewsbury-Hall + Evanilson → Calvert-Lewin",
+          "transfer_count": 3,
+          "transfers": [
+            {
+              "route": "O'Nien → Mendy",
+              "out_id": 539,
+              "in_id": 586,
+              "uplift": 0.71,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Ødegaard → Dewsbury-Hall",
+              "out_id": 15,
+              "in_id": 236,
+              "uplift": 0.26,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Evanilson → Calvert-Lewin",
+              "out_id": 79,
+              "in_id": 346,
+              "uplift": 0.49,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 539,
+          "in_id": 586
+        },
+        {
+          "gw": 18,
+          "action": "ROLL"
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "ROLL"
+        }
+      ],
+      "expected_points": 264.61,
+      "p10_points": 225.61,
+      "p90_points": 304.27,
+      "expected_rank_after_path": 1.79,
+      "prob_gain_league_place": 0.765,
+      "prob_finish_ahead_each_rival": [
+        0.573,
+        0.635,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 66.4,
+      "next_two_gw_expected_points": 132.61,
+      "ending_bank": 0.8,
+      "ending_free_transfers": 4,
+      "first_transfer_incoming_starts": false,
+      "first_deadline_transfer_count": 3,
+      "utility_score": 267.367
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "TRANSFER",
+          "route": "O'Nien → Mendy + Evanilson → Barry",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "O'Nien → Mendy",
+              "out_id": 539,
+              "in_id": 586,
+              "uplift": 0.71,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Evanilson → Barry",
+              "out_id": 79,
+              "in_id": 249,
+              "uplift": 0.18,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 539,
+          "in_id": 586
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Barry → Calvert-Lewin",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Barry → Calvert-Lewin",
+              "out_id": 249,
+              "in_id": 346,
+              "uplift": 0.63,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 249,
+          "in_id": 346
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "ROLL"
+        }
+      ],
+      "expected_points": 264.37,
+      "p10_points": 226.48,
+      "p90_points": 305.11,
+      "expected_rank_after_path": 1.79,
+      "prob_gain_league_place": 0.769,
+      "prob_finish_ahead_each_rival": [
+        0.568,
+        0.64,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 66.35,
+      "next_two_gw_expected_points": 132.55,
+      "ending_bank": 0.8,
+      "ending_free_transfers": 4,
+      "first_transfer_incoming_starts": false,
+      "first_deadline_transfer_count": 2,
+      "utility_score": 267.265
     },
     {
       "actions": [
@@ -966,15 +749,15 @@
           "in_id": 586
         }
       ],
-      "expected_points": 264.24,
-      "p10_points": 224.81,
-      "p90_points": 305.8,
-      "expected_rank_after_path": 1.85,
-      "prob_gain_league_place": 0.74,
+      "expected_points": 264.14,
+      "p10_points": 226.75,
+      "p90_points": 303.93,
+      "expected_rank_after_path": 1.8,
+      "prob_gain_league_place": 0.764,
       "prob_finish_ahead_each_rival": [
-        0.534,
-        0.623,
-        0.998,
+        0.559,
+        0.644,
+        1.0,
         1.0,
         1.0,
         1.0,
@@ -987,7 +770,217 @@
       "ending_free_transfers": 4,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 266.678
+      "utility_score": 267.061
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "ROLL"
+        },
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "O'Nien → Mendy",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "O'Nien → Mendy",
+              "out_id": 539,
+              "in_id": 586,
+              "uplift": 0.71,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 539,
+          "in_id": 586
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Ødegaard → Neto",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Ødegaard → Neto",
+              "out_id": 15,
+              "in_id": 156,
+              "uplift": 0.33,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 15,
+          "in_id": 156
+        }
+      ],
+      "expected_points": 263.95,
+      "p10_points": 226.28,
+      "p90_points": 303.65,
+      "expected_rank_after_path": 1.83,
+      "prob_gain_league_place": 0.745,
+      "prob_finish_ahead_each_rival": [
+        0.56,
+        0.607,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 66.0,
+      "next_two_gw_expected_points": 132.3,
+      "ending_bank": 0.7,
+      "ending_free_transfers": 5,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 267.007
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "TRANSFER",
+          "route": "Evanilson → Calvert-Lewin",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Evanilson → Calvert-Lewin",
+              "out_id": 79,
+              "in_id": 346,
+              "uplift": 0.81,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 79,
+          "in_id": 346
+        },
+        {
+          "gw": 18,
+          "action": "ROLL"
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Mendy",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hill → Mendy",
+              "out_id": 60,
+              "in_id": 586,
+              "uplift": 0.34,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 586
+        }
+      ],
+      "expected_points": 263.88,
+      "p10_points": 225.79,
+      "p90_points": 304.68,
+      "expected_rank_after_path": 1.81,
+      "prob_gain_league_place": 0.763,
+      "prob_finish_ahead_each_rival": [
+        0.555,
+        0.635,
+        0.999,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 66.23,
+      "next_two_gw_expected_points": 132.18,
+      "ending_bank": 2.8,
+      "ending_free_transfers": 5,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 267.001
+    },
+    {
+      "actions": [
+        {
+          "gw": 17,
+          "action": "TRANSFER",
+          "route": "Evanilson → Calvert-Lewin",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Evanilson → Calvert-Lewin",
+              "out_id": 79,
+              "in_id": 346,
+              "uplift": 0.81,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 79,
+          "in_id": 346
+        },
+        {
+          "gw": 18,
+          "action": "ROLL"
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Ødegaard → Neto",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Ødegaard → Neto",
+              "out_id": 15,
+              "in_id": 156,
+              "uplift": 0.33,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 15,
+          "in_id": 156
+        }
+      ],
+      "expected_points": 263.86,
+      "p10_points": 225.35,
+      "p90_points": 304.81,
+      "expected_rank_after_path": 1.81,
+      "prob_gain_league_place": 0.768,
+      "prob_finish_ahead_each_rival": [
+        0.564,
+        0.632,
+        0.999,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 66.23,
+      "next_two_gw_expected_points": 132.18,
+      "ending_bank": 1.1,
+      "ending_free_transfers": 5,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 266.956
     },
     {
       "actions": [
@@ -1029,15 +1022,15 @@
           "action": "ROLL"
         }
       ],
-      "expected_points": 263.91,
-      "p10_points": 224.22,
-      "p90_points": 305.6,
-      "expected_rank_after_path": 1.85,
-      "prob_gain_league_place": 0.738,
+      "expected_points": 263.64,
+      "p10_points": 226.21,
+      "p90_points": 302.83,
+      "expected_rank_after_path": 1.8,
+      "prob_gain_league_place": 0.771,
       "prob_finish_ahead_each_rival": [
-        0.529,
-        0.619,
-        0.998,
+        0.559,
+        0.64,
+        0.999,
         1.0,
         1.0,
         1.0,
@@ -1050,7 +1043,7 @@
       "ending_free_transfers": 5,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 266.629
+      "utility_score": 266.892
     }
   ],
   "method_note": "Each path is scored with the actual squad owned in each Gameweek. A deadline may use one, two or three transfers up to the available free-transfer bank; a no-FT state retains only a single-hit contingency. Current-deadline hits use live FT state. Early-season extremes are shrunk toward priors. Legal XI selection uses the shared captaincy model. Monte Carlo sampling is lighter midweek and increases close to the official FPL deadline without changing decision thresholds."
