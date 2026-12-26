@@ -261,6 +261,8 @@ def free_hit_window(latest, review, remaining, cap):
     gw = latest.get('next_gw')
     if not review or not gw or not latest.get('generated_at_utc') or latest.get('confirmed_wildcard'):
         return None
+    if latest.get('free_transfers_remaining_next_gw') != remaining or not 0 <= remaining <= cap:
+        return None
     if (review.get('source_utc') != latest['generated_at_utc']
             or review.get('next_gw') != gw or review.get('starting_ft') != remaining
             or 'Free Hit' not in review.get('remaining', [])
@@ -535,6 +537,9 @@ def run():
             action, headline, execution_ready = 'HOLD', 'Review Free Hit before transfers', False
             reason = execution_reason = note + ' Confirm chip availability before activation.'
             chip_action = 'CONSIDER'
+            if not chip_review or chip_review.get('chip') != 'Free Hit':
+                chip_review = None
+                chip_reason = 'Review Free Hit before the chip deadline. Verify the squad in FPL.'
             blocked = None
             transfer_clears = multi_clears = active_gate_clear = False
             active_route, active_route_type = headline, 'hold'
