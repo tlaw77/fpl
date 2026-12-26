@@ -2,7 +2,7 @@
   "budget_blocked": null,
   "budget_step": null,
   "status": "SUCCESS",
-  "generated_at_utc": "2026-12-26T21:59:16.546764+00:00",
+  "generated_at_utc": "2026-12-26T22:14:15.587664+00:00",
   "version": 4,
   "current_gw": 17,
   "next_gw": 18,
@@ -12,7 +12,7 @@
     "confidence": 74,
     "execution_ready": false,
     "execution_reason": "Review Bench Boost for GW18 before making ordinary transfers. The full sequence projects +1.0 points versus banking through GW23. Verify prices, availability and the deadline in FPL before activating. Wait for updated team news: Rudoni",
-    "reason": "The leading transfer edge is 0.8 projected points over holding and does not yet clear the full evidence hurdle with sufficient agreement on that exact route. Holding moves the bank from 4/5 to 5/5; nothing expires this deadline, but the following hold would waste a transfer. The fixture swing is broadly balanced rather than time-critical.",
+    "reason": "The leading transfer edge is 0.5 projected points over holding and does not yet clear the full evidence hurdle with sufficient agreement on that exact route. Rolling now gives 5/5. Free Hit scenario GW19: 5/5 transfers carry into GW20. All moves that week are temporary. No extra transfer accrues. One permanent move now leaves 4/5 after Free Hit. The outgoing player has the easier immediate fixture; the move can wait unless other evidence changes.",
     "completed_transfer": null,
     "free_transfers_remaining": 4,
     "free_transfer_cap": 5,
@@ -22,8 +22,8 @@
   },
   "robustness": {
     "season_maturity_weight": 0.739,
-    "single_step_leader": "Vuskovic → De Cuyper",
-    "single_step_edge_over_hold_6gw": 0.82,
+    "single_step_leader": "Ødegaard → Manzambi",
+    "single_step_edge_over_hold_6gw": 0.51,
     "multi_gw_first_action": "Ødegaard → Rice",
     "adaptive_rival_first_action": "Ødegaard → Rice",
     "exact_route_consensus_models": 2,
@@ -37,11 +37,11 @@
     "multi_transfer_clears_gate": false,
     "multi_transfer_route": "Ødegaard → Manzambi + O'Nien → Van den Berg",
     "multi_transfer_count": 2,
-    "multi_transfer_edge_over_roll": -0.29,
+    "multi_transfer_edge_over_roll": 0.13,
     "multi_transfer_required_edge": 3.5,
-    "active_route": "Vuskovic → De Cuyper",
+    "active_route": "Ødegaard → Manzambi",
     "active_route_type": "single_transfer_challenger",
-    "active_edge_over_hold_6gw": 0.82,
+    "active_edge_over_hold_6gw": 0.51,
     "active_required_edge": 2.0,
     "active_validation_kind": "model_agreement",
     "active_validation_label": "Model agreement",
@@ -57,21 +57,21 @@
     "rollover_edge_credit": 0.0,
     "fixture_timing": {
       "available": true,
-      "route": "Vuskovic → De Cuyper",
-      "next_fixture_swing": 0.0,
-      "weighted_three_fixture_swing": 0.0,
+      "route": "Ødegaard → Manzambi",
+      "next_fixture_swing": -2.0,
+      "weighted_three_fixture_swing": -1.4,
       "outgoing_difficulties": [
-        3.0,
+        2.0,
         2.0,
         3.0
       ],
       "incoming_difficulties": [
+        4.0,
         3.0,
-        2.0,
         3.0
       ],
-      "timing": "balanced",
-      "summary": "The fixture swing is broadly balanced rather than time-critical."
+      "timing": "defer_friendly",
+      "summary": "The outgoing player has the easier immediate fixture; the move can wait unless other evidence changes."
     },
     "hit_timing": {
       "required": false,
@@ -80,6 +80,11 @@
     }
   },
   "forward_plan": {
+    "free_hit_scenario": {
+      "gw": 19,
+      "bank": 5,
+      "now": false
+    },
     "primary_path_first_action": {
       "gw": 18,
       "action": "TRANSFER",
@@ -129,35 +134,18 @@
         "gw": 18,
         "action": "ROLL"
       },
-      "later_action": {
-        "gw": 19,
-        "action": "TRANSFER",
-        "route": "Ødegaard → Manzambi",
-        "transfer_count": 1,
-        "transfers": [
-          {
-            "route": "Ødegaard → Manzambi",
-            "out_id": 15,
-            "in_id": 53,
-            "uplift": 0.33,
-            "addresses_short_term_risk": false
-          }
-        ],
-        "hit": 0,
-        "out_id": 15,
-        "in_id": 53
-      },
+      "later_action": null,
       "transfer_count_now": 0,
       "free_transfers_before": 4,
       "free_transfers_after_deadline": 5,
       "hit_cost": 0,
-      "expected_points": 272.43,
-      "next_gw_expected_points": 66.34,
-      "next_two_gw_expected_points": 135.39,
-      "p10_points": 232.57,
-      "p90_points": 316.73,
+      "expected_points": 271.77,
+      "next_gw_expected_points": 66.22,
+      "next_two_gw_expected_points": 135.13,
+      "p10_points": 231.2,
+      "p90_points": 312.33,
       "edge_vs_roll": 0.0,
-      "ending_bank": 3.0,
+      "ending_bank": 2.8,
       "ending_free_transfers": 5,
       "actions": [
         {
@@ -185,20 +173,20 @@
         {
           "gw": 20,
           "action": "TRANSFER",
-          "route": "Rudoni → Maddison",
+          "route": "O'Nien → Hall",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Rudoni → Maddison",
-              "out_id": 183,
-              "in_id": 515,
-              "uplift": 0.26,
+              "route": "O'Nien → Hall",
+              "out_id": 539,
+              "in_id": 449,
+              "uplift": 0.3,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 183,
-          "in_id": 515
+          "out_id": 539,
+          "in_id": 449
         },
         {
           "gw": 21,
@@ -210,7 +198,7 @@
               "route": "Gabriel → Silva",
               "out_id": 4,
               "in_id": 566,
-              "uplift": 0.4,
+              "uplift": 0.36,
               "addresses_short_term_risk": false
             }
           ],
@@ -266,12 +254,12 @@
       "free_transfers_before": 4,
       "free_transfers_after_deadline": 4,
       "hit_cost": 0,
-      "expected_points": 272.69,
-      "next_gw_expected_points": 66.4,
-      "next_two_gw_expected_points": 135.81,
-      "p10_points": 232.33,
-      "p90_points": 315.12,
-      "edge_vs_roll": 0.26,
+      "expected_points": 272.45,
+      "next_gw_expected_points": 66.27,
+      "next_two_gw_expected_points": 135.55,
+      "p10_points": 233.45,
+      "p90_points": 312.88,
+      "edge_vs_roll": 0.68,
       "ending_bank": 3.7,
       "ending_free_transfers": 5,
       "actions": [
@@ -388,12 +376,12 @@
       "free_transfers_before": 4,
       "free_transfers_after_deadline": 3,
       "hit_cost": 0,
-      "expected_points": 272.14,
-      "next_gw_expected_points": 66.45,
-      "next_two_gw_expected_points": 135.59,
-      "p10_points": 232.82,
-      "p90_points": 316.13,
-      "edge_vs_roll": -0.29,
+      "expected_points": 271.9,
+      "next_gw_expected_points": 66.32,
+      "next_two_gw_expected_points": 135.32,
+      "p10_points": 232.88,
+      "p90_points": 312.0,
+      "edge_vs_roll": 0.13,
       "ending_bank": 3.1,
       "ending_free_transfers": 5,
       "actions": [
@@ -460,35 +448,18 @@
         "gw": 18,
         "action": "ROLL"
       },
-      "later_action": {
-        "gw": 19,
-        "action": "TRANSFER",
-        "route": "Ødegaard → Manzambi",
-        "transfer_count": 1,
-        "transfers": [
-          {
-            "route": "Ødegaard → Manzambi",
-            "out_id": 15,
-            "in_id": 53,
-            "uplift": 0.33,
-            "addresses_short_term_risk": false
-          }
-        ],
-        "hit": 0,
-        "out_id": 15,
-        "in_id": 53
-      },
+      "later_action": null,
       "transfer_count_now": 0,
       "free_transfers_before": 4,
       "free_transfers_after_deadline": 5,
       "hit_cost": 0,
-      "expected_points": 272.43,
-      "next_gw_expected_points": 66.34,
-      "next_two_gw_expected_points": 135.39,
-      "p10_points": 232.57,
-      "p90_points": 316.73,
+      "expected_points": 271.77,
+      "next_gw_expected_points": 66.22,
+      "next_two_gw_expected_points": 135.13,
+      "p10_points": 231.2,
+      "p90_points": 312.33,
       "edge_vs_roll": 0.0,
-      "ending_bank": 3.0,
+      "ending_bank": 2.8,
       "ending_free_transfers": 5,
       "actions": [
         {
@@ -516,20 +487,20 @@
         {
           "gw": 20,
           "action": "TRANSFER",
-          "route": "Rudoni → Maddison",
+          "route": "O'Nien → Hall",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Rudoni → Maddison",
-              "out_id": 183,
-              "in_id": 515,
-              "uplift": 0.26,
+              "route": "O'Nien → Hall",
+              "out_id": 539,
+              "in_id": 449,
+              "uplift": 0.3,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 183,
-          "in_id": 515
+          "out_id": 539,
+          "in_id": 449
         },
         {
           "gw": 21,
@@ -541,7 +512,7 @@
               "route": "Gabriel → Silva",
               "out_id": 4,
               "in_id": 566,
-              "uplift": 0.4,
+              "uplift": 0.36,
               "addresses_short_term_risk": false
             }
           ],
@@ -554,7 +525,7 @@
   ],
   "team_news_review": {
     "status": "SUCCESS",
-    "generated_at_utc": "2026-12-26T21:58:38.444298+00:00",
+    "generated_at_utc": "2026-12-26T22:13:21.934681+00:00",
     "next_gw": 18,
     "risks": [
       {
@@ -575,7 +546,7 @@
     "execution_ready": false,
     "method_note": "Official FPL availability plus dated, sourced analyst minutes scenarios. Caps are assumptions, not injury probabilities. Minimum of official availability and scenario cap avoids double counting. Missing review is not evidence of fitness.",
     "news_feed_healthy": true,
-    "news_checked_at_utc": "2026-12-26T21:58:35.442230+00:00",
+    "news_checked_at_utc": "2026-12-26T22:13:18.635175+00:00",
     "news_players_checked": 21,
     "news_query_failures": 0,
     "first_step_sensitivity": {
@@ -587,26 +558,26 @@
             {
               "option": "roll",
               "route": "Roll",
-              "next_gw": 66.34,
-              "next_two_gw": 135.56
+              "next_gw": 66.22,
+              "next_two_gw": 135.29
             },
             {
               "option": "one_now",
               "route": "Ødegaard → Rice",
-              "next_gw": 66.4,
-              "next_two_gw": 135.81
+              "next_gw": 66.27,
+              "next_two_gw": 135.55
             },
             {
               "option": "multiple_now",
               "route": "Ødegaard → Manzambi + O'Nien → Van den Berg",
-              "next_gw": 66.45,
-              "next_two_gw": 135.59
+              "next_gw": 66.32,
+              "next_two_gw": 135.32
             },
             {
               "option": "staged",
               "route": "Roll",
-              "next_gw": 66.34,
-              "next_two_gw": 135.56
+              "next_gw": 66.22,
+              "next_two_gw": 135.29
             }
           ]
         },
@@ -616,26 +587,26 @@
             {
               "option": "roll",
               "route": "Roll",
-              "next_gw": 66.34,
-              "next_two_gw": 135.56
+              "next_gw": 66.22,
+              "next_two_gw": 135.29
             },
             {
               "option": "one_now",
               "route": "Ødegaard → Rice",
-              "next_gw": 66.4,
-              "next_two_gw": 135.81
+              "next_gw": 66.27,
+              "next_two_gw": 135.55
             },
             {
               "option": "multiple_now",
               "route": "Ødegaard → Manzambi + O'Nien → Van den Berg",
-              "next_gw": 66.45,
-              "next_two_gw": 135.59
+              "next_gw": 66.32,
+              "next_two_gw": 135.32
             },
             {
               "option": "staged",
               "route": "Roll",
-              "next_gw": 66.34,
-              "next_two_gw": 135.56
+              "next_gw": 66.22,
+              "next_two_gw": 135.29
             }
           ]
         },
@@ -645,26 +616,26 @@
             {
               "option": "roll",
               "route": "Roll",
-              "next_gw": 66.34,
-              "next_two_gw": 135.56
+              "next_gw": 66.22,
+              "next_two_gw": 135.29
             },
             {
               "option": "one_now",
               "route": "Ødegaard → Rice",
-              "next_gw": 66.4,
-              "next_two_gw": 135.81
+              "next_gw": 66.27,
+              "next_two_gw": 135.55
             },
             {
               "option": "multiple_now",
               "route": "Ødegaard → Manzambi + O'Nien → Van den Berg",
-              "next_gw": 66.45,
-              "next_two_gw": 135.59
+              "next_gw": 66.32,
+              "next_two_gw": 135.32
             },
             {
               "option": "staged",
               "route": "Roll",
-              "next_gw": 66.34,
-              "next_two_gw": 135.56
+              "next_gw": 66.22,
+              "next_two_gw": 135.29
             }
           ]
         }
@@ -675,7 +646,7 @@
     "action": "CONSIDER",
     "review": {
       "chip": "Bench Boost",
-      "points": 416.41,
+      "points": 415.9,
       "bank": 0.8,
       "after": 5,
       "trials": 3000,
@@ -804,12 +775,12 @@
         "Rudoni"
       ],
       "roll": {
-        "points": 415.42,
+        "points": 414.91,
         "edge": 0.99,
         "better": 1626,
         "tied": 0,
-        "low": -10.5602858302355,
-        "high": 13.335798729215867,
+        "low": -10.560285830235443,
+        "high": 13.33579872921581,
         "moves": [],
         "schedule": [
           {
@@ -819,12 +790,12 @@
         ]
       },
       "defer": {
-        "points": 415.42,
+        "points": 414.91,
         "edge": 0.99,
         "better": 1626,
         "tied": 0,
-        "low": -10.5602858302355,
-        "high": 13.335798729215867,
+        "low": -10.560285830235443,
+        "high": 13.33579872921581,
         "moves": [],
         "schedule": [
           {
@@ -834,9 +805,9 @@
         ]
       },
       "gw": 18,
-      "source_utc": "2026-12-26T21:58:20.690966+00:00"
+      "source_utc": "2026-12-26T22:13:08.594161+00:00"
     },
-    "reason": "Review Bench Boost for GW18 before making ordinary transfers. The full sequence projects +1.0 points versus banking through GW23. Verify prices, availability and the deadline in FPL before activating.",
+    "reason": "Rolling now gives 5/5. Free Hit scenario GW19: 5/5 transfers carry into GW20. All moves that week are temporary. No extra transfer accrues. One permanent move now leaves 4/5 after Free Hit. Review Bench Boost for GW18 before making ordinary transfers. The full sequence projects +1.0 points versus banking through GW23. Verify prices, availability and the deadline in FPL before activating.",
     "best_visible_triple_captain": {},
     "best_visible_bench_boost": {
       "actions": [
@@ -883,32 +854,32 @@
         {
           "gw": 21,
           "action": "TRANSFER",
-          "route": "Gabriel → Silva",
+          "route": "Muharemović → Silva",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Gabriel → Silva",
-              "out_id": 4,
+              "route": "Muharemović → Silva",
+              "out_id": 334,
               "in_id": 566,
-              "uplift": 0.4,
+              "uplift": 0.31,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 4,
+          "out_id": 334,
           "in_id": 566
         }
       ],
       "chip": "Bench Boost",
       "chip_gw": 18,
-      "expected_points": 286.38,
-      "chip_incremental_expected_points": 18.5,
-      "p10_points": 246.45,
-      "p90_points": 327.32,
-      "expected_rank_after_path": 1.31,
+      "expected_points": 286.37,
+      "chip_incremental_expected_points": 18.44,
+      "p10_points": 246.16,
+      "p90_points": 327.48,
+      "expected_rank_after_path": 1.29,
       "prob_finish_ahead_each_rival": [
-        0.827,
-        0.864,
+        0.843,
+        0.863,
         1.0,
         1.0,
         1.0,
@@ -916,7 +887,7 @@
         1.0,
         1.0
       ],
-      "utility_score": 285.045
+      "utility_score": 285.076
     },
     "portfolio_pressure": "critical",
     "latest_safe_start_gw": 18
