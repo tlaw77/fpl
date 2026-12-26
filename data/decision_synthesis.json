@@ -2,7 +2,7 @@
   "budget_blocked": null,
   "budget_step": null,
   "status": "SUCCESS",
-  "generated_at_utc": "2026-12-26T13:23:23.071883+00:00",
+  "generated_at_utc": "2026-12-26T18:16:37.566321+00:00",
   "version": 4,
   "current_gw": 17,
   "next_gw": 18,
@@ -11,8 +11,8 @@
     "headline": "Hold / roll",
     "confidence": 74,
     "execution_ready": false,
-    "execution_reason": "Review Bench Boost for GW18 before making ordinary transfers. The full sequence projects +2.8 points versus banking through GW23. Verify prices, availability and the deadline in FPL before activating. Wait for updated team news: Rudoni",
-    "reason": "The leading transfer edge is 0.5 projected points over holding and does not yet clear the full evidence hurdle with sufficient agreement on that exact route. Holding moves the bank from 4/5 to 5/5; nothing expires this deadline, but the following hold would waste a transfer. The outgoing player has the easier immediate fixture; the move can wait unless other evidence changes.",
+    "execution_reason": "Review Bench Boost for GW18 before making ordinary transfers. The full sequence projects +0.9 points versus banking through GW23. Verify prices, availability and the deadline in FPL before activating. Wait for updated team news: Rudoni",
+    "reason": "The leading transfer edge is 0.8 projected points over holding and does not yet clear the full evidence hurdle with sufficient agreement on that exact route. Holding moves the bank from 4/5 to 5/5; nothing expires this deadline, but the following hold would waste a transfer. The outgoing player has the easier immediate fixture; the move can wait unless other evidence changes.",
     "completed_transfer": null,
     "free_transfers_remaining": 4,
     "free_transfer_cap": 5,
@@ -23,25 +23,25 @@
   "robustness": {
     "season_maturity_weight": 0.739,
     "single_step_leader": "Ødegaard → Manzambi",
-    "single_step_edge_over_hold_6gw": 0.5,
-    "multi_gw_first_action": "O'Nien → Mendy + Muharemović → Hall",
-    "adaptive_rival_first_action": "O'Nien → Mendy + Muharemović → Hall",
-    "exact_route_consensus_models": 2,
+    "single_step_edge_over_hold_6gw": 0.83,
+    "multi_gw_first_action": "ROLL",
+    "adaptive_rival_first_action": "Ødegaard → Manzambi + O'Nien → Hall",
+    "exact_route_consensus_models": 1,
     "measured_leader_support_models": 1,
-    "same_incoming_target_consensus_models": 2,
+    "same_incoming_target_consensus_models": 1,
     "measured_target_support_models": 1,
     "base_required_edge": 2.0,
     "required_edge": 2.0,
     "required_consensus_models": 2,
     "transfer_clears_gate": false,
     "multi_transfer_clears_gate": false,
-    "multi_transfer_route": "O'Nien → Mendy + Muharemović → Hall",
+    "multi_transfer_route": "Ødegaard → Manzambi + O'Nien → Hall",
     "multi_transfer_count": 2,
-    "multi_transfer_edge_over_roll": 1.03,
+    "multi_transfer_edge_over_roll": -0.2,
     "multi_transfer_required_edge": 3.5,
     "active_route": "Ødegaard → Manzambi",
     "active_route_type": "single_transfer_challenger",
-    "active_edge_over_hold_6gw": 0.5,
+    "active_edge_over_hold_6gw": 0.83,
     "active_required_edge": 2.0,
     "active_validation_kind": "model_agreement",
     "active_validation_label": "Model agreement",
@@ -82,53 +82,32 @@
   "forward_plan": {
     "primary_path_first_action": {
       "gw": 18,
-      "action": "TRANSFER",
-      "route": "O'Nien → Mendy + Muharemović → Hall",
-      "transfer_count": 2,
-      "transfers": [
-        {
-          "route": "O'Nien → Mendy",
-          "out_id": 539,
-          "in_id": 586,
-          "uplift": 0.89,
-          "addresses_short_term_risk": false
-        },
-        {
-          "route": "Muharemović → Hall",
-          "out_id": 334,
-          "in_id": 449,
-          "uplift": 0.77,
-          "addresses_short_term_risk": false
-        }
-      ],
-      "hit": 0,
-      "out_id": 539,
-      "in_id": 586
+      "action": "ROLL"
     },
     "adaptive_path_first_action": {
       "gw": 18,
       "action": "TRANSFER",
-      "route": "O'Nien → Mendy + Muharemović → Hall",
+      "route": "Ødegaard → Manzambi + O'Nien → Hall",
       "transfer_count": 2,
       "transfers": [
         {
-          "route": "O'Nien → Mendy",
-          "out_id": 539,
-          "in_id": 586,
-          "uplift": 0.89,
+          "route": "Ødegaard → Manzambi",
+          "out_id": 15,
+          "in_id": 53,
+          "uplift": 0.36,
           "addresses_short_term_risk": false
         },
         {
-          "route": "Muharemović → Hall",
-          "out_id": 334,
+          "route": "O'Nien → Hall",
+          "out_id": 539,
           "in_id": 449,
-          "uplift": 0.77,
+          "uplift": 0.99,
           "addresses_short_term_risk": false
         }
       ],
       "hit": 0,
-      "out_id": 539,
-      "in_id": 586
+      "out_id": 15,
+      "in_id": 53
     },
     "note": "Forward paths are planning evidence, not instructions to pre-commit future transfers. Re-optimise after each deadline and new information."
   },
@@ -137,7 +116,7 @@
       "key": "roll",
       "label": "Roll to build the bank",
       "available": true,
-      "recommended_path": false,
+      "recommended_path": true,
       "adaptive_support": false,
       "first_action": {
         "gw": 18,
@@ -146,33 +125,33 @@
       "later_action": {
         "gw": 19,
         "action": "TRANSFER",
-        "route": "Ødegaard → Dewsbury-Hall",
+        "route": "Ødegaard → Manzambi",
         "transfer_count": 1,
         "transfers": [
           {
-            "route": "Ødegaard → Dewsbury-Hall",
+            "route": "Ødegaard → Manzambi",
             "out_id": 15,
-            "in_id": 236,
-            "uplift": 0.29,
+            "in_id": 53,
+            "uplift": 0.36,
             "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
         "out_id": 15,
-        "in_id": 236
+        "in_id": 53
       },
       "transfer_count_now": 0,
       "free_transfers_before": 4,
       "free_transfers_after_deadline": 5,
       "hit_cost": 0,
-      "expected_points": 270.92,
-      "next_gw_expected_points": 66.01,
-      "next_two_gw_expected_points": 134.35,
-      "p10_points": 230.5,
-      "p90_points": 313.2,
+      "expected_points": 273.78,
+      "next_gw_expected_points": 66.19,
+      "next_two_gw_expected_points": 134.96,
+      "p10_points": 235.49,
+      "p90_points": 315.89,
       "edge_vs_roll": 0.0,
-      "ending_bank": 3.8,
-      "ending_free_transfers": 5,
+      "ending_bank": 3.2,
+      "ending_free_transfers": 4,
       "actions": [
         {
           "gw": 18,
@@ -181,56 +160,63 @@
         {
           "gw": 19,
           "action": "TRANSFER",
-          "route": "Ødegaard → Dewsbury-Hall",
+          "route": "Ødegaard → Manzambi",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Ødegaard → Dewsbury-Hall",
+              "route": "Ødegaard → Manzambi",
               "out_id": 15,
-              "in_id": 236,
-              "uplift": 0.29,
+              "in_id": 53,
+              "uplift": 0.36,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 15,
-          "in_id": 236
+          "in_id": 53
         },
         {
           "gw": 20,
           "action": "TRANSFER",
-          "route": "Muharemović → Hall",
+          "route": "Rudoni → Maddison",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Muharemović → Hall",
-              "out_id": 334,
-              "in_id": 449,
-              "uplift": 0.6,
+              "route": "Rudoni → Maddison",
+              "out_id": 183,
+              "in_id": 515,
+              "uplift": 0.26,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 334,
-          "in_id": 449
+          "out_id": 183,
+          "in_id": 515
         },
         {
           "gw": 21,
           "action": "TRANSFER",
-          "route": "Gabriel → Silva",
-          "transfer_count": 1,
+          "route": "Gabriel → Hall + Vuskovic → Silva",
+          "transfer_count": 2,
           "transfers": [
             {
-              "route": "Gabriel → Silva",
+              "route": "Gabriel → Hall",
               "out_id": 4,
+              "in_id": 449,
+              "uplift": 0.51,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Vuskovic → Silva",
+              "out_id": 504,
               "in_id": 566,
-              "uplift": 0.46,
+              "uplift": 0.37,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 4,
-          "in_id": 566
+          "in_id": 449
         }
       ]
     },
@@ -243,69 +229,76 @@
       "first_action": {
         "gw": 18,
         "action": "TRANSFER",
-        "route": "O'Nien → Mendy",
+        "route": "Ødegaard → Rice",
         "transfer_count": 1,
         "transfers": [
           {
-            "route": "O'Nien → Mendy",
-            "out_id": 539,
-            "in_id": 586,
-            "uplift": 0.89,
-            "addresses_short_term_risk": false
-          }
-        ],
-        "hit": 0,
-        "out_id": 539,
-        "in_id": 586
-      },
-      "later_action": {
-        "gw": 20,
-        "action": "TRANSFER",
-        "route": "Ødegaard → Neto",
-        "transfer_count": 1,
-        "transfers": [
-          {
-            "route": "Ødegaard → Neto",
+            "route": "Ødegaard → Rice",
             "out_id": 15,
-            "in_id": 156,
-            "uplift": 0.63,
+            "in_id": 13,
+            "uplift": 0.42,
             "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
         "out_id": 15,
-        "in_id": 156
+        "in_id": 13
+      },
+      "later_action": {
+        "gw": 20,
+        "action": "TRANSFER",
+        "route": "Rice → Manzambi + O'Nien → Hall",
+        "transfer_count": 2,
+        "transfers": [
+          {
+            "route": "Rice → Manzambi",
+            "out_id": 13,
+            "in_id": 53,
+            "uplift": 0.35,
+            "addresses_short_term_risk": false
+          },
+          {
+            "route": "O'Nien → Hall",
+            "out_id": 539,
+            "in_id": 449,
+            "uplift": 0.72,
+            "addresses_short_term_risk": false
+          }
+        ],
+        "hit": 0,
+        "out_id": 13,
+        "in_id": 53
       },
       "transfer_count_now": 1,
       "free_transfers_before": 4,
       "free_transfers_after_deadline": 4,
       "hit_cost": 0,
-      "expected_points": 271.5,
-      "next_gw_expected_points": 66.39,
-      "next_two_gw_expected_points": 134.86,
-      "p10_points": 233.21,
-      "p90_points": 313.66,
-      "edge_vs_roll": 0.58,
-      "ending_bank": 2.4,
-      "ending_free_transfers": 4,
+      "expected_points": 273.5,
+      "next_gw_expected_points": 66.26,
+      "next_two_gw_expected_points": 135.37,
+      "p10_points": 234.9,
+      "p90_points": 316.04,
+      "edge_vs_roll": -0.28,
+      "ending_bank": 0.0,
+      "ending_free_transfers": 5,
       "actions": [
         {
           "gw": 18,
           "action": "TRANSFER",
-          "route": "O'Nien → Mendy",
+          "route": "Ødegaard → Rice",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "O'Nien → Mendy",
-              "out_id": 539,
-              "in_id": 586,
-              "uplift": 0.89,
+              "route": "Ødegaard → Rice",
+              "out_id": 15,
+              "in_id": 13,
+              "uplift": 0.42,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 539,
-          "in_id": 586
+          "out_id": 15,
+          "in_id": 13
         },
         {
           "gw": 19,
@@ -314,25 +307,234 @@
         {
           "gw": 20,
           "action": "TRANSFER",
-          "route": "Ødegaard → Neto",
-          "transfer_count": 1,
+          "route": "Rice → Manzambi + O'Nien → Hall",
+          "transfer_count": 2,
           "transfers": [
             {
-              "route": "Ødegaard → Neto",
+              "route": "Rice → Manzambi",
+              "out_id": 13,
+              "in_id": 53,
+              "uplift": 0.35,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "O'Nien → Hall",
+              "out_id": 539,
+              "in_id": 449,
+              "uplift": 0.72,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 13,
+          "in_id": 53
+        },
+        {
+          "gw": 21,
+          "action": "ROLL"
+        }
+      ]
+    },
+    {
+      "key": "multiple_now",
+      "label": "Use multiple free transfers now",
+      "available": true,
+      "recommended_path": false,
+      "adaptive_support": false,
+      "first_action": {
+        "gw": 18,
+        "action": "TRANSFER",
+        "route": "Ødegaard → Manzambi + O'Nien → Hall",
+        "transfer_count": 2,
+        "transfers": [
+          {
+            "route": "Ødegaard → Manzambi",
+            "out_id": 15,
+            "in_id": 53,
+            "uplift": 0.36,
+            "addresses_short_term_risk": false
+          },
+          {
+            "route": "O'Nien → Hall",
+            "out_id": 539,
+            "in_id": 449,
+            "uplift": 0.99,
+            "addresses_short_term_risk": false
+          }
+        ],
+        "hit": 0,
+        "out_id": 15,
+        "in_id": 53
+      },
+      "later_action": {
+        "gw": 21,
+        "action": "TRANSFER",
+        "route": "Vuskovic → Silva",
+        "transfer_count": 1,
+        "transfers": [
+          {
+            "route": "Vuskovic → Silva",
+            "out_id": 504,
+            "in_id": 566,
+            "uplift": 0.37,
+            "addresses_short_term_risk": false
+          }
+        ],
+        "hit": 0,
+        "out_id": 504,
+        "in_id": 566
+      },
+      "transfer_count_now": 2,
+      "free_transfers_before": 4,
+      "free_transfers_after_deadline": 3,
+      "hit_cost": 0,
+      "expected_points": 273.58,
+      "next_gw_expected_points": 66.78,
+      "next_two_gw_expected_points": 135.22,
+      "p10_points": 234.14,
+      "p90_points": 314.53,
+      "edge_vs_roll": -0.2,
+      "ending_bank": 0.1,
+      "ending_free_transfers": 5,
+      "actions": [
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Ødegaard → Manzambi + O'Nien → Hall",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Ødegaard → Manzambi",
               "out_id": 15,
-              "in_id": 156,
-              "uplift": 0.63,
+              "in_id": 53,
+              "uplift": 0.36,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "O'Nien → Hall",
+              "out_id": 539,
+              "in_id": 449,
+              "uplift": 0.99,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 15,
-          "in_id": 156
+          "in_id": 53
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "ROLL"
         },
         {
           "gw": 21,
           "action": "TRANSFER",
-          "route": "Gabriel → Hall + Mendy → Silva",
+          "route": "Vuskovic → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Vuskovic → Silva",
+              "out_id": 504,
+              "in_id": 566,
+              "uplift": 0.37,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 504,
+          "in_id": 566
+        }
+      ]
+    },
+    {
+      "key": "staged",
+      "label": "Wait, then transfer later",
+      "available": true,
+      "recommended_path": true,
+      "adaptive_support": false,
+      "first_action": {
+        "gw": 18,
+        "action": "ROLL"
+      },
+      "later_action": {
+        "gw": 19,
+        "action": "TRANSFER",
+        "route": "Ødegaard → Manzambi",
+        "transfer_count": 1,
+        "transfers": [
+          {
+            "route": "Ødegaard → Manzambi",
+            "out_id": 15,
+            "in_id": 53,
+            "uplift": 0.36,
+            "addresses_short_term_risk": false
+          }
+        ],
+        "hit": 0,
+        "out_id": 15,
+        "in_id": 53
+      },
+      "transfer_count_now": 0,
+      "free_transfers_before": 4,
+      "free_transfers_after_deadline": 5,
+      "hit_cost": 0,
+      "expected_points": 273.78,
+      "next_gw_expected_points": 66.19,
+      "next_two_gw_expected_points": 134.96,
+      "p10_points": 235.49,
+      "p90_points": 315.89,
+      "edge_vs_roll": 0.0,
+      "ending_bank": 3.2,
+      "ending_free_transfers": 4,
+      "actions": [
+        {
+          "gw": 18,
+          "action": "ROLL"
+        },
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Ødegaard → Manzambi",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Ødegaard → Manzambi",
+              "out_id": 15,
+              "in_id": 53,
+              "uplift": 0.36,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 15,
+          "in_id": 53
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Rudoni → Maddison",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Rudoni → Maddison",
+              "out_id": 183,
+              "in_id": 515,
+              "uplift": 0.26,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 183,
+          "in_id": 515
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Gabriel → Hall + Vuskovic → Silva",
           "transfer_count": 2,
           "transfers": [
             {
@@ -343,253 +545,23 @@
               "addresses_short_term_risk": false
             },
             {
-              "route": "Mendy → Silva",
-              "out_id": 586,
+              "route": "Vuskovic → Silva",
+              "out_id": 504,
               "in_id": 566,
-              "uplift": 0.56,
+              "uplift": 0.37,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 4,
           "in_id": 449
-        }
-      ]
-    },
-    {
-      "key": "multiple_now",
-      "label": "Use multiple free transfers now",
-      "available": true,
-      "recommended_path": true,
-      "adaptive_support": false,
-      "first_action": {
-        "gw": 18,
-        "action": "TRANSFER",
-        "route": "O'Nien → Mendy + Muharemović → Hall",
-        "transfer_count": 2,
-        "transfers": [
-          {
-            "route": "O'Nien → Mendy",
-            "out_id": 539,
-            "in_id": 586,
-            "uplift": 0.89,
-            "addresses_short_term_risk": false
-          },
-          {
-            "route": "Muharemović → Hall",
-            "out_id": 334,
-            "in_id": 449,
-            "uplift": 0.77,
-            "addresses_short_term_risk": false
-          }
-        ],
-        "hit": 0,
-        "out_id": 539,
-        "in_id": 586
-      },
-      "later_action": {
-        "gw": 20,
-        "action": "TRANSFER",
-        "route": "Ødegaard → Neto",
-        "transfer_count": 1,
-        "transfers": [
-          {
-            "route": "Ødegaard → Neto",
-            "out_id": 15,
-            "in_id": 156,
-            "uplift": 0.63,
-            "addresses_short_term_risk": false
-          }
-        ],
-        "hit": 0,
-        "out_id": 15,
-        "in_id": 156
-      },
-      "transfer_count_now": 2,
-      "free_transfers_before": 4,
-      "free_transfers_after_deadline": 3,
-      "hit_cost": 0,
-      "expected_points": 271.95,
-      "next_gw_expected_points": 66.87,
-      "next_two_gw_expected_points": 135.03,
-      "p10_points": 232.78,
-      "p90_points": 312.04,
-      "edge_vs_roll": 1.03,
-      "ending_bank": 3.7,
-      "ending_free_transfers": 4,
-      "actions": [
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "O'Nien → Mendy + Muharemović → Hall",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "O'Nien → Mendy",
-              "out_id": 539,
-              "in_id": 586,
-              "uplift": 0.89,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Muharemović → Hall",
-              "out_id": 334,
-              "in_id": 449,
-              "uplift": 0.77,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 539,
-          "in_id": 586
-        },
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Ødegaard → Neto",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Ødegaard → Neto",
-              "out_id": 15,
-              "in_id": 156,
-              "uplift": 0.63,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 15,
-          "in_id": 156
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Gabriel → Silva",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Silva",
-              "out_id": 4,
-              "in_id": 566,
-              "uplift": 0.46,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 566
-        }
-      ]
-    },
-    {
-      "key": "staged",
-      "label": "Wait, then transfer later",
-      "available": true,
-      "recommended_path": false,
-      "adaptive_support": false,
-      "first_action": {
-        "gw": 18,
-        "action": "ROLL"
-      },
-      "later_action": {
-        "gw": 19,
-        "action": "TRANSFER",
-        "route": "Ødegaard → Dewsbury-Hall",
-        "transfer_count": 1,
-        "transfers": [
-          {
-            "route": "Ødegaard → Dewsbury-Hall",
-            "out_id": 15,
-            "in_id": 236,
-            "uplift": 0.29,
-            "addresses_short_term_risk": false
-          }
-        ],
-        "hit": 0,
-        "out_id": 15,
-        "in_id": 236
-      },
-      "transfer_count_now": 0,
-      "free_transfers_before": 4,
-      "free_transfers_after_deadline": 5,
-      "hit_cost": 0,
-      "expected_points": 270.92,
-      "next_gw_expected_points": 66.01,
-      "next_two_gw_expected_points": 134.35,
-      "p10_points": 230.5,
-      "p90_points": 313.2,
-      "edge_vs_roll": 0.0,
-      "ending_bank": 3.8,
-      "ending_free_transfers": 5,
-      "actions": [
-        {
-          "gw": 18,
-          "action": "ROLL"
-        },
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "Ødegaard → Dewsbury-Hall",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Ødegaard → Dewsbury-Hall",
-              "out_id": 15,
-              "in_id": 236,
-              "uplift": 0.29,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 15,
-          "in_id": 236
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Muharemović → Hall",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Muharemović → Hall",
-              "out_id": 334,
-              "in_id": 449,
-              "uplift": 0.6,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 334,
-          "in_id": 449
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Gabriel → Silva",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Silva",
-              "out_id": 4,
-              "in_id": 566,
-              "uplift": 0.46,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 566
         }
       ]
     }
   ],
   "team_news_review": {
     "status": "SUCCESS",
-    "generated_at_utc": "2026-12-26T13:22:30.842932+00:00",
+    "generated_at_utc": "2026-12-26T18:15:33.319389+00:00",
     "next_gw": 18,
     "risks": [
       {
@@ -610,7 +582,7 @@
     "execution_ready": false,
     "method_note": "Official FPL availability plus dated, sourced analyst minutes scenarios. Caps are assumptions, not injury probabilities. Minimum of official availability and scenario cap avoids double counting. Missing review is not evidence of fitness.",
     "news_feed_healthy": true,
-    "news_checked_at_utc": "2026-12-26T13:22:28.294272+00:00",
+    "news_checked_at_utc": "2026-12-26T18:15:30.379775+00:00",
     "news_players_checked": 21,
     "news_query_failures": 0,
     "first_step_sensitivity": {
@@ -622,26 +594,26 @@
             {
               "option": "roll",
               "route": "Roll",
-              "next_gw": 66.01,
-              "next_two_gw": 134.44
+              "next_gw": 66.19,
+              "next_two_gw": 135.08
             },
             {
               "option": "one_now",
-              "route": "O'Nien → Mendy",
-              "next_gw": 66.39,
-              "next_two_gw": 134.86
+              "route": "Ødegaard → Rice",
+              "next_gw": 66.26,
+              "next_two_gw": 135.37
             },
             {
               "option": "multiple_now",
-              "route": "O'Nien → Mendy + Muharemović → Hall",
-              "next_gw": 66.87,
-              "next_two_gw": 135.03
+              "route": "Ødegaard → Manzambi + O'Nien → Hall",
+              "next_gw": 66.78,
+              "next_two_gw": 135.22
             },
             {
               "option": "staged",
               "route": "Roll",
-              "next_gw": 66.01,
-              "next_two_gw": 134.44
+              "next_gw": 66.19,
+              "next_two_gw": 135.08
             }
           ]
         },
@@ -651,26 +623,26 @@
             {
               "option": "roll",
               "route": "Roll",
-              "next_gw": 66.01,
-              "next_two_gw": 134.44
+              "next_gw": 66.19,
+              "next_two_gw": 135.08
             },
             {
               "option": "one_now",
-              "route": "O'Nien → Mendy",
-              "next_gw": 66.39,
-              "next_two_gw": 134.86
+              "route": "Ødegaard → Rice",
+              "next_gw": 66.26,
+              "next_two_gw": 135.37
             },
             {
               "option": "multiple_now",
-              "route": "O'Nien → Mendy + Muharemović → Hall",
-              "next_gw": 66.87,
-              "next_two_gw": 135.03
+              "route": "Ødegaard → Manzambi + O'Nien → Hall",
+              "next_gw": 66.78,
+              "next_two_gw": 135.22
             },
             {
               "option": "staged",
               "route": "Roll",
-              "next_gw": 66.01,
-              "next_two_gw": 134.44
+              "next_gw": 66.19,
+              "next_two_gw": 135.08
             }
           ]
         },
@@ -680,26 +652,26 @@
             {
               "option": "roll",
               "route": "Roll",
-              "next_gw": 66.01,
-              "next_two_gw": 134.44
+              "next_gw": 66.19,
+              "next_two_gw": 135.08
             },
             {
               "option": "one_now",
-              "route": "O'Nien → Mendy",
-              "next_gw": 66.39,
-              "next_two_gw": 134.86
+              "route": "Ødegaard → Rice",
+              "next_gw": 66.26,
+              "next_two_gw": 135.37
             },
             {
               "option": "multiple_now",
-              "route": "O'Nien → Mendy + Muharemović → Hall",
-              "next_gw": 66.87,
-              "next_two_gw": 135.03
+              "route": "Ødegaard → Manzambi + O'Nien → Hall",
+              "next_gw": 66.78,
+              "next_two_gw": 135.22
             },
             {
               "option": "staged",
               "route": "Roll",
-              "next_gw": 66.01,
-              "next_two_gw": 134.44
+              "next_gw": 66.19,
+              "next_two_gw": 135.08
             }
           ]
         }
@@ -710,9 +682,9 @@
     "action": "CONSIDER",
     "review": {
       "chip": "Bench Boost",
-      "points": 414.3,
-      "bank": 0.6,
-      "after": 4,
+      "points": 414.66,
+      "bank": 0.8,
+      "after": 5,
       "trials": 3000,
       "through": 23,
       "expiry": 19,
@@ -725,15 +697,9 @@
         {
           "gw": 18,
           "chip": "Bench Boost"
-        },
-        {
-          "gw": 19,
-          "chip": "Free Hit"
         }
       ],
-      "moves": [
-        "O'Nien → Mendy"
-      ],
+      "moves": [],
       "squad": [
         {
           "id": 4,
@@ -827,30 +793,30 @@
           "price": 5.6
         },
         {
+          "id": 539,
+          "name": "O'Nien",
+          "club": "Sunderland",
+          "new": false,
+          "price": 3.9
+        },
+        {
           "id": 572,
           "name": "Tzolakis",
           "club": "Hull City",
           "new": false,
           "price": 4.7
-        },
-        {
-          "id": 586,
-          "name": "Mendy",
-          "club": "Hull City",
-          "new": true,
-          "price": 4.1
         }
       ],
       "watch": [
         "Rudoni"
       ],
       "roll": {
-        "points": 411.5,
-        "edge": 2.8,
-        "better": 1689,
+        "points": 413.77,
+        "edge": 0.89,
+        "better": 1634,
         "tied": 0,
-        "low": -22.68121097486977,
-        "high": 28.518128959490298,
+        "low": -10.34186334486526,
+        "high": 12.657507412729558,
         "moves": [],
         "schedule": [
           {
@@ -860,15 +826,13 @@
         ]
       },
       "defer": {
-        "points": 413.47,
-        "edge": 0.83,
-        "better": 1615,
+        "points": 413.77,
+        "edge": 0.89,
+        "better": 1634,
         "tied": 0,
-        "low": -16.064998961968627,
-        "high": 17.58684264399568,
-        "moves": [
-          "O'Nien → Mendy"
-        ],
+        "low": -10.34186334486526,
+        "high": 12.657507412729558,
+        "moves": [],
         "schedule": [
           {
             "gw": 19,
@@ -877,88 +841,88 @@
         ]
       },
       "gw": 18,
-      "source_utc": "2026-12-26T13:22:14.585782+00:00"
+      "source_utc": "2026-12-26T18:15:20.182330+00:00"
     },
-    "reason": "Review Bench Boost for GW18 before making ordinary transfers. The full sequence projects +2.8 points versus banking through GW23. Verify prices, availability and the deadline in FPL before activating.",
+    "reason": "Review Bench Boost for GW18 before making ordinary transfers. The full sequence projects +0.9 points versus banking through GW23. Verify prices, availability and the deadline in FPL before activating.",
     "best_visible_triple_captain": {},
     "best_visible_bench_boost": {
       "actions": [
         {
           "gw": 18,
-          "action": "TRANSFER",
-          "route": "O'Nien → Mendy + Muharemović → Hall",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "O'Nien → Mendy",
-              "out_id": 539,
-              "in_id": 586,
-              "uplift": 0.89,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Muharemović → Hall",
-              "out_id": 334,
-              "in_id": 449,
-              "uplift": 0.77,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 539,
-          "in_id": 586
-        },
-        {
-          "gw": 19,
           "action": "ROLL"
         },
         {
-          "gw": 20,
+          "gw": 19,
           "action": "TRANSFER",
-          "route": "Ødegaard → Neto",
+          "route": "Ødegaard → Manzambi",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Ødegaard → Neto",
+              "route": "Ødegaard → Manzambi",
               "out_id": 15,
-              "in_id": 156,
-              "uplift": 0.63,
+              "in_id": 53,
+              "uplift": 0.36,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 15,
-          "in_id": 156
+          "in_id": 53
         },
         {
-          "gw": 21,
+          "gw": 20,
           "action": "TRANSFER",
-          "route": "Vuskovic → Silva",
+          "route": "Rudoni → Maddison",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Vuskovic → Silva",
-              "out_id": 504,
-              "in_id": 566,
-              "uplift": 0.56,
+              "route": "Rudoni → Maddison",
+              "out_id": 183,
+              "in_id": 515,
+              "uplift": 0.26,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 504,
-          "in_id": 566
+          "out_id": 183,
+          "in_id": 515
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Gabriel → Hall + Vuskovic → Silva",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Gabriel → Hall",
+              "out_id": 4,
+              "in_id": 449,
+              "uplift": 0.51,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Vuskovic → Silva",
+              "out_id": 504,
+              "in_id": 566,
+              "uplift": 0.37,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 449
         }
       ],
       "chip": "Bench Boost",
-      "chip_gw": 18,
-      "expected_points": 285.59,
-      "chip_incremental_expected_points": 18.04,
-      "p10_points": 244.59,
-      "p90_points": 326.45,
-      "expected_rank_after_path": 1.31,
+      "chip_gw": 21,
+      "expected_points": 285.09,
+      "chip_incremental_expected_points": 18.19,
+      "p10_points": 244.98,
+      "p90_points": 328.13,
+      "expected_rank_after_path": 1.47,
       "prob_finish_ahead_each_rival": [
-        0.806,
-        0.888,
+        0.677,
+        0.855,
         1.0,
         1.0,
         1.0,
@@ -966,7 +930,7 @@
         1.0,
         1.0
       ],
-      "utility_score": 284.14
+      "utility_score": 282.931
     },
     "portfolio_pressure": "critical",
     "latest_safe_start_gw": 18
