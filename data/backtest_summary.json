@@ -1,7 +1,7 @@
 {
   "status": "SUCCESS",
   "version": 2,
-  "generated_at_utc": "2026-12-26T08:31:09.620557+00:00",
+  "generated_at_utc": "2026-12-26T13:23:45.527833+00:00",
   "finalized_gameweeks": [
     1,
     2,
@@ -17,17 +17,18 @@
     12,
     13,
     14,
-    15
+    15,
+    16
   ],
-  "evaluable_gameweeks": 13,
+  "evaluable_gameweeks": 14,
   "summary": {
-    "captain_evaluable_gameweeks": 13,
-    "transfer_evaluable_gameweeks": 13,
-    "captain_best_shortlist_rate_pct": 7.7,
-    "average_captain_regret_points": 5.77,
-    "average_captain_forecast_error": -1.74,
-    "transfer_decision_best_rate_pct": 40.0,
-    "average_transfer_decision_regret_points": 3.3,
+    "captain_evaluable_gameweeks": 14,
+    "transfer_evaluable_gameweeks": 14,
+    "captain_best_shortlist_rate_pct": 14.3,
+    "average_captain_regret_points": 5.36,
+    "average_captain_forecast_error": -1.13,
+    "transfer_decision_best_rate_pct": 36.4,
+    "average_transfer_decision_regret_points": 3.73,
     "message": "Early backtest only. Treat these results as descriptive until several completed Gameweeks accumulate."
   },
   "rows": [
@@ -1651,6 +1652,131 @@
             "expected_points_6gw": 356.21,
             "expected_rank_after_horizon": 2.16,
             "incoming_starts": true
+          }
+        ],
+        "method_note": "Uses the XI/captain frozen in the simulation at decision time and scores those exact lineups against archived all-player outcomes. No hindsight lineup optimisation is allowed."
+      }
+    },
+    {
+      "decision_archive_gw": 15,
+      "evaluated_gw": 16,
+      "captaincy": {
+        "captain": "Haaland",
+        "captain_player_id": 411,
+        "captain_forecast_points": 6.29,
+        "captain_actual_points": 13.0,
+        "captain_forecast_error": 6.71,
+        "best_shortlisted_player": "Haaland",
+        "best_shortlisted_actual_points": 13.0,
+        "captain_regret_points": 0.0,
+        "captain_was_best_shortlisted": true,
+        "shortlist": [
+          {
+            "player_id": 411,
+            "player": "Haaland",
+            "forecast_points": 6.29,
+            "actual_points": 13.0,
+            "forecast_error": 6.71
+          },
+          {
+            "player_id": 124,
+            "player": "Groß",
+            "forecast_points": 6.3,
+            "actual_points": 8.0,
+            "forecast_error": 1.7
+          },
+          {
+            "player_id": 79,
+            "player": "Evanilson",
+            "forecast_points": 5.5,
+            "actual_points": 2.0,
+            "forecast_error": -3.5
+          },
+          {
+            "player_id": 4,
+            "player": "Gabriel",
+            "forecast_points": 5.79,
+            "actual_points": 3.0,
+            "forecast_error": -2.79
+          },
+          {
+            "player_id": 366,
+            "player": "Wirtz",
+            "forecast_points": 5.33,
+            "actual_points": 6.0,
+            "forecast_error": 0.67
+          }
+        ],
+        "tc_review_status": "WATCH",
+        "tc_candidate": "Groß",
+        "tc_candidate_actual_points": 8.0,
+        "hypothetical_extra_tc_points": 8.0
+      },
+      "transfer_decision": {
+        "authoritative_action": "HOLD",
+        "chosen_label": "HOLD",
+        "hold_realized_score": 73.0,
+        "best_transfer_route": "Vuskovic → De Cuyper",
+        "best_transfer_realized_score": 81.0,
+        "best_transfer_delta_vs_hold": 8.0,
+        "chosen_realized_score": 73.0,
+        "decision_regret_points": 8.0,
+        "decision_was_best_available": false,
+        "routes": [
+          {
+            "route": "Vuskovic → De Cuyper",
+            "out_player_id": 504,
+            "in_player_id": 115,
+            "hit_cost": 0.0,
+            "realized_gw_score": 81.0,
+            "realized_delta_vs_hold": 8.0,
+            "expected_points_6gw": 392.89,
+            "expected_rank_after_horizon": 1.57,
+            "incoming_starts": true
+          },
+          {
+            "route": "Ødegaard → O.Dango",
+            "out_player_id": 15,
+            "in_player_id": 95,
+            "hit_cost": 0.0,
+            "realized_gw_score": 73.0,
+            "realized_delta_vs_hold": 0.0,
+            "expected_points_6gw": 395.57,
+            "expected_rank_after_horizon": 1.54,
+            "incoming_starts": false
+          },
+          {
+            "route": "Evanilson → Calvert-Lewin",
+            "out_player_id": 79,
+            "in_player_id": 346,
+            "hit_cost": 0.0,
+            "realized_gw_score": 73.0,
+            "realized_delta_vs_hold": 0.0,
+            "expected_points_6gw": 395.29,
+            "expected_rank_after_horizon": 1.53,
+            "incoming_starts": false
+          },
+          {
+            "route": "Gabriel → Ajayi",
+            "out_player_id": 4,
+            "in_player_id": 279,
+            "hit_cost": 0.0,
+            "realized_gw_score": 72.0,
+            "realized_delta_vs_hold": -1.0,
+            "expected_points_6gw": 391.93,
+            "expected_rank_after_horizon": 1.59,
+            "incoming_starts": false
+          },
+          {
+            "route": "Muharemović → Ajayi",
+            "out_player_id": 334,
+            "in_player_id": 279,
+            "hit_cost": 0.0,
+            "realized_gw_score": 69.0,
+            "realized_delta_vs_hold": -4.0,
+            "expected_points_6gw": 393.39,
+            "expected_rank_after_horizon": 1.59,
+            "incoming_starts": false
           }
         ],
         "method_note": "Uses the XI/captain frozen in the simulation at decision time and scores those exact lineups against archived all-player outcomes. No hindsight lineup optimisation is allowed."
