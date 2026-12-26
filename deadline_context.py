@@ -1,5 +1,7 @@
 import json
 import urllib.request
+import urllib.error
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -9,8 +11,16 @@ LATEST = Path('data/latest.json')
 
 def get_json(url):
     req = urllib.request.Request(url, headers={'User-Agent': 'fpl-deadline-context/1.0'})
-    with urllib.request.urlopen(req, timeout=30) as response:
-        return json.load(response)
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as response:
+                return json.load(response)
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as error:
+            if isinstance(error, urllib.error.HTTPError) and error.code < 500 and error.code != 429:
+                raise
+            if attempt == 4:
+                raise
+            time.sleep(2 ** attempt)
 
 
 def parse_utc(value):

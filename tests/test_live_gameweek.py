@@ -1,10 +1,16 @@
 import unittest
 from datetime import datetime, timedelta, timezone
 
-from live_gameweek import apply_projected_autosubs, build_snapshot, phase_for, refresh_decision, score_finalisation_utc
+from live_gameweek import deadline_wait, apply_projected_autosubs, build_snapshot, phase_for, refresh_decision, score_finalisation_utc
 
 
 class LiveGameweekTests(unittest.TestCase):
+    def test_deadline_wait_window(self):
+        now = datetime(2026, 12, 26, 11, tzinfo=timezone.utc)
+        for seconds, expected in [(-1, 0), (0, 0), (20, 25), (1800, 1805), (1801, 0)]:
+            event = {"deadline_time": (now + timedelta(seconds=seconds)).isoformat()}
+            self.assertEqual(deadline_wait(event, now), expected)
+
     def setUp(self):
         self.now = datetime(2026, 9, 5, 15, 0, tzinfo=timezone.utc)
         self.event = {"id": 3, "deadline_time": "2026-09-05T13:00:00Z"}
@@ -37,6 +43,8 @@ class LiveGameweekTests(unittest.TestCase):
         self.assertEqual(phase_for(datetime(2026, 9, 5, 13, tzinfo=timezone.utc), self.fixtures, before), "PRE_DEADLINE")
 
     def test_scores_include_multiplier_and_hit(self):
+        # The official total includes the four-point hit before live points.
+        self.standings[0]["total"] = 100 - 4
         data = self.snapshot()
         me = data["me"]
         self.assertEqual(me["raw_gw_points"], 10)

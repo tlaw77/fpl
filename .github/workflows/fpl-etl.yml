@@ -3,7 +3,7 @@ name: FPL ETL
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "4-59/5 * * * *"
   push:
     paths:
       - "fpl_etl.py"
@@ -52,15 +52,42 @@ on:
       - "archive_week.py"
       - ".github/workflows/fpl-etl.yml"
 
-concurrency:
-  group: fpl-etl-${{ github.ref }}
-  cancel-in-progress: true
 
 permissions:
   contents: write
 
 jobs:
+  cadence:
+    runs-on: ubuntu-latest
+    outputs:
+      refresh: ${{ steps.check.outputs.refresh }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: check
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          due = True
+          if os.environ['GITHUB_EVENT_NAME'] == 'schedule':
+              try:
+                  data = json.loads(Path('data/latest.json').read_text())
+                  now = datetime.now(timezone.utc)
+                  deadline = datetime.fromisoformat(data['next_deadline_utc'].replace('Z', '+00:00'))
+                  updated = datetime.fromisoformat(data['generated_at_utc'].replace('Z', '+00:00'))
+                  # Retry every slot until the published event rolls forward.
+                  due = now >= deadline or (now - updated).total_seconds() >= 1500
+              except (OSError, KeyError, ValueError, TypeError):
+                  pass
+          print(f'refresh={str(due).lower()}')
+          PY
   run-etl:
+    needs: cadence
+    if: needs.cadence.outputs.refresh == 'true'
+    concurrency:
+      group: fpl-etl-${{ github.ref }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

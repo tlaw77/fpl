@@ -20,14 +20,14 @@ OUTPUT = Path("data/live_gameweek.json")
 
 def get_json(url: str):
     request = urllib.request.Request(url, headers={"User-Agent": "fpl-live-command-centre/1.0"})
-    for attempt in range(3):
+    for attempt in range(6):
         try:
             with urllib.request.urlopen(request, timeout=30) as response:
                 return json.load(response)
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as error:
             if isinstance(error, urllib.error.HTTPError) and error.code < 500 and error.code != 429:
                 raise
-            if attempt == 2:
+            if attempt == 5:
                 raise
             time.sleep(2 ** attempt)
 
@@ -435,10 +435,26 @@ def fetch_standings() -> tuple[str, list[dict]]:
         page += 1
 
 
+def deadline_wait(event, now):
+    """Keep a scheduled runner ready for the first post-lock refresh."""
+    deadline = parse_time(event.get("deadline_time"))
+    if not deadline:
+        return 0
+    seconds = (deadline - now).total_seconds()
+    return seconds + 5 if 0 < seconds <= 1800 else 0
+
+
 def main() -> None:
     now = datetime.now(timezone.utc)
     bootstrap = get_json(f"{BASE}/bootstrap-static/")
     event = monitored_event(bootstrap["events"], now)
+    if "--gate" in sys.argv:
+        delay = deadline_wait(event, now)
+        if delay:
+            time.sleep(delay)
+            now = datetime.now(timezone.utc)
+            bootstrap = get_json(f"{BASE}/bootstrap-static/")
+            event = monitored_event(bootstrap["events"], now)
     fixtures = [fixture for fixture in get_json(f"{BASE}/fixtures/?event={event['id']}") if int(fixture.get("event") or 0) == int(event["id"])]
     deadline = parse_time(event.get("deadline_time"))
     phase = phase_for(deadline, fixtures, now)
