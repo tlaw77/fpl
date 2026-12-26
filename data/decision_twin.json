@@ -1,9 +1,9 @@
 {
   "status": "SUCCESS",
   "version": 1,
-  "generated_at_utc": "2026-12-26T06:48:20.060097+00:00",
-  "current_gw": 16,
-  "next_gw": 17,
+  "generated_at_utc": "2026-12-26T13:49:43.780635+00:00",
+  "current_gw": 17,
+  "next_gw": 18,
   "progress": {
     "label": "Decision Twin v1",
     "completion_pct": 100,
@@ -12,20 +12,20 @@
     "state": "COMPLETE"
   },
   "decision_certificate": {
-    "certificate_id": "DT-7F5ABCF5B599",
+    "certificate_id": "DT-FF7CB5FFB132",
     "action": "HOLD",
     "headline": "Hold / roll",
     "confidence": 74,
     "objective": "Maximise mini-league winning potential while protecting downside and future flexibility.",
-    "six_gw_edge_over_hold": 1.2,
-    "probability_gain_league_place_pct": 82.6,
-    "strongest_alternative": "Roll / no transfer",
-    "alternative_expected_points_6gw": 391.85,
-    "rationale": "The leading transfer edge is 1.2 projected points over holding and does not yet clear the full evidence hurdle with sufficient agreement on that exact route. Holding moves the bank from 3/5 to 4/5; no free transfer expires. The fixture swing is broadly balanced rather than time-critical.",
+    "six_gw_edge_over_hold": 0.5,
+    "probability_gain_league_place_pct": 51.4,
+    "strongest_alternative": "Vuskovic → De Cuyper",
+    "alternative_expected_points_6gw": 398.9,
+    "rationale": "The leading transfer edge is 0.5 projected points over holding and does not yet clear the full evidence hurdle with sufficient agreement on that exact route. Holding moves the bank from 4/5 to 5/5; nothing expires this deadline, but the following hold would waste a transfer. The outgoing player has the easier immediate fixture; the move can wait unless other evidence changes.",
     "evidence": {
-      "newest_at_utc": "2026-12-26T01:42:53.806220+00:00",
-      "oldest_at_utc": "2026-12-26T01:41:05.877780+00:00",
-      "age_minutes": 305,
+      "newest_at_utc": "2026-12-26T13:23:45.527833+00:00",
+      "oldest_at_utc": "2026-12-26T13:22:14.585782+00:00",
+      "age_minutes": 26,
       "sources_available": 12
     }
   },
@@ -35,7 +35,7 @@
       "focus": "Magnitude and model agreement",
       "verdict": "SUPPORT",
       "confidence": 74,
-      "argument": "The authoritative route is Evanilson → Calvert-Lewin. Its 1.20-point edge is tested against a 2.00-point hurdle; model agreement is 1/2.",
+      "argument": "The authoritative route is Ødegaard → Manzambi. Its 0.50-point edge is tested against a 2.00-point hurdle; model agreement is 1/2.",
       "evidence": [
         "simulation",
         "path_simulation",
@@ -45,9 +45,9 @@
     {
       "agent": "Rival Strategist",
       "focus": "Mini-league consequence",
-      "verdict": "SUPPORT",
-      "confidence": 83,
-      "argument": "The simulated route has a 82.6% probability of gaining a league place against 8 modelled rivals; adaptive rivals prefer Ødegaard → Rice + Evanilson → Calvert-Lewin.",
+      "verdict": "WATCH",
+      "confidence": 51,
+      "argument": "The simulated route has a 51.4% probability of gaining a league place against 8 modelled rivals; adaptive rivals prefer O'Nien → Mendy + Muharemović → Hall.",
       "evidence": [
         "simulation",
         "adaptive_rival_simulation"
@@ -57,8 +57,8 @@
       "agent": "Evidence Scout",
       "focus": "News, role and availability",
       "verdict": "WATCH",
-      "confidence": 78,
-      "argument": "The evidence layer covers 181 public Scout/news items and 68 matched players. 1 current-squad players carry a press-conference signal.",
+      "confidence": 68,
+      "argument": "The evidence layer covers 131 public Scout/news items and 66 matched players. 1 current-squad players carry a press-conference signal.",
       "evidence": [
         "scout_consensus",
         "press_conference_watch"
@@ -69,7 +69,7 @@
       "focus": "Downside and fragility",
       "verdict": "WATCH",
       "confidence": 79,
-      "argument": "The simulated six-GW outcome range spans 97.3 points. Action persistence is 100% across 12 effective stability runs.",
+      "argument": "The simulated six-GW outcome range spans 97.4 points. Action persistence is 100% across 12 effective stability runs.",
       "evidence": [
         "simulation",
         "simulation_stability"
@@ -80,7 +80,7 @@
       "focus": "Portfolio option value",
       "verdict": "WATCH",
       "confidence": 72,
-      "argument": "Portfolio pressure is tight. Active watchlist: Bench Boost, Triple Captain.",
+      "argument": "Portfolio pressure is critical. Active watchlist: Bench Boost, Triple Captain.",
       "evidence": [
         "chip_activation_gate"
       ]
@@ -117,7 +117,7 @@
       },
       {
         "signal": "edge_over_hold",
-        "state": "1.20 points",
+        "state": "0.50 points",
         "review_when": "edge crosses the 2.00-point action hurdle",
         "priority": "high"
       },
@@ -129,13 +129,13 @@
       },
       {
         "signal": "market_flexibility",
-        "state": "4 relevant price watches",
+        "state": "0 relevant price watches",
         "review_when": "a preferred route becomes unaffordable or an owned player loses value",
         "priority": "medium"
       },
       {
         "signal": "captaincy_separation",
-        "state": "1.38 score edge",
+        "state": "0.58 score edge",
         "review_when": "captain leader changes or the top-two gap materially widens",
         "priority": "medium"
       }
@@ -143,30 +143,30 @@
     "notification_rule": "Notify only when action/headline changes or a high-priority breaker crosses its stated review condition."
   },
   "learning_contract": {
-    "target_gw": 17,
-    "decision_certificate_id": "DT-7F5ABCF5B599",
+    "target_gw": 18,
+    "decision_certificate_id": "DT-FF7CB5FFB132",
     "recommended_action": "HOLD",
-    "recommended_route": "Evanilson → Calvert-Lewin",
+    "recommended_route": "Ødegaard → Manzambi",
     "baseline_xi_ids": [
       109,
-      504,
-      4,
-      334,
       60,
+      4,
+      504,
+      334,
+      453,
       124,
       366,
-      453,
       15,
       411,
-      166
+      79
     ],
     "baseline_captain_id": 411,
     "alternative_routes": [
+      "Vuskovic → De Cuyper",
       "Roll / no transfer",
-      "Rudoni → Alysson",
-      "Vuskovic → De Cuyper"
+      "Rudoni → Alysson"
     ],
-    "evaluable_gameweeks": 13,
+    "evaluable_gameweeks": 14,
     "learning_stage": "adaptive",
     "tuning_allowed": true,
     "rule": "Score decision quality and calibration after the target GW; do not tune from isolated outcomes."
