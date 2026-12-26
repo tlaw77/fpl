@@ -31,6 +31,8 @@ def build(latest, pool, reviews, now=None):
     held_ids = {int(x['player_id']) for x in held}
     active, expired = {}, []
     for review in reviews.get('players', []):
+        if review.get('rotation_by_gw') and int(review.get('next_gw', 0)) < gw:
+            continue
         checked, until = stamp(review.get('checked_at_utc')), stamp(review.get('valid_until_utc'))
         valid = (checked and until and checked <= now < until and
                  (now - checked).total_seconds() <= 48 * 3600 and
@@ -100,6 +102,7 @@ def compare_first_steps(latest, pool, options):
             if not player.get('short_term_review'):
                 continue
             if scenario == 'both_cleared':
+                player.pop('short_term_review', None)
                 player['availability_by_gw'] = {}
                 player['availability'] = 1
                 player['adjusted_availability'] = player.get('schedule_modifier', 1)

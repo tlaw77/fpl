@@ -1,3 +1,4 @@
+import rotation_cover as cover
 import json
 import random
 import statistics
@@ -14,7 +15,7 @@ def model_lineup(squad, gw, exp):
     xi, _ = s.best_xi(squad, means)
     ids = [int(p.get('player_id') or 0) for p in xi]
     cap_id = cm.choose_captain(squad, ids, gw, exp.get(gw, {}))
-    return ids, cap_id
+    return cover.Lineup(squad, ids, cap_id, gw, exp)
 
 
 def run():
@@ -87,25 +88,24 @@ def run():
     route_gain_places = {c['key']: 0 for c in candidates}
     route_beat = {c['key']: [0] * len(rivals) for c in candidates}
 
+    tables = cover.profiles(universe, gws, exp)
     for _ in range(iterations):
         outcomes = {}
         for gw in gws:
-            outcomes[gw] = {pid: s.sample_points(rng, *params) for pid, params in exp[gw].items()}
+            outcomes[gw] = cover.draw(rng, tables[gw])
 
         rival_scores = []
         for idx, r in enumerate(rivals):
             total = r['total_points']
             for gw in gws:
-                xi, cap = rival_lineups[idx][gw]
-                total += sum(outcomes[gw].get(pid, 0) for pid in xi) + outcomes[gw].get(cap, 0)
+                total += rival_lineups[idx][gw].score(outcomes[gw])
             rival_scores.append(total)
 
         for c in candidates:
             total = me_start
             hit = 0 if c['move'] is None else next_hit_cost
             for gw in gws:
-                xi, cap = cand_lineups[c['key']][gw]
-                total += sum(outcomes[gw].get(pid, 0) for pid in xi) + outcomes[gw].get(cap, 0)
+                total += cand_lineups[c['key']][gw].score(outcomes[gw])
             total -= hit
             route_totals[c['key']].append(total - me_start)
             rank = 1 + sum(1 for x in rival_scores if x > total)
@@ -154,6 +154,9 @@ def run():
             'baseline_captain_id': baseline_first_cap,
             'post_transfer_xi_ids': list(post_xi),
             'post_transfer_captain_id': post_cap,
+            'vice_captain_id': cand_lineups[c['key']][next_gw].vice,
+            'bench_ids': cand_lineups[c['key']][next_gw].bench,
+            'next_gw_autosub_points': round(cand_lineups[c['key']][next_gw].cover / iterations, 3),
         })
     results.sort(key=lambda x: x['utility_score'], reverse=True)
 
@@ -184,7 +187,7 @@ def run():
             'baseline_captain_id': baseline_first_cap,
             'note': 'Each route stores exact out/in IDs plus the pre-decision and post-transfer XI/captain selected by the model at decision time. Captaincy uses the same shared model as Pick Team. Frozen lineups can be scored against archived outcomes without hindsight optimisation.'
         },
-        'method_note': 'Monte Carlo decision support from the reconstructed current squad. Early-season form and six-GW model extremes are shrunk toward position/fixture priors. Legal XI selection is followed by the shared captaincy model. Monte Carlo iteration count is deadline-aware: lighter midweek, higher precision close to the official FPL deadline; decision thresholds are unchanged.',
+        'method_note': 'Monte Carlo decision support from the reconstructed current squad. Early-season form and six-GW model extremes are shrunk toward position/fixture priors. Shared appearance draws activate legal bench cover and vice-captain fallback only on zero minutes. Legal XI selection is followed by the shared captaincy model. Monte Carlo iteration count is deadline-aware: lighter midweek, higher precision close to the official FPL deadline; decision thresholds are unchanged.',
     }
     s.OUT.parent.mkdir(parents=True, exist_ok=True)
     s.OUT.write_text(json.dumps(output, indent=2, ensure_ascii=False) + '\n')

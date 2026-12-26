@@ -1,3 +1,4 @@
+import rotation_cover as cover
 import json
 import random
 import statistics
@@ -304,7 +305,7 @@ def rival_lineups(rivals, gws, exp):
         by_gw = {}
         for gw in gws[:DEPTH]:
             _, xi, cap = lineup_expected(r['squad'], gw, exp)
-            by_gw[gw] = (xi, cap)
+            by_gw[gw] = cover.Lineup(r['squad'], xi, cap, gw, exp)
         out.append(by_gw)
     return out
 
@@ -316,19 +317,20 @@ def path_lineups(paths, gws, exp):
         for gw in gws[:DEPTH]:
             squad = (state.get('squad_by_gw') or {}).get(int(gw)) or state['squad']
             _, xi, cap = lineup_expected(squad, gw, exp)
-            by_gw[gw] = (xi, cap)
+            by_gw[gw] = cover.Lineup(squad, xi, cap, gw, exp)
         out.append(by_gw)
     return out
 
 
 def simulate_paths(paths, rivals, gws, exp, latest):
-    universe = set()
+    universe = {}
     for s in paths:
         for sq in (s.get('squad_by_gw') or {}).values():
-            universe.update(pid(p) for p in sq)
+            universe.update({pid(p): p for p in sq})
     for r in rivals:
-        universe.update(pid(p) for p in r['squad'])
-    universe.discard(0)
+        universe.update({pid(p): p for p in r['squad']})
+    universe.pop(0, None)
+    tables = cover.profiles(universe, gws[:DEPTH], exp)
 
     r_lineups = rival_lineups(rivals, gws, exp)
     p_lineups = path_lineups(paths, gws, exp)
@@ -343,22 +345,20 @@ def simulate_paths(paths, rivals, gws, exp, latest):
     for _ in range(ITERATIONS):
         outcomes = {}
         for gw in gws[:DEPTH]:
-            outcomes[gw] = {p: sample_points(rng, *exp[gw].get(p, (0, .8))) for p in universe}
+            outcomes[gw] = cover.draw(rng, tables[gw])
 
         rival_scores = []
         for i, r in enumerate(rivals):
             total = r['total_points']
             for gw in gws[:DEPTH]:
-                xi, cap = r_lineups[i][gw]
-                total += sum(outcomes[gw].get(x, 0) for x in xi) + outcomes[gw].get(cap, 0)
+                total += r_lineups[i][gw].score(outcomes[gw])
             rival_scores.append(total)
 
         for j, s in enumerate(paths):
             total = me_start
             hit_cost = sum(a.get('hit', 0) for a in s['actions'])
             for gw in gws[:DEPTH]:
-                xi, cap = p_lineups[j][gw]
-                total += sum(outcomes[gw].get(x, 0) for x in xi) + outcomes[gw].get(cap, 0)
+                total += p_lineups[j][gw].score(outcomes[gw])
             total -= hit_cost
             delta = total - me_start
             totals[j].append(delta)

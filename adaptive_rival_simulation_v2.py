@@ -1,3 +1,4 @@
+import rotation_cover as cover
 import json
 import math
 from rival_rebase import rebase
@@ -49,7 +50,7 @@ def lineup_snapshots(squad_by_gw, gws, exp):
     out = {}
     for gw in gws:
         _, xi, cap = p.lineup_expected(squad_by_gw.get(gw) or [], gw, exp)
-        out[gw] = (xi, cap)
+        out[gw] = cover.Lineup(squad_by_gw.get(gw) or [], xi, cap, gw, exp)
     return out
 
 
@@ -198,6 +199,7 @@ def run():
             for sq in variant['squad_by_gw'].values():
                 universe.update(p.pid(x) for x in sq)
     universe.discard(0)
+    tables = cover.profiles({i: by_id.get(i, {}) for i in universe}, gws, exp)
 
     rng = random.Random(base_seed + '|adaptive-rivals-v3-deadline-budget')
     me_start = s.n((latest.get('me') or {}).get('total_points'))
@@ -208,21 +210,19 @@ def run():
     beat = [[0 for _ in rivals] for _ in my_paths]
 
     for _ in range(iterations):
-        outcomes = {gw: {pid: s.sample_points(rng, *exp[gw].get(pid, (0, .85))) for pid in universe} for gw in gws}
+        outcomes = {gw: cover.draw(rng, tables[gw]) for gw in gws}
         rival_scores = []
         for i, r in enumerate(rivals):
             variant = rival_variants[i][rng.randrange(len(rival_variants[i]))]
             total = r['total_points']
             for gw in gws:
-                xi, cap = variant['lineups'][gw]
-                total += sum(outcomes[gw].get(x, 0) for x in xi) + outcomes[gw].get(cap, 0)
+                total += variant['lineups'][gw].score(outcomes[gw])
             rival_scores.append(total)
 
         for j, mp in enumerate(my_paths):
             total = me_start - sum(s.n(a.get('hit')) for a in mp['source'].get('actions') or [])
             for gw in gws:
-                xi, cap = mp['lineups'][gw]
-                total += sum(outcomes[gw].get(x, 0) for x in xi) + outcomes[gw].get(cap, 0)
+                total += mp['lineups'][gw].score(outcomes[gw])
             totals[j].append(total - me_start)
             rank = 1 + sum(1 for x in rival_scores if x > total)
             ranks[j].append(rank)
