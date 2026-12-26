@@ -256,6 +256,27 @@ def current_chip_review(latest, review, remaining_ft):
     return dict(plan,gw=gw,source_utc=review['source_utc'])
 
 
+def free_hit_window(latest, review, remaining, cap):
+    """Use only the current snapshot. Never treat a temporary move as permanent."""
+    gw = latest.get('next_gw')
+    if not review or not gw or not latest.get('generated_at_utc') or latest.get('confirmed_wildcard'):
+        return None
+    if (review.get('source_utc') != latest['generated_at_utc']
+            or review.get('next_gw') != gw or review.get('starting_ft') != remaining
+            or 'Free Hit' not in review.get('remaining', [])
+            or review.get('expiry') not in (gw, gw + 1)):
+        return None
+    chosen = (review.get('risk') or {}).get('chip_comparison') or {}
+    now = review['expiry'] == gw or chosen.get('chip') == 'Free Hit'
+    if now and chosen.get('chip') != 'Free Hit' and len(review['remaining']) > 1:
+        return None
+    before = latest.get('free_transfers_available_before_moves')
+    if now and (type(before) is not int or not 0 <= before <= cap):
+        return None
+    bank = before if now else min(cap, remaining + 1)
+    return dict(gw=gw if now else gw + 1, bank=bank, now=now)
+
+
 def run():
     latest = load(LATEST)
     sim = load(SIM)
@@ -505,6 +526,35 @@ def run():
         transfer_clears = multi_clears = active_gate_clear = False
         active_route = 'Wildcard confirmed'
         active_route_type = 'confirmed_wildcard'
+    window = free_hit_window(latest, load(Path('data/chip_sequence_review.json')), remaining_ft, ft_cap)
+    if window:
+        week, bank = window['gw'], window['bank']
+        note = (f"Free Hit scenario GW{week}: {bank}/{ft_cap} transfers carry into GW{week+1}. "
+                "All moves that week are temporary. No extra transfer accrues.")
+        if window['now']:
+            action, headline, execution_ready = 'HOLD', 'Review Free Hit before transfers', False
+            reason = execution_reason = note + ' Confirm chip availability before activation.'
+            chip_action = 'CONSIDER'
+            blocked = None
+            transfer_clears = multi_clears = active_gate_clear = False
+            active_route, active_route_type = headline, 'hold'
+            ft_would_expire, hold_next_ft, expiry_credit = False, bank, 0
+            rollover_pressure = 'none'
+            next_plan = adaptive_plan = dict(gw=week, action='HOLD')
+            transfer_options = []
+        else:
+            one = remaining_ft or None
+            note = f"Rolling now gives {bank}/{ft_cap}. " + note
+            if one is not None:
+                note += f" One permanent move now leaves {one}/{ft_cap} after Free Hit."
+            reason = reason.replace(rollover_sentence, note)
+            if note not in reason:
+                reason += ' ' + note
+            for option in transfer_options:
+                if (option.get('later_action') or {}).get('gw') == week:
+                    option['later_action'] = None
+        chip_reason = note + ' ' + (chip_reason or '')
+
     output = {
         'budget_blocked': {k: blocked[k] for k in ('route','transfers','out_id','in_id','out_player_id','in_player_id') if k in blocked} if blocked else None,
         'budget_step': {'route': sim_route, 'out_id': sim_top.get('out_player_id'), 'in_id': sim_top.get('in_player_id')} if transfer_clears else None,
@@ -566,6 +616,7 @@ def run():
             'hit_timing': hit_timing,
         },
         'forward_plan': {
+            'free_hit_scenario': window,
             'primary_path_first_action': next_plan,
             'adaptive_path_first_action': adaptive_plan,
             'note': 'Forward paths are planning evidence, not instructions to pre-commit future transfers. Re-optimise after each deadline and new information.',
