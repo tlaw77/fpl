@@ -541,7 +541,9 @@ def run():
             ft_would_expire, hold_next_ft, expiry_credit = False, bank, 0
             rollover_pressure = 'none'
             next_plan = adaptive_plan = dict(gw=week, action='HOLD')
-            transfer_options = []
+            for option in transfer_options:
+                option.update(available=False, recommended_path=False, adaptive_support=False,
+                              label='Permanent route paused for Free Hit review', later_action=None)
         else:
             one = remaining_ft or None
             note = f"Rolling now gives {bank}/{ft_cap}. " + note
@@ -553,6 +555,8 @@ def run():
             for option in transfer_options:
                 if (option.get('later_action') or {}).get('gw') == week:
                     option['later_action'] = None
+                    if option.get('key') == 'staged':
+                        option.update(available=False, recommended_path=False, adaptive_support=False)
         chip_reason = note + ' ' + (chip_reason or '')
 
     output = {
