@@ -464,6 +464,44 @@ def evaluate():
             thresholds = [max(group)-me['total_points'] for group in zip([v+leader['total_points'] for v in changed],*others)]
             return players[old]['player'],thresholds
 
+        # Preserve every objective winner. Offer distinct opening squads
+        # separately so duplicate winners do not crowd out useful choices.
+        def signature(x):
+            chip = next((p['chip'] for p in x['plan'] if p['gw']==first), None)
+            return chip, details[id(x)][1]
+
+        seen = {signature(x) for x in picks.values()}
+        def offer(label, candidates, objective):
+            available = [x for x in candidates if signature(x) not in seen]
+            if available:
+                choice = max(available,key=objective)
+                picks[label] = choice
+                seen.add(signature(choice))
+
+        def opening_score(x):
+            return sum(exp[first][i][0] for i in details[id(x)][0][0])
+
+        for x in options:
+            x['opening_points'] = round(opening_score(x) - sum(
+                t['hit'] for t in x['moves'] if t['gw']==first),2)
+        preferred = signature(picks['Adaptive'])[0]
+        if not locked and preferred not in ('Free Hit','Wildcard'):
+            comparable = [x for x in options if signature(x)[0]==preferred
+                          and not any(t['hit'] for t in x['moves'] if t['gw']==first)
+                          and all(fit(i) for i in signature(x)[1]-current)]
+            for count in range(min(start_ft,5)+1):
+                subset = [x for x in comparable if len(signature(x)[1]-current)==count]
+                if not any(len(ids-current)==count and chip==preferred for chip,ids in seen):
+                    label = 'Keep squad' if not count else f'{count} move' + ('s' if count>1 else '')
+                    offer(label, subset, lambda x:(x['opening_points'],adaptive_rank(x)))
+            offer('Alternative attack', comparable, lambda x:(x['first'],x['points'],-x['shared']))
+            offer('Alternative protection', comparable, lambda x:(-x['drop'],x['points'],x['after']))
+        elif not locked:
+            offer('Alternative squad', [x for x in options if signature(x)[0]==preferred], adaptive_rank)
+        offer('Different chip timing', [x for x in options if signature(x)[0]!=preferred
+              and not any(t['hit'] for t in x['moves'] if t['gw']==first)
+              and all(fit(i) for i in signature(x)[1]-current)], adaptive_rank)
+
         for x in picks.values():
             if 'captains' in x:
                 continue
