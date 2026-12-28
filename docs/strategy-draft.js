@@ -1,4 +1,14 @@
 (()=>{
+function distinctStrategies(picks){
+ const groups=new Map();
+ for(const [name,x] of Object.entries(picks).sort(([a],[b])=>Number(b==='Adaptive')-Number(a==='Adaptive'))){
+  const key=JSON.stringify([x.plan,x.moves,x.captains?.find(c=>c.default)?.name]);
+  if(!groups.has(key))groups.set(key,[name,x,[]]);
+  groups.get(key)[2].push(name);
+ }
+ return [...groups.values()];
+}
+
 const api=window.FPLWorkingPlan;
 if(!api)return;
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -71,9 +81,9 @@ function render(){
  let card=host.querySelector('[data-strategy-picker]');
  if(!p&&!ok){card?.remove();return}
  if(!card){card=document.createElement('section');card.className='dc-card';card.dataset.strategyPicker='1';host.prepend(card)}
- const options=ok?Object.entries(review.risk.picks).map(([name,x])=>{
+ const options=ok?distinctStrategies(review.risk.picks).map(([name,x,names])=>{
   const action=x.plan.find(t=>t.gw===d.next_gw)?.chip||((x.moves.find(t=>t.gw===d.next_gw)?.moves.length||0)+' transfers');
-  return '<option value="'+esc(name)+'" '+(name===(p?.strategy||'Adaptive')?'selected':'')+'>'+esc(name+' · '+action)+'</option>';
+  return '<option value="'+esc(name)+'" '+(names.includes(p?.strategy||'Adaptive')?'selected':'')+'>'+esc((names.length>1?'Consensus · ':'')+name+' · '+action+' · £'+Number(x.bank_after).toFixed(1)+'m')+'</option>';
  }).join(''):'';
  const key=JSON.stringify([d.next_gw,p?.updated_at,ok,review?.source_utc]);
  if(card._strategyKey===key)return;
