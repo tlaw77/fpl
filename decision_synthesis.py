@@ -564,6 +564,42 @@ def run():
                         option.update(available=False, recommended_path=False, adaptive_support=False)
         chip_reason = note + ' ' + (chip_reason or '')
 
+    if chip_review:
+        # Keep rejected candidates separate from unresolved risks in the selected squad.
+        by_id = {p['player_id']: p for p in player_pool.get('players', [])}
+        incoming = [p for p in chip_review['squad'] if p.get('new')]
+        risk_report['chip_incoming_checked'] = [p['name'] for p in incoming]
+        risk_report['excluded_boost_buys'] = chip_review.get('excluded_buys', [])
+        alerts = []
+        for pick in incoming:
+            p = by_id.get(pick['id'], {})
+            if p.get('availability') == 1 and p.get('fpl_status') == 'a' and not (p.get('short_term_review') or {}).get('unresolved'):
+                continue
+            summary = p.get('news') or 'Availability needs verification'
+            alerts.append(pick['name'] + ' — ' + summary)
+            if not any(x.get('player_id') == pick['id'] for x in risk_report.get('risks', [])):
+                risk_report.setdefault('risks', []).append(dict(player_id=pick['id'], player=pick['name'],
+                    kind='chip_incoming', summary=summary, unresolved=True, sources=[],
+                    assumption='Check before chip use', official_availability=p.get('availability')))
+        notes = []
+        if alerts:
+            risk_report['execution_ready'] = execution_ready = False
+            notes.append('Check incoming players before committing. ' + ' · '.join(alerts))
+        if chip_review['chip'] == 'Bench Boost':
+            excluded = risk_report['excluded_boost_buys']
+            if excluded:
+                notes.append('Excluded from Bench Boost purchases — ' + ', '.join(
+                    x['player'] + ' (' + (x.get('news') or 'availability unconfirmed') + ')' for x in excluded))
+            price_check = chip_review.get('price_review')
+            if price_check:
+                notes.append(f"Estimated £{price_check['spare_tenths']/10:.1f}m spare.")
+                if price_check['pressure']:
+                    notes.append('Strong adverse price pressure on ' + ', '.join(price_check['pressure']) +
+                        f". One £0.1m move each would leave £{price_check['stressed_tenths']/10:.1f}m.")
+        if notes:
+            chip_reason = ' '.join(notes + [chip_reason])
+            execution_reason = ' '.join(notes + [execution_reason or ''])
+
     output = {
         'budget_blocked': {k: blocked[k] for k in ('route','transfers','out_id','in_id','out_player_id','in_player_id') if k in blocked} if blocked else None,
         'budget_step': {'route': sim_route, 'out_id': sim_top.get('out_player_id'), 'in_id': sim_top.get('in_player_id')} if transfer_clears else None,
