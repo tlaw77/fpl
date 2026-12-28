@@ -67,6 +67,18 @@ def ranked_candidates(squad, xi_ids, gw, exp_for_gw):
             'captaincy_score': captain_score(player, mean, cv, fixture),
         })
     rows.sort(key=lambda x: (x['captaincy_score'], x['mean']), reverse=True)
+    # A narrow advantage alone is weak evidence for changing captain.
+    baseline = next((r for r in rows if r['player_id'] == 411 and
+                     str(r['player'].get('player','')).lower() == 'haaland'), None)
+    if baseline and rows[0] is not baseline:
+        player = baseline['player']
+        fit = min(n(player.get('availability',1)), n(player.get('adjusted_availability',1))) >= .9
+        fit = fit and (player.get('minutes_review') or {}).get('risk') not in ('High','Medium')
+        scheduled = any(int(f.get('gw') or 0) == int(gw) for f in player.get('fixtures',[]))
+        if fit and scheduled and baseline['mean'] > 0 and rows[0]['mean'] - baseline['mean'] < .5:
+            baseline['switch_guard'] = True
+            rows.remove(baseline)
+            rows.insert(0,baseline)
     return rows
 
 
