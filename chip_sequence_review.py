@@ -189,13 +189,54 @@ def evaluate():
         if action not in best or key>best[action][0]:
             best[action]=(key,lines,transactions,opening)
 
+    # Ordinary XI shortlists can omit valuable bench-only replacements.
+    # Limit extra paths to immediate Bench Boost and free, legal singles.
+    boost_routes = set()
+    boost_options = []
+    if not locked and start_ft > 0 and 'Bench Boost' in chips:
+        for out in sorted(current):
+            review = players[out].get('minutes_review') or {}
+            recent = review.get('recent_minutes') or []
+            if out not in base[first][3] and not (recent and recent[-1] == 0):
+                continue
+            choices = []
+            for inc, player in players.items():
+                if inc in current or player['position'] != players[out]['position']:
+                    continue
+                new = (current - {out}) | {inc}
+                spare = round(budget['bank'] * 10) - cost(current, new, current)
+                if spare < 0 or player.get('availability') != 1 or not legal(new):
+                    continue
+                gain = exp[first][inc][0] - exp[first][out][0]
+                if gain > 0:
+                    choices.append((gain, values[inc], inc, spare))
+            for gain, _, inc, spare in sorted(choices, reverse=True)[:3]:
+                boost_routes.add(((first, ((out, inc),)),))
+                boost_options.append(dict(out_id=out, in_id=inc, spare_tenths=spare,
+                                          gw_gain=round(gain, 2)))
+
+    # Also test using a remaining free transfer alongside an opening bundle.
+    for single in tuple(boost_routes):
+        out, inc = single[0][1][0]
+        for path in routes:
+            if not path or path[0][0] != first:
+                continue
+            bundle = path[0][1]
+            if len(bundle) >= start_ft or any(o == out or i == inc for o, i in bundle):
+                continue
+            combined = bundle + ((out, inc),)
+            new = (current - {o for o, i in combined}) | {i for o, i in combined}
+            if legal(new) and cost(current, new, current) <= round(budget['bank'] * 10):
+                boost_routes.add(((first, combined),) + path[1:])
+
     for size in range(min(len(chips), len(own_dates))+1):
         for order in permutations(chips,size):
             for dates in combinations(own_dates,size):
                 plan=dict(zip(dates,order))
                 if any(c=='Free Hit' and (g not in fh or inventory.get('last_free_hit_gw')==g-1) for g,c in plan.items()):
                     continue
-                for route in sorted(routes):
+                options = routes | boost_routes if plan.get(first) == 'Bench Boost' else routes
+                for route in sorted(options):
                     for candidate in squads if 'Wildcard' in order else [None]:
                         score(plan,dict(route),candidate)
     ranked = sorted(best.items(), key=lambda item: item[1][0], reverse=True)
@@ -426,7 +467,7 @@ def evaluate():
 
     return dict(source_utc=latest.get("generated_at_utc"),risk=compare(),next_gw=first, expiry=expiry, remaining=chips, slots=expiry-first+1-int(locked), locked_wildcard=locked,
                 through=weeks[-1], action=ranked[0][0], gain=round(ranked[0][1][0][0], 1),
-                starting_ft=start_ft, route_count=len(routes), rival=rival.get("team_name"),
+                starting_ft=start_ft, route_count=len(routes | boost_routes), boost_options=boost_options, rival=rival.get("team_name"),
                 comparisons=[dict(action=a,gain=round(v[0][0],1),moves=v[2],plan=v[1],**exposure(v[3])) for a,v in ranked],
                 plan=ranked[0][1][1], alternatives={a: round(v[0][0], 1) for a,v in ranked[1:]},
                 next_rank_gap=target['total_points']-me['total_points'] if target else None)
