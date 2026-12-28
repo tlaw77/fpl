@@ -1,4 +1,14 @@
 (()=>{
+function distinctStrategies(picks){
+ const groups=new Map();
+ for(const [name,x] of Object.entries(picks).sort(([a],[b])=>Number(b==='Adaptive')-Number(a==='Adaptive'))){
+  const key=JSON.stringify([x.plan,x.moves,x.captains?.find(c=>c.default)?.name]);
+  if(!groups.has(key))groups.set(key,[name,x,[]]);
+  groups.get(key)[2].push(name);
+ }
+ return [...groups.values()];
+}
+
 const q=(s,r=document)=>r.querySelector(s);
 const MODES={decision:['Current decision','The active recommendation and your saved confirmation.'],compare:['Compare plans','Compare timing and transfer quantity, then select a working plan. Selecting a plan does not make a transfer in FPL.'],evidence:['Evidence','News, price timing, player reports and the reasoning behind the current decision.'],history:['History','Previous gameweek decisions and outcomes.']};
 let mode='decision',queued=false,observer;
@@ -50,7 +60,7 @@ function updateAlignment(d,nav,view){
   summary.hidden=mode!=='decision';return;
  }
  if(review && review.next_gw!==gw)panel?.remove();
- const entries=Object.entries(review?.risk?.picks||{});
+ const entries=distinctStrategies(review?.risk?.picks||{});
  const normal=s=>s.normalize('NFC').replace(/\s*(?:→|->)\s*/g,'→').trim().toLowerCase();
  const key=moves=>JSON.stringify(moves.map(normal).sort());
  const c=syn?.chips?.review;
@@ -90,10 +100,10 @@ function showStrategies(review){
  panel.className='dc-card';
  const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
  const percent=count=>(100*count/risk.trials).toFixed(1)+'%';
- const entries=Object.entries(risk.picks);
+ const entries=distinctStrategies(risk.picks);
  let selected=risk.picks.Adaptive?'Adaptive':'Balanced';
  try{selected=localStorage.getItem('fplRiskPreference')||selected}catch{}
- if(!Object.hasOwn(risk.picks,selected))selected='Balanced';
+ selected=entries.find(e=>e[2].includes(selected))?.[0]||entries[0][0];
  const gap=n=>n===0?'level':Math.abs(n)+(n>0?' ahead':' behind');
  const opponents=(risk.opponents||[]).map(r=>{
   const latest=r.history.at(-1);
@@ -162,7 +172,7 @@ function showStrategies(review){
  <p class="subtle">Through GW${review.through}, compare projected points, ${pointsFirst?'free transfers next week':'first-place odds'} and the risk of falling below rank ${risk.rank}. Green shows your preview. A tick marks matching GW${review.next_gw} transfers and chip use only.</p>
  <div style="display:grid;grid-template-columns:1fr repeat(3,auto);gap:8px;font-size:12px;align-items:center">
  <strong>Plan</strong><strong>Pts</strong><strong>${pointsFirst?'FT':'First'}</strong><strong>Drop</strong>
- ${entries.map(([name,x],i)=>`<button type="button" data-choice="${i}" style="font:inherit;font-weight:700;color:inherit;border:1px solid #49617e;border-radius:8px;text-align:left;padding:9px 5px">${escape(name)}<small hidden data-match="${i}" style="color:#bcecff"><br>✓ GW${review.next_gw} decision</small></button><span>${x.points.toFixed(1)}</span><span>${pointsFirst?x.after:percent(x.first)}</span><span>${percent(x.drop)}</span>`).join('')}</div>
+ ${entries.map(([name,x,names],i)=>`<button type="button" data-choice="${i}" style="font:inherit;font-weight:700;color:inherit;border:1px solid #49617e;border-radius:8px;text-align:left;padding:9px 5px">${names.length>1?'Consensus · '+escape(name):escape(name)}<small style="display:block;color:#bcecff;margin-top:4px">${x.opening_points!=null?'GW'+review.next_gw+' · '+x.opening_points.toFixed(1)+' pts · ':''}£${Number(x.bank_after).toFixed(1)}m spare</small><small hidden data-match="${i}" style="color:#bcecff"><br>✓ GW${review.next_gw} decision</small></button><span>${x.points.toFixed(1)}</span><span>${pointsFirst?x.after:percent(x.first)}</span><span>${percent(x.drop)}</span>`).join('')}</div>
  <div data-strategy-detail aria-live="polite"></div>
  ${risk.picks.Resilient?'<p class="subtle">Resilient picks the plan with the best first-place odds in its weaker rival scenario.</p>':''}
  <details><summary>How the odds are estimated</summary><p>${risk.count} shortlisted plans · ${risk.trials} shared simulations. Protect minimises rank loss, Balanced maximises points and Attack maximises first place at GW${review.through}. Where available, the model assumes a 50% chance of considering a rebuild. Otherwise it uses past transfer frequency to sample one possible move. Both scenarios model remaining Bench Boost and Triple Captain. Rival budgets are estimates. Later ordinary transfers and automatic substitutions are omitted. Small differences are uncertain.</p></details>`;
@@ -194,6 +204,8 @@ function showStrategies(review){
   if(steps[0]?.gw!==review.next_gw)items.unshift('<p>GW'+review.next_gw+' · Roll</p>');
   q('[data-strategy-detail]',panel).innerHTML=`<h3>${escape(name)} · ${x.low}–${x.high} pts</h3>
   <p class="subtle">Middle 80% of simulated scores · ${x.hits} hit points</p>
+  ${entries.find(e=>e[0]===name)[2].length>1?'<p>Same plan chosen by '+entries.find(e=>e[0]===name)[2].map(escape).join(', ')+'</p>':''}
+  ${x.opening_points!=null && risk.picks.Adaptive && name!=='Adaptive'?'<p>Compared with Adaptive · GW'+review.next_gw+' '+(x.opening_points-risk.picks.Adaptive.opening_points).toFixed(2)+' pts · through GW'+review.through+' '+(x.points-risk.picks.Adaptive.points).toFixed(2)+' pts</p>':''}
   <h4>Provisional roadmap</h4>${items.join('')}
   ${strategyDetails(x)}
   <p>Free transfers · ${review.starting_ft} now → ${x.after} after GW${review.next_gw} → ${x.end} after GW${review.through}</p>
@@ -231,4 +243,5 @@ function bind(){
 window.FPLTransferLayout={group,render};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
 })();
+
 
