@@ -176,7 +176,7 @@ def run():
         raise RuntimeError('No captaincy candidates')
     leader = top[0]
     vice = top[1] if len(top) > 1 else None
-    edge = leader['captaincy_score'] - (vice or leader)['captaincy_score']
+    edge = max(0, leader['captaincy_score'] - (vice or leader)['captaincy_score'])
     leader['reasons'] = reasons(leader, leader['expected_points'], leader['projection_cv'], {
         'opponent': leader.get('opponent'), 'venue': leader.get('venue'), 'difficulty': leader.get('fixture_difficulty')
     }, edge)
@@ -184,7 +184,7 @@ def run():
         c['reasons'] = reasons(c, c['expected_points'], c['projection_cv'], {
             'opponent': c.get('opponent'), 'venue': c.get('venue'), 'difficulty': c.get('fixture_difficulty')
         })
-        c['gap_to_leader'] = round(leader['captaincy_score'] - c['captaincy_score'], 3)
+        c['gap_to_leader'] = round(max(0, leader['captaincy_score'] - c['captaincy_score']), 3)
 
     confidence = max(45, min(90, round(58 + edge * 9 + max(0, .9 - leader['projection_cv']) * 18)))
     # Publish comparable scores for transfers confirmed between scheduled refreshes.
@@ -211,6 +211,19 @@ def run():
         'score_edge_to_second': round(edge, 3),
         'method_note': 'XI explanations use the same calibrated GW projections and legal best-XI optimiser as the simulations. Captaincy candidates are restricted to that XI and ranked by the shared captaincy model.',
     }
+    guarded = bool(ranked[0].get('switch_guard'))
+    output['captain_policy'] = {'threshold': .5, 'retained': guarded}
+    if guarded:
+        leader['reasons'].insert(0, 'Retained Haaland. The alternative had less than a 0.5 expected-point advantage.')
+    prior = load(OUT, {})
+    try:
+        from performance_review import update
+        output['performance'] = update(latest, output, prior,
+            load(Path('data/declared_transfers.json'), {}), load(Path('data/decision_history.json'), {}))
+    except Exception as error:
+        print('Performance review deferred', type(error).__name__, str(error))
+        if prior.get('performance'):
+            output['performance'] = prior['performance']
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(output, indent=2, ensure_ascii=False) + '\n')
     print(json.dumps({'status': 'SUCCESS', 'captain': leader['player'], 'vice': (vice or {}).get('player'), 'confidence': confidence, 'version': 3}))
