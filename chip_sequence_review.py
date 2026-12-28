@@ -229,6 +229,58 @@ def evaluate():
             if legal(new) and cost(current, new, current) <= round(budget['bank'] * 10):
                 boost_routes.add(((first, combined),) + path[1:])
 
+    # A path selected for the XI may contain a flagged purchase. Test
+    # dropping each leg and replacing flagged buys before ranking BB plans.
+    from short_term_risk import availability
+    def fit(i):
+        p = players[i]
+        return p.get('availability') == 1 and p.get('fpl_status') == 'a' and availability(p, first) >= 1 and not (p.get('short_term_review') or {}).get('unresolved', False)
+
+    excluded = set()
+    if 'Bench Boost' in chips and not locked:
+        for path in sorted(routes | boost_routes):
+            if not path or path[0][0] != first:
+                continue
+            bundle = path[0][1]
+            if len(bundle) > start_ft:
+                continue
+            for out, inc in bundle:
+                rest = tuple(pair for pair in bundle if pair[0] != out)
+                if rest:
+                    boost_routes.add(((first, rest),))
+                if fit(inc):
+                    continue
+                excluded.add(inc)
+                base_ids = (current - {o for o,i in bundle}) | {i for o,i in rest}
+                possible = []
+                for i in players:
+                    if i in current or i in base_ids or not fit(i) or players[i]['position'] != players[out]['position']:
+                        continue
+                    new = base_ids | {i}
+                    spare = round(budget['bank']*10) - cost(current,new,current)
+                    if spare >= 0 and legal(new):
+                        possible.append((exp[first][i][0], values[i], spare, i))
+                for _, _, _, i in sorted(possible, reverse=True)[:4] + sorted(possible,key=lambda x:-x[1])[:2]:
+                    boost_routes.add(((first, rest + ((out,i),)),) + path[1:])
+
+    # Keep a version without speculative later buys and allow one
+    # bench upgrade alongside a reduced opening bundle.
+    for path in sorted(routes | boost_routes):
+        if not path or path[0][0] != first:
+            continue
+        bundle = path[0][1]
+        boost_routes.add((path[0],))
+        if 2 < len(bundle) <= min(5, start_ft):
+            for size in range(1,len(bundle)):
+                for subset in combinations(bundle,size):
+                    boost_routes.add(((first,subset),))
+        if len(bundle) != 1 or start_ft < 2 or not fit(bundle[0][1]):
+            continue
+        out, inc = bundle[0]
+        for row in boost_options:
+            if row['out_id'] != out and row['in_id'] != inc:
+                boost_routes.add(((first, bundle + ((row['out_id'],row['in_id']),)),))
+
     for size in range(min(len(chips), len(own_dates))+1):
         for order in permutations(chips,size):
             for dates in combinations(own_dates,size):
@@ -237,6 +289,14 @@ def evaluate():
                     continue
                 options = routes | boost_routes if plan.get(first) == 'Bench Boost' else routes
                 for route in sorted(options):
+                    if plan.get(first) == 'Bench Boost':
+                        buys = dict(route).get(first, ())
+                        excluded.update(i for _, i in buys if not fit(i))
+                        if any(not fit(i) for _, i in buys):
+                            continue
+                    # Do not rely on an unconfirmed recovery in a later permanent transfer.
+                    if any(not fit(i) for g, pairs in route if g > first and plan.get(g) not in ('Free Hit','Wildcard') for _,i in pairs):
+                        continue
                     for candidate in squads if 'Wildcard' in order else [None]:
                         score(plan,dict(route),candidate)
     ranked = sorted(best.items(), key=lambda item: item[1][0], reverse=True)
@@ -434,6 +494,35 @@ def evaluate():
                 x['season_top_two'] = sum(len(row)<2 or v>row[1] for v,row in zip(base_scores,season))
                 x['season_rank'] = round(1+sum(sum(z>=v for z in row) for v,row in zip(base_scores,season))/trials,2)
             x['bank_after'] = round(budget['bank']-cost(current,opening,current)/10,1)
+        # Compare whole sequences by opening transfer count and price exposure.
+        pressure = {p['player_id']: p.get('market_status') for p in read('market')['players']}
+        def exposure_report(x):
+            ids = details[id(x)][1]
+            spare = round(budget['bank']*10) - cost(current,ids,current)
+            threats = [players[i]['player'] for i in sorted(ids-current)
+                       if pressure.get(i) == 'strong_rise_pressure']
+            for i in sorted(current-ids):
+                if pressure.get(i) != 'strong_fall_pressure':
+                    continue
+                buy = next((p.get('purchase_price') for p in budget['players'] if p['player_id']==i), None)
+                if buy is None or price[i] <= round(buy*10) or (price[i]-round(buy*10)) % 2 == 0:
+                    threats.append(players[i]['player'])
+            return dict(moves=[m for t in x['moves'] if t['gw']==first for m in t['moves']],
+                        points=x['points'], spare_tenths=spare,
+                        opening_gain=round(sum(exp[first][i][0] for i in details[id(x)][0][0])
+                                           - sum(exp[first][i][0] for i in lineup(current,first,'Bench Boost')),2),
+                        later_moves=[t for t in x['moves'] if t['gw']!=first], pressure=threats,
+                        stressed_tenths=spare-len(threats), after=x['after'],
+                        schedule=[(p['gw'],p['chip']) for p in x['plan']])
+        groups = {}
+        for x in options:
+            if not any(t['gw']==first and t['chip']=='Bench Boost' for t in x['plan']):
+                continue
+            row = exposure_report(x)
+            key = (len(row['moves']), row['stressed_tenths'] >= 0, tuple(row['moves']) if len(row['moves']) == 1 else ())
+            if key not in groups or adaptive_rank(x)>adaptive_rank(groups[key]):
+                groups[key] = x
+        shortlist = [exposure_report(groups[k]) for k in sorted(groups)]
         chosen = picks['Adaptive']
         opening_chip = next((p['chip'] for p in chosen['plan'] if p['gw']==first), None)
         comparison = None
@@ -451,7 +540,11 @@ def evaluate():
                             moves=[move for m in other['moves'] if m['gw']==first for move in m['moves']],
                             schedule=[dict(gw=p['gw'],chip=p['chip']) for p in other['plan']])
             deferred = [x for x in options if not any(t['gw']==first for t in x['plan'])]
-            comparison = dict(chip=opening_chip, points=chosen['points'], bank=chosen['bank_after'],
+            comparison = dict(chip=opening_chip,
+                price_review=exposure_report(chosen) if opening_chip=='Bench Boost' else None,
+                boost_alternatives=shortlist,
+                excluded_buys=[dict(player=players[i]['player'], news=players[i].get('news')) for i in sorted(excluded)],
+                points=chosen['points'], bank=chosen['bank_after'],
                 after=chosen['after'], trials=trials, through=weeks[-1], expiry=expiry,
                 slack=len(eligible)-len(chips), remaining=chips,
                 schedule=[dict(gw=p['gw'],chip=p['chip']) for p in chosen['plan']],
