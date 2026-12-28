@@ -1,6 +1,6 @@
 {
   "status": "SUCCESS",
-  "generated_at_utc": "2026-12-28T10:17:50.526798+00:00",
+  "generated_at_utc": "2026-12-28T20:55:56.837035+00:00",
   "engine_version": 7,
   "planner": "bounded same-deadline multi-transfer beam search + GW-specific shared-outcome Monte Carlo + live FT state + season calibration + shared captaincy + deadline-aware sampling",
   "projection_model": "season-maturity calibrated + shared captaincy model",
@@ -12,12 +12,12 @@
     21
   ],
   "beam_width": 18,
-  "iterations": 1600,
+  "iterations": 2200,
   "iteration_policy": {
     "layer": "path",
-    "deadline_phase": "approaching",
-    "hours_to_deadline": 31.71,
-    "iterations": 1600,
+    "deadline_phase": "deadline_day",
+    "hours_to_deadline": 21.08,
+    "iterations": 2200,
     "policy": "lighter normal-week sampling; higher precision inside 72h/24h/6h of official FPL deadline"
   },
   "starting_free_transfers": 4,
@@ -44,7 +44,7 @@
         "preferred_gw": 22,
         "provisional_gw": 22,
         "status": "watch",
-        "visible_score": 48.52
+        "visible_score": 48.57
       },
       {
         "chip": "Free Hit",
@@ -124,78 +124,71 @@
     "actions": [
       {
         "gw": 18,
-        "action": "ROLL"
+        "action": "TRANSFER",
+        "route": "Wirtz → Manzambi + Evanilson → João Pedro + Ødegaard → Rogers",
+        "transfer_count": 3,
+        "transfers": [
+          {
+            "route": "Wirtz → Manzambi",
+            "out_id": 366,
+            "in_id": 53,
+            "uplift": 1.48,
+            "addresses_short_term_risk": false
+          },
+          {
+            "route": "Evanilson → João Pedro",
+            "out_id": 79,
+            "in_id": 165,
+            "uplift": 2.26,
+            "addresses_short_term_risk": false
+          },
+          {
+            "route": "Ødegaard → Rogers",
+            "out_id": 15,
+            "in_id": 40,
+            "uplift": 1.02,
+            "addresses_short_term_risk": false
+          }
+        ],
+        "hit": 0,
+        "out_id": 366,
+        "in_id": 53
       },
       {
         "gw": 19,
-        "action": "TRANSFER",
-        "route": "Ødegaard → Szoboszlai",
-        "transfer_count": 1,
-        "transfers": [
-          {
-            "route": "Ødegaard → Szoboszlai",
-            "out_id": 15,
-            "in_id": 368,
-            "uplift": 0.32,
-            "addresses_short_term_risk": false
-          }
-        ],
-        "hit": 0,
-        "out_id": 15,
-        "in_id": 368
+        "action": "ROLL"
       },
       {
         "gw": 20,
-        "action": "TRANSFER",
-        "route": "Szoboszlai → Manzambi",
-        "transfer_count": 1,
-        "transfers": [
-          {
-            "route": "Szoboszlai → Manzambi",
-            "out_id": 368,
-            "in_id": 53,
-            "uplift": 0.23,
-            "addresses_short_term_risk": false
-          }
-        ],
-        "hit": 0,
-        "out_id": 368,
-        "in_id": 53
+        "action": "ROLL"
       },
       {
         "gw": 21,
         "action": "TRANSFER",
-        "route": "Gabriel → Silva + Groß → Rogers",
-        "transfer_count": 2,
+        "route": "Muharemović → Silva",
+        "transfer_count": 1,
         "transfers": [
           {
-            "route": "Gabriel → Silva",
-            "out_id": 4,
+            "route": "Muharemović → Silva",
+            "out_id": 334,
             "in_id": 566,
-            "uplift": 0.41,
-            "addresses_short_term_risk": false
-          },
-          {
-            "route": "Groß → Rogers",
-            "out_id": 124,
-            "in_id": 40,
             "uplift": 0.31,
             "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
-        "out_id": 4,
+        "out_id": 334,
         "in_id": 566
       }
     ],
-    "expected_points": 272.38,
-    "p10_points": 232.75,
-    "p90_points": 311.73,
-    "expected_rank_after_path": 1.91,
-    "prob_gain_league_place": 0.343,
+    "expected_points": 278.7,
+    "p10_points": 237.25,
+    "p90_points": 322.26,
+    "expected_rank_after_path": 1.77,
+    "prob_gain_league_place": 0.436,
     "prob_finish_ahead_each_rival": [
-      0.399,
-      0.691,
+      0.491,
+      0.74,
       1.0,
       1.0,
       1.0,
@@ -203,61 +196,145 @@
       1.0,
       1.0
     ],
-    "next_gw_expected_points": 66.21,
-    "next_two_gw_expected_points": 135.4,
-    "ending_bank": 1.9,
+    "next_gw_expected_points": 66.85,
+    "next_two_gw_expected_points": 135.76,
+    "ending_bank": 0.1,
     "ending_free_transfers": 4,
-    "first_transfer_incoming_starts": null,
-    "first_deadline_transfer_count": 0,
-    "utility_score": 269.475
+    "first_transfer_incoming_starts": false,
+    "first_deadline_transfer_count": 3,
+    "utility_score": 276.278
   },
   "paths": [
     {
       "actions": [
         {
           "gw": 18,
-          "action": "ROLL"
+          "action": "TRANSFER",
+          "route": "Wirtz → Manzambi + Evanilson → João Pedro + Ødegaard → Rogers",
+          "transfer_count": 3,
+          "transfers": [
+            {
+              "route": "Wirtz → Manzambi",
+              "out_id": 366,
+              "in_id": 53,
+              "uplift": 1.48,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Evanilson → João Pedro",
+              "out_id": 79,
+              "in_id": 165,
+              "uplift": 2.26,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Ødegaard → Rogers",
+              "out_id": 15,
+              "in_id": 40,
+              "uplift": 1.02,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 366,
+          "in_id": 53
         },
         {
           "gw": 19,
-          "action": "TRANSFER",
-          "route": "Ødegaard → Szoboszlai",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Ødegaard → Szoboszlai",
-              "out_id": 15,
-              "in_id": 368,
-              "uplift": 0.32,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 15,
-          "in_id": 368
+          "action": "ROLL"
         },
         {
           "gw": 20,
-          "action": "TRANSFER",
-          "route": "Szoboszlai → Manzambi",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Szoboszlai → Manzambi",
-              "out_id": 368,
-              "in_id": 53,
-              "uplift": 0.23,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 368,
-          "in_id": 53
+          "action": "ROLL"
         },
         {
           "gw": 21,
           "action": "TRANSFER",
-          "route": "Gabriel → Silva + Groß → Rogers",
+          "route": "Muharemović → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Muharemović → Silva",
+              "out_id": 334,
+              "in_id": 566,
+              "uplift": 0.31,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 334,
+          "in_id": 566
+        }
+      ],
+      "expected_points": 278.7,
+      "p10_points": 237.25,
+      "p90_points": 322.26,
+      "expected_rank_after_path": 1.77,
+      "prob_gain_league_place": 0.436,
+      "prob_finish_ahead_each_rival": [
+        0.491,
+        0.74,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 66.85,
+      "next_two_gw_expected_points": 135.76,
+      "ending_bank": 0.1,
+      "ending_free_transfers": 4,
+      "first_transfer_incoming_starts": false,
+      "first_deadline_transfer_count": 3,
+      "utility_score": 276.278
+    },
+    {
+      "actions": [
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Wirtz → Manzambi + Evanilson → João Pedro + Ødegaard → Rogers",
+          "transfer_count": 3,
+          "transfers": [
+            {
+              "route": "Wirtz → Manzambi",
+              "out_id": 366,
+              "in_id": 53,
+              "uplift": 1.48,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Evanilson → João Pedro",
+              "out_id": 79,
+              "in_id": 165,
+              "uplift": 2.26,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Ødegaard → Rogers",
+              "out_id": 15,
+              "in_id": 40,
+              "uplift": 1.02,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 366,
+          "in_id": 53
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "ROLL"
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Gabriel → Silva + Groß → Tavernier",
           "transfer_count": 2,
           "transfers": [
             {
@@ -268,10 +345,10 @@
               "addresses_short_term_risk": false
             },
             {
-              "route": "Groß → Rogers",
+              "route": "Groß → Tavernier",
               "out_id": 124,
-              "in_id": 40,
-              "uplift": 0.31,
+              "in_id": 68,
+              "uplift": 0.3,
               "addresses_short_term_risk": false
             }
           ],
@@ -280,14 +357,14 @@
           "in_id": 566
         }
       ],
-      "expected_points": 272.38,
-      "p10_points": 232.75,
-      "p90_points": 311.73,
-      "expected_rank_after_path": 1.91,
-      "prob_gain_league_place": 0.343,
+      "expected_points": 279.05,
+      "p10_points": 237.16,
+      "p90_points": 323.14,
+      "expected_rank_after_path": 1.76,
+      "prob_gain_league_place": 0.443,
       "prob_finish_ahead_each_rival": [
-        0.399,
-        0.691,
+        0.499,
+        0.743,
         1.0,
         1.0,
         1.0,
@@ -295,13 +372,426 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 66.21,
-      "next_two_gw_expected_points": 135.4,
-      "ending_bank": 1.9,
+      "next_gw_expected_points": 66.85,
+      "next_two_gw_expected_points": 135.76,
+      "ending_bank": 2.1,
+      "ending_free_transfers": 3,
+      "first_transfer_incoming_starts": false,
+      "first_deadline_transfer_count": 3,
+      "utility_score": 276.277
+    },
+    {
+      "actions": [
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Wirtz → Manzambi + Evanilson → João Pedro + Ødegaard → Rogers",
+          "transfer_count": 3,
+          "transfers": [
+            {
+              "route": "Wirtz → Manzambi",
+              "out_id": 366,
+              "in_id": 53,
+              "uplift": 1.48,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Evanilson → João Pedro",
+              "out_id": 79,
+              "in_id": 165,
+              "uplift": 2.26,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Ødegaard → Rogers",
+              "out_id": 15,
+              "in_id": 40,
+              "uplift": 1.02,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 366,
+          "in_id": 53
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "ROLL"
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Gabriel → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Silva",
+              "out_id": 4,
+              "in_id": 566,
+              "uplift": 0.41,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 566
+        }
+      ],
+      "expected_points": 278.62,
+      "p10_points": 237.16,
+      "p90_points": 322.77,
+      "expected_rank_after_path": 1.76,
+      "prob_gain_league_place": 0.439,
+      "prob_finish_ahead_each_rival": [
+        0.497,
+        0.745,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 66.85,
+      "next_two_gw_expected_points": 135.76,
+      "ending_bank": 2.9,
       "ending_free_transfers": 4,
-      "first_transfer_incoming_starts": null,
-      "first_deadline_transfer_count": 0,
-      "utility_score": 269.475
+      "first_transfer_incoming_starts": false,
+      "first_deadline_transfer_count": 3,
+      "utility_score": 276.253
+    },
+    {
+      "actions": [
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Wirtz → Manzambi + Evanilson → João Pedro + Ødegaard → Rogers",
+          "transfer_count": 3,
+          "transfers": [
+            {
+              "route": "Wirtz → Manzambi",
+              "out_id": 366,
+              "in_id": 53,
+              "uplift": 1.48,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Evanilson → João Pedro",
+              "out_id": 79,
+              "in_id": 165,
+              "uplift": 2.26,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Ødegaard → Rogers",
+              "out_id": 15,
+              "in_id": 40,
+              "uplift": 1.02,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 366,
+          "in_id": 53
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "ROLL"
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Gabriel → Hall",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Hall",
+              "out_id": 4,
+              "in_id": 449,
+              "uplift": 0.29,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 449
+        }
+      ],
+      "expected_points": 278.37,
+      "p10_points": 238.68,
+      "p90_points": 321.47,
+      "expected_rank_after_path": 1.76,
+      "prob_gain_league_place": 0.436,
+      "prob_finish_ahead_each_rival": [
+        0.491,
+        0.746,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 66.85,
+      "next_two_gw_expected_points": 135.76,
+      "ending_bank": 3.0,
+      "ending_free_transfers": 4,
+      "first_transfer_incoming_starts": false,
+      "first_deadline_transfer_count": 3,
+      "utility_score": 276.186
+    },
+    {
+      "actions": [
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Wirtz → Manzambi + Evanilson → João Pedro + Ødegaard → Rogers",
+          "transfer_count": 3,
+          "transfers": [
+            {
+              "route": "Wirtz → Manzambi",
+              "out_id": 366,
+              "in_id": 53,
+              "uplift": 1.48,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Evanilson → João Pedro",
+              "out_id": 79,
+              "in_id": 165,
+              "uplift": 2.26,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Ødegaard → Rogers",
+              "out_id": 15,
+              "in_id": 40,
+              "uplift": 1.02,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 366,
+          "in_id": 53
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "ROLL"
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Vuskovic → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Vuskovic → Silva",
+              "out_id": 504,
+              "in_id": 566,
+              "uplift": 0.36,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 504,
+          "in_id": 566
+        }
+      ],
+      "expected_points": 278.53,
+      "p10_points": 237.39,
+      "p90_points": 322.53,
+      "expected_rank_after_path": 1.77,
+      "prob_gain_league_place": 0.433,
+      "prob_finish_ahead_each_rival": [
+        0.49,
+        0.745,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 66.85,
+      "next_two_gw_expected_points": 135.76,
+      "ending_bank": 0.1,
+      "ending_free_transfers": 4,
+      "first_transfer_incoming_starts": false,
+      "first_deadline_transfer_count": 3,
+      "utility_score": 276.158
+    },
+    {
+      "actions": [
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Wirtz → Manzambi + Evanilson → João Pedro + Ødegaard → Rogers",
+          "transfer_count": 3,
+          "transfers": [
+            {
+              "route": "Wirtz → Manzambi",
+              "out_id": 366,
+              "in_id": 53,
+              "uplift": 1.48,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Evanilson → João Pedro",
+              "out_id": 79,
+              "in_id": 165,
+              "uplift": 2.26,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Ødegaard → Rogers",
+              "out_id": 15,
+              "in_id": 40,
+              "uplift": 1.02,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 366,
+          "in_id": 53
+        },
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "ROLL"
+        },
+        {
+          "gw": 21,
+          "action": "ROLL"
+        }
+      ],
+      "expected_points": 278.04,
+      "p10_points": 237.57,
+      "p90_points": 321.49,
+      "expected_rank_after_path": 1.78,
+      "prob_gain_league_place": 0.433,
+      "prob_finish_ahead_each_rival": [
+        0.487,
+        0.739,
+        0.999,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 66.85,
+      "next_two_gw_expected_points": 135.76,
+      "ending_bank": 0.0,
+      "ending_free_transfers": 5,
+      "first_transfer_incoming_starts": false,
+      "first_deadline_transfer_count": 3,
+      "utility_score": 276.056
+    },
+    {
+      "actions": [
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Wirtz → Rogers",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Wirtz → Rogers",
+              "out_id": 366,
+              "in_id": 40,
+              "uplift": 0.97,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 366,
+          "in_id": 40
+        },
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Rogers → Manzambi + Evanilson → João Pedro",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Rogers → Manzambi",
+              "out_id": 40,
+              "in_id": 53,
+              "uplift": 0.77,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Evanilson → João Pedro",
+              "out_id": 79,
+              "in_id": 165,
+              "uplift": 1.8,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 40,
+          "in_id": 53
+        },
+        {
+          "gw": 20,
+          "action": "ROLL"
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "O'Nien → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "O'Nien → Silva",
+              "out_id": 539,
+              "in_id": 566,
+              "uplift": 0.55,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 539,
+          "in_id": 566
+        }
+      ],
+      "expected_points": 275.38,
+      "p10_points": 234.53,
+      "p90_points": 319.5,
+      "expected_rank_after_path": 1.84,
+      "prob_gain_league_place": 0.386,
+      "prob_finish_ahead_each_rival": [
+        0.441,
+        0.721,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 66.47,
+      "next_two_gw_expected_points": 135.5,
+      "ending_bank": 0.0,
+      "ending_free_transfers": 4,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 272.69
     },
     {
       "actions": [
@@ -312,38 +802,346 @@
         {
           "gw": 19,
           "action": "TRANSFER",
-          "route": "Ødegaard → Szoboszlai",
+          "route": "Wirtz → Manzambi + Evanilson → Isak + Ødegaard → Tavernier",
+          "transfer_count": 3,
+          "transfers": [
+            {
+              "route": "Wirtz → Manzambi",
+              "out_id": 366,
+              "in_id": 53,
+              "uplift": 1.48,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Evanilson → Isak",
+              "out_id": 79,
+              "in_id": 379,
+              "uplift": 1.16,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Ødegaard → Tavernier",
+              "out_id": 15,
+              "in_id": 68,
+              "uplift": 0.31,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 366,
+          "in_id": 53
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Isak → João Pedro + Tavernier → Rogers",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Isak → João Pedro",
+              "out_id": 379,
+              "in_id": 165,
+              "uplift": 0.89,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Tavernier → Rogers",
+              "out_id": 68,
+              "in_id": 40,
+              "uplift": 0.58,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 379,
+          "in_id": 165
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Gabriel → Silva",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Ødegaard → Szoboszlai",
+              "route": "Gabriel → Silva",
+              "out_id": 4,
+              "in_id": 566,
+              "uplift": 0.41,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 566
+        }
+      ],
+      "expected_points": 275.89,
+      "p10_points": 235.81,
+      "p90_points": 319.22,
+      "expected_rank_after_path": 1.83,
+      "prob_gain_league_place": 0.389,
+      "prob_finish_ahead_each_rival": [
+        0.448,
+        0.719,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 66.21,
+      "next_two_gw_expected_points": 135.42,
+      "ending_bank": 2.9,
+      "ending_free_transfers": 2,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 272.611
+    },
+    {
+      "actions": [
+        {
+          "gw": 18,
+          "action": "ROLL"
+        },
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Wirtz → Manzambi + Evanilson → Isak + Ødegaard → Tavernier",
+          "transfer_count": 3,
+          "transfers": [
+            {
+              "route": "Wirtz → Manzambi",
+              "out_id": 366,
+              "in_id": 53,
+              "uplift": 1.48,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Evanilson → Isak",
+              "out_id": 79,
+              "in_id": 379,
+              "uplift": 1.16,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Ødegaard → Tavernier",
               "out_id": 15,
-              "in_id": 368,
-              "uplift": 0.32,
+              "in_id": 68,
+              "uplift": 0.31,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 366,
+          "in_id": 53
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Isak → João Pedro + Tavernier → Rogers",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Isak → João Pedro",
+              "out_id": 379,
+              "in_id": 165,
+              "uplift": 0.89,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Tavernier → Rogers",
+              "out_id": 68,
+              "in_id": 40,
+              "uplift": 0.58,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 379,
+          "in_id": 165
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Vuskovic → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Vuskovic → Silva",
+              "out_id": 504,
+              "in_id": 566,
+              "uplift": 0.36,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 504,
+          "in_id": 566
+        }
+      ],
+      "expected_points": 275.8,
+      "p10_points": 236.18,
+      "p90_points": 318.77,
+      "expected_rank_after_path": 1.84,
+      "prob_gain_league_place": 0.389,
+      "prob_finish_ahead_each_rival": [
+        0.448,
+        0.716,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 66.21,
+      "next_two_gw_expected_points": 135.42,
+      "ending_bank": 0.1,
+      "ending_free_transfers": 2,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 272.556
+    },
+    {
+      "actions": [
+        {
+          "gw": 18,
+          "action": "TRANSFER",
+          "route": "Wirtz → Rogers",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Wirtz → Rogers",
+              "out_id": 366,
+              "in_id": 40,
+              "uplift": 0.97,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 366,
+          "in_id": 40
+        },
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Rogers → Manzambi + Evanilson → João Pedro",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Rogers → Manzambi",
+              "out_id": 40,
+              "in_id": 53,
+              "uplift": 0.77,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Evanilson → João Pedro",
+              "out_id": 79,
+              "in_id": 165,
+              "uplift": 1.8,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 40,
+          "in_id": 53
+        },
+        {
+          "gw": 20,
+          "action": "ROLL"
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Ødegaard → Tavernier",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Ødegaard → Tavernier",
+              "out_id": 15,
+              "in_id": 68,
+              "uplift": 0.49,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 15,
-          "in_id": 368
-        },
+          "in_id": 68
+        }
+      ],
+      "expected_points": 275.23,
+      "p10_points": 233.87,
+      "p90_points": 318.32,
+      "expected_rank_after_path": 1.84,
+      "prob_gain_league_place": 0.388,
+      "prob_finish_ahead_each_rival": [
+        0.445,
+        0.72,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 66.47,
+      "next_two_gw_expected_points": 135.5,
+      "ending_bank": 1.4,
+      "ending_free_transfers": 4,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 272.489
+    },
+    {
+      "actions": [
         {
-          "gw": 20,
+          "gw": 18,
           "action": "TRANSFER",
-          "route": "Szoboszlai → Manzambi",
+          "route": "Wirtz → Rogers",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Szoboszlai → Manzambi",
-              "out_id": 368,
-              "in_id": 53,
-              "uplift": 0.23,
+              "route": "Wirtz → Rogers",
+              "out_id": 366,
+              "in_id": 40,
+              "uplift": 0.97,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 368,
+          "out_id": 366,
+          "in_id": 40
+        },
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Rogers → Manzambi + Evanilson → João Pedro",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Rogers → Manzambi",
+              "out_id": 40,
+              "in_id": 53,
+              "uplift": 0.77,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Evanilson → João Pedro",
+              "out_id": 79,
+              "in_id": 165,
+              "uplift": 1.8,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 40,
           "in_id": 53
+        },
+        {
+          "gw": 20,
+          "action": "ROLL"
         },
         {
           "gw": 21,
@@ -355,7 +1153,7 @@
               "route": "Groß → Tavernier",
               "out_id": 124,
               "in_id": 68,
-              "uplift": 0.29,
+              "uplift": 0.49,
               "addresses_short_term_risk": false
             }
           ],
@@ -364,112 +1162,28 @@
           "in_id": 68
         }
       ],
-      "expected_points": 271.88,
-      "p10_points": 233.42,
-      "p90_points": 311.5,
-      "expected_rank_after_path": 1.91,
-      "prob_gain_league_place": 0.34,
+      "expected_points": 275.07,
+      "p10_points": 233.87,
+      "p90_points": 318.49,
+      "expected_rank_after_path": 1.84,
+      "prob_gain_league_place": 0.389,
       "prob_finish_ahead_each_rival": [
-        0.399,
-        0.69,
-        1.0,
+        0.444,
+        0.72,
+        0.999,
         1.0,
         1.0,
         1.0,
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 66.21,
-      "next_two_gw_expected_points": 135.4,
-      "ending_bank": 0.4,
-      "ending_free_transfers": 5,
-      "first_transfer_incoming_starts": null,
-      "first_deadline_transfer_count": 0,
-      "utility_score": 269.458
-    },
-    {
-      "actions": [
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "Ødegaard → Manzambi + O'Nien → Van den Berg",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Ødegaard → Manzambi",
-              "out_id": 15,
-              "in_id": 53,
-              "uplift": 0.24,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "O'Nien → Van den Berg",
-              "out_id": 539,
-              "in_id": 85,
-              "uplift": 0.32,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 15,
-          "in_id": 53
-        },
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "ROLL"
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Gabriel → Silva + Groß → Rogers",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Gabriel → Silva",
-              "out_id": 4,
-              "in_id": 566,
-              "uplift": 0.41,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Groß → Rogers",
-              "out_id": 124,
-              "in_id": 40,
-              "uplift": 0.31,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 566
-        }
-      ],
-      "expected_points": 272.38,
-      "p10_points": 232.63,
-      "p90_points": 311.14,
-      "expected_rank_after_path": 1.93,
-      "prob_gain_league_place": 0.339,
-      "prob_finish_ahead_each_rival": [
-        0.394,
-        0.679,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.38,
-      "next_two_gw_expected_points": 135.41,
-      "ending_bank": 0.9,
+      "next_gw_expected_points": 66.47,
+      "next_two_gw_expected_points": 135.5,
+      "ending_bank": 0.6,
       "ending_free_transfers": 4,
-      "first_transfer_incoming_starts": false,
-      "first_deadline_transfer_count": 2,
-      "utility_score": 269.376
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 272.338
     },
     {
       "actions": [
@@ -480,66 +1194,73 @@
         {
           "gw": 19,
           "action": "TRANSFER",
-          "route": "Ødegaard → Szoboszlai",
-          "transfer_count": 1,
+          "route": "Wirtz → Manzambi + Evanilson → Isak + Ødegaard → Tavernier",
+          "transfer_count": 3,
           "transfers": [
             {
-              "route": "Ødegaard → Szoboszlai",
+              "route": "Wirtz → Manzambi",
+              "out_id": 366,
+              "in_id": 53,
+              "uplift": 1.48,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Evanilson → Isak",
+              "out_id": 79,
+              "in_id": 379,
+              "uplift": 1.16,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Ødegaard → Tavernier",
               "out_id": 15,
-              "in_id": 368,
-              "uplift": 0.32,
+              "in_id": 68,
+              "uplift": 0.31,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 15,
-          "in_id": 368
+          "out_id": 366,
+          "in_id": 53
         },
         {
           "gw": 20,
           "action": "TRANSFER",
-          "route": "Szoboszlai → Manzambi",
-          "transfer_count": 1,
+          "route": "Isak → João Pedro + Tavernier → Rogers",
+          "transfer_count": 2,
           "transfers": [
             {
-              "route": "Szoboszlai → Manzambi",
-              "out_id": 368,
-              "in_id": 53,
-              "uplift": 0.23,
+              "route": "Isak → João Pedro",
+              "out_id": 379,
+              "in_id": 165,
+              "uplift": 0.89,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Tavernier → Rogers",
+              "out_id": 68,
+              "in_id": 40,
+              "uplift": 0.58,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 368,
-          "in_id": 53
+          "out_id": 379,
+          "in_id": 165
         },
         {
           "gw": 21,
-          "action": "TRANSFER",
-          "route": "Gabriel → Silva",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Silva",
-              "out_id": 4,
-              "in_id": 566,
-              "uplift": 0.41,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 566
+          "action": "ROLL"
         }
       ],
-      "expected_points": 271.84,
-      "p10_points": 233.44,
-      "p90_points": 310.73,
-      "expected_rank_after_path": 1.92,
-      "prob_gain_league_place": 0.343,
+      "expected_points": 275.31,
+      "p10_points": 235.5,
+      "p90_points": 318.88,
+      "expected_rank_after_path": 1.86,
+      "prob_gain_league_place": 0.377,
       "prob_finish_ahead_each_rival": [
-        0.394,
-        0.684,
+        0.436,
+        0.707,
         1.0,
         1.0,
         1.0,
@@ -548,656 +1269,12 @@
         1.0
       ],
       "next_gw_expected_points": 66.21,
-      "next_two_gw_expected_points": 135.4,
-      "ending_bank": 4.1,
-      "ending_free_transfers": 5,
-      "first_transfer_incoming_starts": null,
-      "first_deadline_transfer_count": 0,
-      "utility_score": 269.374
-    },
-    {
-      "actions": [
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "Ødegaard → Manzambi + O'Nien → Van den Berg",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Ødegaard → Manzambi",
-              "out_id": 15,
-              "in_id": 53,
-              "uplift": 0.24,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "O'Nien → Van den Berg",
-              "out_id": 539,
-              "in_id": 85,
-              "uplift": 0.32,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 15,
-          "in_id": 53
-        },
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "ROLL"
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Gabriel → Silva + Rudoni → Rogers",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Gabriel → Silva",
-              "out_id": 4,
-              "in_id": 566,
-              "uplift": 0.41,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Rudoni → Rogers",
-              "out_id": 183,
-              "in_id": 40,
-              "uplift": 0.31,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 566
-        }
-      ],
-      "expected_points": 272.36,
-      "p10_points": 232.71,
-      "p90_points": 311.14,
-      "expected_rank_after_path": 1.93,
-      "prob_gain_league_place": 0.339,
-      "prob_finish_ahead_each_rival": [
-        0.394,
-        0.678,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.38,
-      "next_two_gw_expected_points": 135.41,
+      "next_two_gw_expected_points": 135.42,
       "ending_bank": 0.0,
-      "ending_free_transfers": 4,
-      "first_transfer_incoming_starts": false,
-      "first_deadline_transfer_count": 2,
-      "utility_score": 269.368
-    },
-    {
-      "actions": [
-        {
-          "gw": 18,
-          "action": "ROLL"
-        },
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "Ødegaard → Szoboszlai",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Ødegaard → Szoboszlai",
-              "out_id": 15,
-              "in_id": 368,
-              "uplift": 0.32,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 15,
-          "in_id": 368
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Szoboszlai → Manzambi",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Szoboszlai → Manzambi",
-              "out_id": 368,
-              "in_id": 53,
-              "uplift": 0.23,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 368,
-          "in_id": 53
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Vuskovic → Silva",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Vuskovic → Silva",
-              "out_id": 504,
-              "in_id": 566,
-              "uplift": 0.36,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 504,
-          "in_id": 566
-        }
-      ],
-      "expected_points": 271.75,
-      "p10_points": 233.98,
-      "p90_points": 311.69,
-      "expected_rank_after_path": 1.92,
-      "prob_gain_league_place": 0.337,
-      "prob_finish_ahead_each_rival": [
-        0.396,
-        0.681,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.21,
-      "next_two_gw_expected_points": 135.4,
-      "ending_bank": 1.3,
-      "ending_free_transfers": 5,
+      "ending_free_transfers": 3,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 269.356
-    },
-    {
-      "actions": [
-        {
-          "gw": 18,
-          "action": "ROLL"
-        },
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "Ødegaard → Szoboszlai",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Ødegaard → Szoboszlai",
-              "out_id": 15,
-              "in_id": 368,
-              "uplift": 0.32,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 15,
-          "in_id": 368
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Szoboszlai → Manzambi",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Szoboszlai → Manzambi",
-              "out_id": 368,
-              "in_id": 53,
-              "uplift": 0.23,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 368,
-          "in_id": 53
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Muharemović → Silva",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Muharemović → Silva",
-              "out_id": 334,
-              "in_id": 566,
-              "uplift": 0.31,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 334,
-          "in_id": 566
-        }
-      ],
-      "expected_points": 271.68,
-      "p10_points": 232.67,
-      "p90_points": 311.79,
-      "expected_rank_after_path": 1.93,
-      "prob_gain_league_place": 0.338,
-      "prob_finish_ahead_each_rival": [
-        0.396,
-        0.678,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.21,
-      "next_two_gw_expected_points": 135.4,
-      "ending_bank": 1.3,
-      "ending_free_transfers": 5,
-      "first_transfer_incoming_starts": null,
-      "first_deadline_transfer_count": 0,
-      "utility_score": 269.12
-    },
-    {
-      "actions": [
-        {
-          "gw": 18,
-          "action": "ROLL"
-        },
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "Ødegaard → Szoboszlai",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Ødegaard → Szoboszlai",
-              "out_id": 15,
-              "in_id": 368,
-              "uplift": 0.32,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 15,
-          "in_id": 368
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Szoboszlai → Manzambi",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Szoboszlai → Manzambi",
-              "out_id": 368,
-              "in_id": 53,
-              "uplift": 0.23,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 368,
-          "in_id": 53
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Gabriel → Hall",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Hall",
-              "out_id": 4,
-              "in_id": 449,
-              "uplift": 0.29,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 449
-        }
-      ],
-      "expected_points": 271.65,
-      "p10_points": 233.03,
-      "p90_points": 310.64,
-      "expected_rank_after_path": 1.94,
-      "prob_gain_league_place": 0.331,
-      "prob_finish_ahead_each_rival": [
-        0.387,
-        0.674,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.21,
-      "next_two_gw_expected_points": 135.4,
-      "ending_bank": 4.2,
-      "ending_free_transfers": 5,
-      "first_transfer_incoming_starts": null,
-      "first_deadline_transfer_count": 0,
-      "utility_score": 269.071
-    },
-    {
-      "actions": [
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "Ødegaard → Manzambi + O'Nien → Van den Berg",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Ødegaard → Manzambi",
-              "out_id": 15,
-              "in_id": 53,
-              "uplift": 0.24,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "O'Nien → Van den Berg",
-              "out_id": 539,
-              "in_id": 85,
-              "uplift": 0.32,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 15,
-          "in_id": 53
-        },
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "ROLL"
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Vuskovic → Silva",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Vuskovic → Silva",
-              "out_id": 504,
-              "in_id": 566,
-              "uplift": 0.36,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 504,
-          "in_id": 566
-        }
-      ],
-      "expected_points": 271.76,
-      "p10_points": 232.39,
-      "p90_points": 311.15,
-      "expected_rank_after_path": 1.95,
-      "prob_gain_league_place": 0.329,
-      "prob_finish_ahead_each_rival": [
-        0.381,
-        0.672,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.38,
-      "next_two_gw_expected_points": 135.41,
-      "ending_bank": 0.3,
-      "ending_free_transfers": 5,
-      "first_transfer_incoming_starts": false,
-      "first_deadline_transfer_count": 2,
-      "utility_score": 269.047
-    },
-    {
-      "actions": [
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "Ødegaard → Manzambi + O'Nien → Van den Berg",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Ødegaard → Manzambi",
-              "out_id": 15,
-              "in_id": 53,
-              "uplift": 0.24,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "O'Nien → Van den Berg",
-              "out_id": 539,
-              "in_id": 85,
-              "uplift": 0.32,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 15,
-          "in_id": 53
-        },
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "ROLL"
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Gabriel → Silva",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Silva",
-              "out_id": 4,
-              "in_id": 566,
-              "uplift": 0.41,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 566
-        }
-      ],
-      "expected_points": 271.84,
-      "p10_points": 231.11,
-      "p90_points": 311.46,
-      "expected_rank_after_path": 1.94,
-      "prob_gain_league_place": 0.335,
-      "prob_finish_ahead_each_rival": [
-        0.388,
-        0.671,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.38,
-      "next_two_gw_expected_points": 135.41,
-      "ending_bank": 3.1,
-      "ending_free_transfers": 5,
-      "first_transfer_incoming_starts": false,
-      "first_deadline_transfer_count": 2,
-      "utility_score": 268.997
-    },
-    {
-      "actions": [
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "Ødegaard → Manzambi + O'Nien → Van den Berg",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Ødegaard → Manzambi",
-              "out_id": 15,
-              "in_id": 53,
-              "uplift": 0.24,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "O'Nien → Van den Berg",
-              "out_id": 539,
-              "in_id": 85,
-              "uplift": 0.32,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 15,
-          "in_id": 53
-        },
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "ROLL"
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Muharemović → Silva",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Muharemović → Silva",
-              "out_id": 334,
-              "in_id": 566,
-              "uplift": 0.31,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 334,
-          "in_id": 566
-        }
-      ],
-      "expected_points": 271.69,
-      "p10_points": 231.23,
-      "p90_points": 310.48,
-      "expected_rank_after_path": 1.95,
-      "prob_gain_league_place": 0.335,
-      "prob_finish_ahead_each_rival": [
-        0.384,
-        0.666,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.38,
-      "next_two_gw_expected_points": 135.41,
-      "ending_bank": 0.3,
-      "ending_free_transfers": 5,
-      "first_transfer_incoming_starts": false,
-      "first_deadline_transfer_count": 2,
-      "utility_score": 268.835
-    },
-    {
-      "actions": [
-        {
-          "gw": 18,
-          "action": "TRANSFER",
-          "route": "Ødegaard → Manzambi + O'Nien → Van den Berg",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Ødegaard → Manzambi",
-              "out_id": 15,
-              "in_id": 53,
-              "uplift": 0.24,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "O'Nien → Van den Berg",
-              "out_id": 539,
-              "in_id": 85,
-              "uplift": 0.32,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 15,
-          "in_id": 53
-        },
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "ROLL"
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Gabriel → Hall",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Hall",
-              "out_id": 4,
-              "in_id": 449,
-              "uplift": 0.29,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 449
-        }
-      ],
-      "expected_points": 271.65,
-      "p10_points": 230.68,
-      "p90_points": 310.95,
-      "expected_rank_after_path": 1.94,
-      "prob_gain_league_place": 0.329,
-      "prob_finish_ahead_each_rival": [
-        0.388,
-        0.668,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 66.38,
-      "next_two_gw_expected_points": 135.41,
-      "ending_bank": 3.2,
-      "ending_free_transfers": 5,
-      "first_transfer_incoming_starts": false,
-      "first_deadline_transfer_count": 2,
-      "utility_score": 268.766
+      "utility_score": 272.295
     }
   ],
   "method_note": "Each path is scored with the actual squad owned in each Gameweek. A deadline may use one, two or three transfers up to the available free-transfer bank; a no-FT state retains only a single-hit contingency. Current-deadline hits use live FT state. Early-season extremes are shrunk toward priors. Legal XI selection uses the shared captaincy model. Monte Carlo sampling is lighter midweek and increases close to the official FPL deadline without changing decision thresholds."
