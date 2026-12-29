@@ -90,7 +90,8 @@ def choose_captain(squad, xi_ids, gw, exp_for_gw):
 def lineup_expected(path_module, squad, gw, exp):
     """Legal XI from the existing lineup optimiser + captain from this shared model."""
     means = {k: v[0] for k, v in exp.get(gw, {}).items()}
-    xi, _ = path_module.best_xi(squad, means)
+    from selection_quality import choose, boosted
+    xi = choose(path_module, squad, gw, exp.get(gw,{}), boosted(gw))
     ids = [path_module.pid(p) for p in xi]
     cap_id = choose_captain(squad, ids, gw, exp.get(gw, {}))
     score = sum(means.get(x, 0) for x in ids) + means.get(cap_id, 0)
