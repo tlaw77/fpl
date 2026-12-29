@@ -63,8 +63,10 @@ class Lineup:
     def __init__(self, squad, xi, cap, gw, exp):
         self.xi, self.cap = xi, cap
         self.pos = {int(p['player_id']): p['position'] for p in squad}
+        from selection_quality import priority
+        players = {int(p['player_id']):p for p in squad}
         self.bench = sorted((i for i in self.pos if i not in xi),
-                            key=lambda i: -exp[gw].get(i, (0,))[0])
+                            key=lambda i: -priority(players[i],exp[gw]))
         ranked = ranked_candidates(squad, xi, gw, exp[gw])
         self.vice = next((p['player_id'] for p in ranked if p['player_id'] != cap), 0)
         self.cache = {}
