@@ -108,6 +108,17 @@ def build_transfer_options(paths, adaptive, next_gw, remaining_ft, ft_cap):
     return output
 
 
+def first_known(*values):
+    return next(value for value in values if value is not None)
+
+
+def recorded_boost(latest):
+    return bool(latest.get('next_gw')) and any(
+        move.get('event') == latest['next_gw'] and move.get('chip') == 'bboost'
+        for move in latest.get('current_squad_transfers') or []
+    )
+
+
 def hit_timing_gate(options, route, hit_cost, required_edge):
     """A paid move must also beat waiting with future free transfers available.
 
@@ -315,9 +326,11 @@ def run():
     measured_target_support = incoming.count(measured_target)
 
     maturity = n(sim.get('season_maturity_weight'), n(paths.get('season_maturity_weight'), .25))
-    hit_cost = int(latest.get('next_transfer_hit_cost') or sim.get('next_transfer_hit_cost') or 0)
+    hit_cost = int(first_known(latest.get('next_transfer_hit_cost'), sim.get('next_transfer_hit_cost'), 0))
     ft_cap = max(1, int(latest.get('free_transfer_cap') or DEFAULT_FREE_TRANSFER_CAP))
-    ft_before = int(latest.get('free_transfers_available_before_moves') or latest.get('free_transfers_next_gw') or (latest.get('me') or {}).get('free_transfers_next_gw') or 1)
+    ft_before = int(first_known(latest.get('free_transfers_available_before_moves'),
+                                latest.get('free_transfers_next_gw'),
+                                (latest.get('me') or {}).get('free_transfers_next_gw'), 1))
     remaining_ft = int(latest.get('free_transfers_remaining_next_gw') if latest.get('free_transfers_remaining_next_gw') is not None else ft_before)
     completed = completed_current_transfer(latest)
     timing = fixture_timing(sim_route, latest, player_pool)
@@ -600,6 +613,14 @@ def run():
             chip_reason = ' '.join(notes + [chip_reason])
             execution_reason = ' '.join(notes + [execution_reason or ''])
 
+    missing_wait = bool(hit_cost and not hit_timing['clear'] and hit_timing['edge_vs_wait'] is None)
+    if recorded_boost(latest) and not latest.get('confirmed_wildcard'):
+        chip_action, chip_review = 'VERIFY', None
+        chip_reason = 'Bench Boost recorded. Verify activation and all 15 players in FPL.'
+        execution_reason = chip_reason
+        execution_ready = False
+        if action == 'HOLD' and missing_wait and not blocked:
+            reason = f'Hold. No valid comparison with waiting justifies another −{hit_cost} points.'
     output = {
         'budget_blocked': {k: blocked[k] for k in ('route','transfers','out_id','in_id','out_player_id','in_player_id') if k in blocked} if blocked else None,
         'budget_step': {'route': sim_route, 'out_id': sim_top.get('out_player_id'), 'in_id': sim_top.get('in_player_id')} if transfer_clears else None,
@@ -612,6 +633,7 @@ def run():
             'action': action,
             'headline': headline,
             'confidence': confidence,
+            'comparison_incomplete': missing_wait,
             'execution_ready': execution_ready,
             'execution_reason': execution_reason,
             'reason': reason,
