@@ -62,6 +62,29 @@ function outlook(f){
  '<p>Adjustments start after eight verified weeks with matching squads. The most recent 12 eligible weeks count. Red-card fixtures are excluded and corrections are capped at ±3%.</p></details>';
 }
 
+function trend(rows){
+ const gaps=rows.map(({result:r,forecast:f})=>Math.round((r.actual-f.expected)*100));
+ const span=Math.max(1,...gaps.map(Math.abs));
+ const color=v=>v>0?'#58dfcf':v<0?'#ff998c':'#bdcde0';
+ const label=v=>'<strong style="color:'+color(v)+'">'+sign(v/100)+'</strong>';
+ const avg=i=>i>=2&&rows[i].result.gw-rows[i-2].result.gw===2
+  ?Math.round(sum(gaps.slice(i-2,i+1),x=>x)/3):null;
+ const end=rows.length-1,now=avg(end),prev=avg(end-1);
+ const direction=prev===null||now===null?'':now>prev?' ↑ rising':now<prev?' ↓ falling':' → steady';
+ let streak=1;
+ while(streak<=end&&rows[end].result.gw-rows[end-streak].result.gw===streak&&Math.sign(gaps[end-streak])===Math.sign(gaps[end]))streak++;
+ const run=streak>1?streak+' straight weeks':'Latest week';
+ const grid='display:grid;grid-template-columns:3em 1fr 5em 5em;align-items:center;text-align:right;font-size:12px;font-variant-numeric:tabular-nums;line-height:2.1';
+ return '<h3>Actual vs forecast · '+label(sum(gaps,x=>x))+' pts</h3>'+
+ '<p>'+run+(gaps[end]>0?' above':gaps[end]<0?' below':' on')+' forecast.'+
+ (now===null?'':' 3-week average '+label(now)+direction+(direction?' (was '+sign(prev/100)+')':'')+'.')+'</p>'+
+ '<div style="'+grid+'"><b style="text-align:left">GW</b><span style="text-align:center">−　 0　 +</span><b>Gap</b><b>3 GW avg</b>'+
+ gaps.map((v,i)=>'<span style="text-align:left">'+Number(rows[i].result.gw)+(rows[i].result.matched?'':'†')+'</span>'+
+ '<span aria-hidden="true" style="position:relative;height:100%;background:linear-gradient(to right,transparent 50%,#7589a3 50% calc(50% + 1px),transparent calc(50% + 1px))">'+
+ '<i style="position:absolute;top:28%;height:44%;border-radius:3px;background:'+color(v)+';'+(v<0?'right':'left')+':50%;width:'+Math.abs(v)*50/span+'%"></i></span>'+
+ label(v)+(avg(i)===null?'<span>—</span>':label(avg(i)))).join('')+'</div>'+
+ '<small>Gap = actual after hits minus original forecast. † Squad changed. Average uses three consecutive weeks in view.</small>';
+}
 function draw(){
  const all=Object.values(weeks).filter(w=>w.result&&w.forecast).sort((a,b)=>a.result.gw-b.result.gw);
  const rows=all.slice(-limit),latest=Object.values(weeks).filter(w=>w.forecast&&!w.result).at(-1)?.forecast;
@@ -119,6 +142,7 @@ function draw(){
  <h2>${actual} points earned</h2>
  ${[3,5,7,10,38].map(n=>'<button data-range="'+n+'" aria-pressed="'+(limit===n)+'">'+(n===38?'Season':n+' GW')+'</button>').join('')}
  <p>${rows.length} archived weeks · coverage starts GW${all[0].result.gw}. ${best-actual} selection points and ${ceiling-best} captain points available with hindsight.</p>
+ ${trend(rows)}
  <div class="pr-chart" aria-hidden="true">${chart}</div>
  <p><span style="color:#9bafff">■ Forecast</span>　<span style="color:#58dfcf">■ Actual</span>　■ Potential</p>
  ${table(['GW','Forecast','Actual','Best XI','Potential'],rows.map(({result:r,forecast:f})=>[r.gw+(r.matched?'':'†'),f.expected,r.actual,r.best,r.ceiling]).concat([['Total',num(sum(rows,w=>w.forecast.expected)),actual,best,ceiling]]))}
