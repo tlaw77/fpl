@@ -3,7 +3,7 @@
 const host=document.getElementById('performance-review');
 if(!host)return;
 const root='https://raw.githubusercontent.com/tlaw77/fpl/main/';
-let weeks={},limit=7,clean=false;
+let weeks={},limit=7,clean=false,minutes={};
 const esc=x=>String(x??'—').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const num=x=>Number.isFinite(x)?Number(x.toFixed(2)):'—';
@@ -48,13 +48,13 @@ function outlook(f){
  const added=f.xi.filter(id=>!q.baseline.includes(id)),dropped=q.baseline.filter(id=>!f.xi.includes(id));
  const desc=q.boost?'Bench Boost bypasses the lineup tie-break. All 15 players count.':
    (added.length?'Close call · '+names(added)+' in for '+names(dropped):'The projected XI stands after checking close calls.')+' Outfield bench order · '+names(f.bench.filter(id=>q.profiles[id]?.pos!=='GKP'));
- const ordered=[...f.xi,...f.bench].map(i=>q.profiles[i]).filter(Boolean);
+ const ordered=[...f.xi,...f.bench].filter(i=>q.profiles[i]).map(i=>({...q.profiles[i],mins:minutes[i]}));
  const clubs=new Map();
  ordered.slice(0,q.boost?15:11).filter(p=>p.club&&['GKP','DEF'].includes(p.pos)).forEach(p=>clubs.set(p.club,(clubs.get(p.club)||0)+1));
  const stacks=[...clubs].filter(([,n])=>n>1).map(([club,n])=>club+' × '+n);
  return '<h3>Selection outlook</h3><p>'+esc(desc)+'</p>'+
- table(['Player','Start','≤2 pts','6+','10+'],ordered.map(p=>[p.name,pct(p.start),pct(p.low),pct(p.six),pct(p.haul)]))+
- '<p>Start is estimated from recent minutes. Scoring chances approximate the simulation’s gamma distribution using rounded points. They are model estimates, not observed frequencies.</p>'+
+ table(['Player','Start','Mins','≤2','6+','10+'],ordered.map(p=>[p.name,pct(p.start),p.mins==null?'—':Math.round(p.mins),pct(p.low),pct(p.six),pct(p.haul)]))+
+ '<p>Start uses the last three league starts with a prior. Mins is projected playing time. Neither accounts for late team news. Scoring chances approximate the simulation’s gamma distribution using rounded points. They are model estimates, not observed frequencies.</p>'+
  '<p>Shared clean-sheet exposure · '+esc(stacks.join(', ')||'None')+'</p>'+
  '<details><summary>How the selection is made</summary><p>One legal swap can give up at most 0.15 xP. The comparison considers starts, attacking role, low scores, hauls and defenders sharing a clean sheet. Bench priority accounts for cameo risk.</p>'+
  table(['Player','xP','Role'],ordered.map(p=>[p.name,p.xp,p.attack]))+
@@ -157,6 +157,7 @@ async function start(){
       if(history.ok)for(const [k,v] of Object.entries(await history.json()))if(w[k])w[k].rivals??=v;
      }catch(e){console.warn('Rival history',e)}
     }
+    minutes={};if(data.next_gw&&w[data.next_gw]?.forecast?.at===data.generated_at_utc)for(const p of [...(data.xi_projection||[]),...(data.selection_rationale||[])])minutes[p.player_id]=p.minutes_review?.expected_minutes;
     weeks=w;draw();return
    }
   }catch(e){console.warn('Performance refresh',e)}
