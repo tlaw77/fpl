@@ -20,6 +20,48 @@ function delta(g,m,n){
  }
  return total;
 }
+function opponentReview(rows){
+ const byId=new Map();
+ for(const {result:r,rivals=[]} of rows){
+  for(const [id,name,score,captain,chip,rank] of rivals){
+   if(!Number.isFinite(score))continue;
+   const a=byId.get(id)||{name,n:0,pts:0,delta:0,match:0,chips:[],different:0};
+   a.n++;a.pts+=score;a.delta+=r.actual-score;a.rank=rank;
+   if(captain===r.captain)a.match++;else a.different+=r.actual-score;
+   if(chip)a.chips.push('GW'+r.gw+' '+(chips[chip]||chip));
+   byId.set(id,a);
+  }
+ }
+ const list=[...byId.values()].sort((a,b)=>a.rank-b.rank);
+ if(!list.length)return '<p>Waiting for opponent records.</p>';
+ return table(['Rival','Net pts','Our lead¹','Same C'],list.map(a=>[a.name,a.pts,sign(a.delta),a.match+'/'+a.n]))+
+ '<p>¹ Our points minus theirs over shared weeks, after hits. Same C counts matching captains. Ordered by latest league rank.</p>'+
+ '<details><summary>Chips and captain differences</summary>'+
+ table(['Rival','Chips used','Our lead with different C'],list.map(a=>[a.name,a.chips.join(', ')||'None',a.n>a.match?sign(a.different):'—']))+
+ '<p>These are whole-team margins for weeks with different captains. They include other selections.</p></details>';
+}
+function outlook(f){
+ const q=f?.quality;
+ if(!q?.profiles)return '';
+ const pct=n=>Number.isFinite(n)?Math.round(100*n)+'%':'—';
+ const names=ids=>ids.map(id=>q.profiles[id]?.name).join(', ');
+ const added=f.xi.filter(id=>!q.baseline.includes(id)),dropped=q.baseline.filter(id=>!f.xi.includes(id));
+ const desc=q.boost?'Bench Boost bypasses the lineup tie-break. All 15 players count.':
+   (added.length?'Close call · '+names(added)+' in for '+names(dropped):'The projected XI stands after checking close calls.')+' Outfield bench order · '+names(f.bench.filter(id=>q.profiles[id]?.pos!=='GKP'));
+ const ordered=[...f.xi,...f.bench].map(i=>q.profiles[i]).filter(Boolean);
+ const clubs=new Map();
+ ordered.slice(0,q.boost?15:11).filter(p=>p.club&&['GKP','DEF'].includes(p.pos)).forEach(p=>clubs.set(p.club,(clubs.get(p.club)||0)+1));
+ const stacks=[...clubs].filter(([,n])=>n>1).map(([club,n])=>club+' × '+n);
+ return '<h3>Selection outlook</h3><p>'+esc(desc)+'</p>'+
+ table(['Player','Start','≤2 pts','6+','10+'],ordered.map(p=>[p.name,pct(p.start),pct(p.low),pct(p.six),pct(p.haul)]))+
+ '<p>Start is estimated from recent minutes. Scoring chances approximate the simulation’s gamma distribution using rounded points. They are model estimates, not observed frequencies.</p>'+
+ '<p>Shared clean-sheet exposure · '+esc(stacks.join(', ')||'None')+'</p>'+
+ '<details><summary>How the selection is made</summary><p>One legal swap can give up at most 0.15 xP. The comparison considers starts, attacking role, low scores, hauls and defenders sharing a clean sheet. Bench priority accounts for cameo risk.</p>'+
+ table(['Player','xP','Role'],ordered.map(p=>[p.name,p.xp,p.attack]))+
+ '<h4>Position calibration</h4>'+table(['Position','Eligible weeks','Adjustment'],Object.entries(q.calibration).map(([pos,a])=>[pos,a.weeks,sign(100*(a.factor-1))+'%']))+
+ '<p>Adjustments start after eight verified weeks with matching squads. The most recent 12 eligible weeks count. Red-card fixtures are excluded and corrections are capped at ±3%.</p></details>';
+}
+
 function draw(){
  const all=Object.values(weeks).filter(w=>w.result&&w.forecast).sort((a,b)=>a.result.gw-b.result.gw);
  const rows=all.slice(-limit),latest=Object.values(weeks).filter(w=>w.forecast&&!w.result).at(-1)?.forecast;
@@ -82,6 +124,7 @@ function draw(){
  ${table(['GW','Forecast','Actual','Best XI','Potential'],rows.map(({result:r,forecast:f})=>[r.gw+(r.matched?'':'†'),f.expected,r.actual,r.best,r.ceiling]).concat([['Total',num(sum(rows,w=>w.forecast.expected)),actual,best,ceiling]]))}
  <p>† Squad changed after the forecast. Best XI keeps the effective captain. Potential also optimises captaincy. Actual and hindsight totals include hits. Forecast is before hits.</p>
  ${latest?'<h3>GW'+latest.gw+' · '+esc(chips[latest.chip]||'Current forecast')+'</h3><p>'+latest.expected+' xP · Captain '+esc(latest.captain)+' · '+esc(latest.at.slice(0,16).replace('T',' '))+' UTC</p><p>'+esc(latest.moves.map(m=>m.join(' → ')).join(', '))+'</p>'+(latest.chip==='bboost'?'<p>All 15 players count. Bench order has no scoring effect.</p>':edge(latest)):''}
+ ${outlook(latest)}
  <h3>Captaincy</h3><p>Replay against the recorded captain bonus over ${eligible.length} eligible weeks. Keep Haaland when the forecast advantage is below the threshold. Historical fitness checks are unavailable.</p>
  ${table(['0.5 xP','0.75 xP','1 xP','Always Haaland'],[ [.5,.75,1,Infinity].map(t=>sign(comparison(t))) ])}
  <p>The new rule uses 0.5 xP when Haaland is in the XI, fit and scheduled. These results are in-sample.</p>
@@ -92,6 +135,7 @@ function draw(){
  ${table(['Position','Samples','Avg error','Avg absolute'],['GKP','DEF','MID','FWD'].map(pos=>{const a=samples.filter(x=>x.pos===pos);return [pos,a.length,bias(a),a.length?num(sum(a,x=>Math.abs(x.diff))/a.length):'—']}))}
  <details><summary>Player trends · two or more observations</summary>${table(['Player','Weeks','Avg error'],repeats.map(([name,a])=>[name,a.length,bias(a)]))}</details>
  <h3>League comparison</h3><p>${sign(sum(league,w=>w.result.actual-w.result.avg))} vs the weekly league average over ${league.length} weeks. Latest rank · ${esc(rows.at(-1).result.rank)}</p>
+ ${opponentReview(rows)}
  <h3>Transfer returns</h3><p>Incoming minus outgoing points across consecutive weeks, regardless of starts or later sales. A dash means scores are missing or the window is incomplete. Wildcard pairs follow FPL history.</p>
  ${transfers.length?table(['GW','Move','1','3','6'],transfers):'No recorded moves'}
  <h3>Decisions and match context</h3><p>Expand a week to see the forecast, effective selection and legal bench alternatives. An asterisk marks a red-card fixture.</p>${details}`;
@@ -106,7 +150,15 @@ async function start(){
    const data=await res.json();
    const w=(data.performance||data).weeks;
    if(w && file.includes('captaincy_review') && !data.performance)continue;
-   if(w){weeks=w;draw();return}
+   if(w){
+    if(!w['17']?.rivals){
+     try{
+      const history=await fetch(root+'rival_baseline.json',{cache:'no-store'});
+      if(history.ok)for(const [k,v] of Object.entries(await history.json()))if(w[k])w[k].rivals??=v;
+     }catch(e){console.warn('Rival history',e)}
+    }
+    weeks=w;draw();return
+   }
   }catch(e){console.warn('Performance refresh',e)}
  }
  host.textContent='Performance history unavailable. Reopen this tab to retry.';
