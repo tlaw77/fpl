@@ -64,18 +64,18 @@ def selection_reason(bench, edge_player, bench_mean, edge_mean, gw):
         if gap > .05:
             out.append(f"{edge_player.get('player')} projects {edge_mean:.2f} vs {bench_mean:.2f} for GW{gw} (+{gap:.2f}).")
         else:
-            out.append(f"{edge_player.get('player')} holds the final {pos} place in the legal best XI; the projection gap is only {abs(gap):.2f}.")
+            out.append(f"{edge_player.get('player')} wins a close legal selection on risk and upside; the projection gap is only {abs(gap):.2f}.")
         bfd, efd = s.n(bf.get('difficulty'), 3), s.n(ef.get('difficulty'), 3)
         if bfd != efd:
             if bfd > efd:
                 out.append(f"Fixture is tougher: {bf.get('opponent') or 'opponent'} FDR {int(bfd)} vs {ef.get('opponent') or 'opponent'} FDR {int(efd)}.")
             else:
-                out.append(f"Fixture is easier on paper (FDR {int(bfd)} vs {int(efd)}), but the calibrated player projection still favours {edge_player.get('player')}.")
+                out.append(f"Fixture is easier on paper (FDR {int(bfd)} vs {int(efd)}), but the final selection favours {edge_player.get('player')}.")
         ba, ea = s.n(bench.get('availability'), 1), s.n(edge_player.get('availability'), 1)
         if abs(ba - ea) >= .05:
             out.append(f"Availability/minutes signal: {ba*100:.0f}% vs {ea*100:.0f}%.")
     if pos == 'GKP':
-        out.append('Only one goalkeeper can start, so the higher projected goalkeeper takes the XI place.')
+        out.append('Only one goalkeeper can start, so the selection includes the projected minutes risk.')
     elif not edge_player:
         out.append('Formation constraints and the total-XI optimisation leave this player on the bench rather than a direct same-position swap.')
     return out[:3]
@@ -106,7 +106,10 @@ def run():
         exp_for_gw[pid(p)] = calibrated_expected_gw(p, gw, lo, hi, sm, mm, current_gw=current_gw)
 
     means = {player_id: vals[0] for player_id, vals in exp_for_gw.items()}
-    xi, _ = s.best_xi(squad, means)
+    import selection_quality as quality
+    baseline, _ = s.best_xi(squad, means)
+    boost = quality.boosted(gw)
+    xi = quality.choose(s,squad,gw,exp_for_gw,boost)
     xi_ids = [pid(p) for p in xi]
     xi_set = set(xi_ids)
     ranked = cm.ranked_candidates(squad, xi_ids, gw, exp_for_gw)
@@ -114,13 +117,14 @@ def run():
     # Persist the selection explanation from the exact same calibrated GW means used
     # by best_xi, so the UI never has to invent a second selection model.
     bench = [p for p in squad if pid(p) not in xi_set]
-    non_gk_bench = sorted([p for p in bench if p.get('position') != 'GKP'], key=lambda p: exp_for_gw.get(pid(p), (0, 0))[0], reverse=True)
-    gk_bench = sorted([p for p in bench if p.get('position') == 'GKP'], key=lambda p: exp_for_gw.get(pid(p), (0, 0))[0], reverse=True)
+    non_gk_bench = sorted([p for p in bench if p.get('position') != 'GKP'], key=lambda p: quality.priority(p,exp_for_gw), reverse=True)
+    gk_bench = sorted([p for p in bench if p.get('position') == 'GKP'], key=lambda p: quality.priority(p,exp_for_gw), reverse=True)
     bench_order = non_gk_bench + gk_bench
     selection_rationale = []
     for p in bench_order:
         mean, cv = exp_for_gw.get(pid(p), (0, 0))
-        same = [x for x in xi if x.get('position') == p.get('position')]
+        from performance_review import legal
+        same = [x for x in xi if legal([y for y in xi if y!=x]+[p])]
         edge_player = min(same, key=lambda x: exp_for_gw.get(pid(x), (0, 0))[0]) if same else None
         edge_mean = exp_for_gw.get(pid(edge_player), (0, 0))[0] if edge_player else 0
         selection_rationale.append({
@@ -211,6 +215,10 @@ def run():
         'score_edge_to_second': round(edge, 3),
         'method_note': 'XI explanations use the same calibrated GW projections and legal best-XI optimiser as the simulations. Captaincy candidates are restricted to that XI and ranked by the shared captaincy model.',
     }
+    output['selection_quality'] = {
+        'profiles':{pid(x):quality.profile(x,*exp_for_gw[pid(x)]) for x in squad},
+        'baseline':[pid(x) for x in baseline], 'boost':boost,
+        'calibration':quality.calibration(gw)}
     guarded = bool(ranked[0].get('switch_guard'))
     output['captain_policy'] = {'threshold': .5, 'retained': guarded}
     if guarded:
