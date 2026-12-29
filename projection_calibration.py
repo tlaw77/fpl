@@ -104,7 +104,9 @@ def expected_gw(player, gw, model_lo, model_hi, scout_maps, market_maps, current
         ff = max(.72, min(1.30, 1 + (3 - diff) * .105 + (.04 if f.get('venue') == 'H' else 0)))
         minutes_factor = 1.0 if idx == 0 else later_fixture_factor
         fixture_means.append(base * model_factor * ff * avail * sched * scout_factor * minutes_factor)
-    mean = sum(fixture_means) * rotation_factor(player, gw)
+    from selection_quality import calibration
+    scale = calibration(min(int(gw),int(current_gw or 0)+1)).get(player.get('position'),{}).get('factor',1)
+    mean = sum(fixture_means) * rotation_factor(player, gw) * scale
 
     # Reliable DC floor slightly reduces volatility for outfield players who project
     # materially above their positional peers, without changing their ceiling directly.
