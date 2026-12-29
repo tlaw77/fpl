@@ -39,7 +39,8 @@ def freeze(d, p, chip=None):
             x = min(valid, key=lambda a:a['expected_points'])
             edges.append([b['player'], x['player'], round(x['expected_points']-b['expected_points'],2),
                           (b.get('minutes_review') or {}).get('risk')])
-    return dict(gw=g, at=p['generated_at_utc'], deadline=d['next_deadline_utc'], chip=chip,
+    quality=p.get('selection_quality',{})
+    return dict(quality=quality,scale={k:v['factor'] for k,v in quality.get('calibration',{}).items()},gw=g, at=p['generated_at_utc'], deadline=d['next_deadline_utc'], chip=chip,
                 captain=p['captain']['player'], cap=cap, xi=p['recommended_xi_ids'],
                 bench=p['bench_order_ids'], xp=players, expected=round(expected,2), edges=edges,
                 moves=[[t.get('out_name'), t.get('in_name')] for t in d.get('current_squad_transfers') or []],
@@ -92,6 +93,11 @@ def update(d, p, old, declaration, history):
     report = old.get('performance') or json.loads(Path('performance_seed.json').read_text())
     weeks = report['weeks']
     g = d['current_gw']
+    baseline=Path('rival_baseline.json')
+    if baseline.exists():
+        for key, rivals in json.loads(baseline.read_text()).items():
+            if key in weeks:
+                weeks[key].setdefault('rivals',rivals)
     conf = declaration.get('chip_confirmation') or {}
     chip = conf.get('chip') if conf.get('event') == p['next_gw'] else None
     f = freeze(d,p,chip)
@@ -107,6 +113,10 @@ def update(d, p, old, declaration, history):
     if not fixtures or not all(x.get('finished') and x.get('event') == g for x in fixtures):
         return hydrate(report)
     row = weeks.setdefault(str(g),{})
+    if d.get('rivals') and not row.get('rivals'):
+        row['rivals'] = [[x['entry_id'],x['team_name'],x['gw_points']-(x.get('event_transfers_cost') or 0),
+                          x.get('captain'),x.get('active_chip'),x.get('rank')] for x in d['rivals']
+                         if x.get('gw_points') is not None]
     if not row.get('result') or not row.get('verified'):
         result = settle(d,row.get('forecast',{}))
         if result:
@@ -114,10 +124,14 @@ def update(d, p, old, declaration, history):
     return hydrate(report)
 
 def hydrate(report):
-    """Fill one missing completed week per refresh, skipping weeks already checked."""
+    """Fill up to three missing completed weeks per refresh, skipping weeks already checked."""
+    remaining=3
     for key,row in sorted(report['weeks'].items(),reverse=True):
         if not row.get('result') or row.get('verified'):
             continue
+        if remaining<=0:
+            break
+        remaining-=1
         try:
             matches = api(f'fixtures/?event={key}')
             if not matches or not all(m.get('finished') for m in matches):
@@ -131,7 +145,6 @@ def hydrate(report):
                                           for k in ('team_h','team_a')})
                 row['verified'] = True
                 row.pop('pending',None)
-                break
         except (OSError,ValueError,KeyError,TypeError):
             row['pending'] = True
             break
