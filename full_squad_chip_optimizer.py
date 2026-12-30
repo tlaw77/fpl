@@ -64,7 +64,7 @@ def min_remaining_cost(shortlists, slot_sequence, start_slot, last_idx):
     return total
 
 
-def construct_squads(pool_rows, budget, heuristic, final_score):
+def construct_squads(pool_rows, budget, heuristic, final_score, formation=None):
     shortlists = {pos: shortlist(pool_rows, pos, heuristic) for pos in POS_ORDER}
     slots = [pos for pos in POS_ORDER for _ in range(POS_COUNTS[pos])]
     beam = [{
@@ -75,6 +75,9 @@ def construct_squads(pool_rows, budget, heuristic, final_score):
     for si, pos in enumerate(slots):
         expanded = []
         rows = shortlists[pos]
+        # Shortlists descend by points. Remaining slots in a position
+        # are reserves: spend as little as possible, never score them.
+        reserve = formation and slots[:si].count(pos) >= formation[pos]
         for state in beam:
             start = state['last_idx'][pos] + 1
             for idx in range(start, len(rows)):
@@ -97,15 +100,22 @@ def construct_squads(pool_rows, budget, heuristic, final_score):
                     'ids': state['ids'] | {xpid},
                     'clubs': clubs,
                     'cost': cost,
-                    'heuristic': state['heuristic'] + heuristic.get(xpid, 0),
+                    'heuristic': state['heuristic'] + (0 if reserve else heuristic.get(xpid, 0)),
+                    'bench_cost': state.get('bench_cost', 0) + (n(x.get('price')) if reserve else 0),
                     'last_idx': last_idx,
                 })
+        if formation:
+            expanded.sort(key=lambda z: (-z['heuristic'], round(z['bench_cost'], 2), round(z['cost'], 2)))
+            beam = expanded[:min(BEAM_WIDTH, 160)]
+            if not beam:
+                return [], {}
+            continue
         expanded.sort(key=lambda z: z['heuristic'] + max(0, budget - z['cost']) * .035, reverse=True)
         beam = expanded[:BEAM_WIDTH]
         if not beam:
             return [], {'error': f'No feasible state after slot {si+1} ({pos})', 'shortlist_sizes': {k: len(v) for k,v in shortlists.items()}}
 
-    finalists = sorted(beam, key=lambda z: final_score(z['players']), reverse=True)[:FINALISTS]
+    finalists = sorted(beam[:24] if formation else beam, key=lambda z: final_score(z['players']), reverse=True)[:FINALISTS]
     return finalists, {'shortlist_sizes': {k: len(v) for k,v in shortlists.items()}, 'beam_width': BEAM_WIDTH}
 
 
@@ -141,6 +151,28 @@ def squad_summary(state, exp, gws, objective):
             for row in per_gw
         ],
     }
+
+
+def attack_strong(rows, budget, means, score, lineup):
+    # Keep the old winner as a floor. Compare every legal formation
+    # using the shared XI/captain model and actual reserve cost.
+    states, meta = construct_squads(rows, budget, means, score)
+    candidates = states[:1]
+    for defenders in range(3, 6):
+        for forwards in range(1, 4):
+            mids = 10 - defenders - forwards
+            if not 2 <= mids <= 5:
+                continue
+            shape = dict(GKP=1, DEF=defenders, MID=mids, FWD=forwards)
+            batch, _ = construct_squads(rows, budget, means, score, shape)
+            candidates.extend(batch)
+    def rank(state):
+        points, xi, _ = lineup(state['players'])
+        reserves = [x for x in state['players'] if pid(x) not in xi]
+        spend = sum(round(n(x['price'])*10) for x in reserves)
+        return round(points, 8), -spend, sum(means[pid(x)] for x in reserves)
+    meta.update(strategy='Attack Strong', formations=8)
+    return sorted(candidates, key=rank, reverse=True), meta
 
 
 def run():
@@ -180,11 +212,15 @@ def run():
         fh_heur = {pid(x): exp[gw][pid(x)][0] for x in pool_rows}
         def fh_final(squad, target=gw):
             return p.lineup_expected(squad, target, exp)[0]
-        fh_states, fh_meta = construct_squads(pool_rows, budget, fh_heur, fh_final)
+        fh_states, fh_meta = attack_strong(pool_rows, budget, fh_heur, fh_final,
+            lambda squad: p.lineup_expected(squad, gw, exp))
         if not fh_states:
             continue
         row = squad_summary(fh_states[0], exp, [gw], f'Free Hit GW{gw}')
         row['gw'] = gw
+        row['strategy'] = 'Attack Strong'
+        row['bench_cost'] = round(sum(n(x['price']) for x in row['squad']
+            if pid(x) not in row['gameweeks'][0]['xi_ids']), 1)
         row['bank_left'] = round(budget - row['cost'], 2)
         row['search_meta'] = fh_meta
         free_hits.append(row)
