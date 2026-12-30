@@ -31,7 +31,12 @@ function build(d,r,name,pool,budget,now=Date.now()){
  let ms=[];
  if(['Wildcard','Free Hit'].includes(chip)){
   const c=r.risk.chip_comparison;
-  const target=step.squad.map(n=>{
+  const target=step.squad.map((n,index)=>{
+   if(step.ids){
+    const player=pool.find(p=>p.player_id===step.ids[index]);
+    if(!player||player.player!==n)fail('Squad changed. Refresh the review.');
+    return player;
+   }
    const matches=c?.chip===chip?c.squad.filter(p=>p.name===n):[];
    return matches.length===1?pool.find(p=>p.player_id===matches[0].id)||fail('Player prices missing'):unique(pool,n);
   });
@@ -83,7 +88,7 @@ function render(){
  if(!card){card=document.createElement('section');card.className='dc-card';card.dataset.strategyPicker='1';host.prepend(card)}
  const options=ok?distinctStrategies(review.risk.picks).map(([name,x,names])=>{
   const action=x.plan.find(t=>t.gw===d.next_gw)?.chip||((x.moves.find(t=>t.gw===d.next_gw)?.moves.length||0)+' transfers');
-  return '<option value="'+esc(name)+'" '+(names.includes(p?.strategy||'Adaptive')?'selected':'')+'>'+esc((names.length>1?'Consensus · ':'')+name+' · '+action+' · £'+Number(x.bank_after).toFixed(1)+'m')+'</option>';
+  return '<option value="'+esc(name)+'" '+(names.includes(p?.strategy||'Adaptive')?'selected':'')+'>'+esc((names.length>1?'Consensus · ':'')+(x.plan.find(t=>t.gw===d.next_gw)?.strategy||name)+' · '+action+' · £'+Number(x.bank_after).toFixed(1)+'m')+'</option>';
  }).join(''):'';
  const key=JSON.stringify([d.next_gw,p?.updated_at,ok,review?.source_utc]);
  if(card._strategyKey===key)return;
