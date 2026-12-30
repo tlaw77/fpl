@@ -180,7 +180,7 @@ def evaluate():
             if g == first:
                 opening = active
         action=plan.get(first,'Hold')
-        key=(round(gain,5),-int(plan.get(19)=='Free Hit'),ft,-len(plan))
+        key=(round(gain,5),int(first==expiry and action=='Free Hit'),ft,-len(plan))
         # Retain different opening moves and Wildcard timings for the rank simulation.
         wc_week = next((g for g,c in plan.items() if c=='Wildcard'),None)
         signature = (action, opening, wc_week, wc_squad, next_ft)
@@ -299,6 +299,10 @@ def evaluate():
                         continue
                     for candidate in squads if 'Wildcard' in order else [None]:
                         score(plan,dict(route),candidate)
+    # A legal expiring Free Hit takes precedence over future transfer value.
+    if first == expiry and 'Free Hit' in best and not locked:
+        finalists = {k:v for k,v in finalists.items() if k[0]=='Free Hit'}
+        best = {'Free Hit': best['Free Hit']}
     ranked = sorted(best.items(), key=lambda item: item[1][0], reverse=True)
     rivals = [r for r in strategy['managers'] if r['rank'] < me['rank']]
     target = max(rivals, key=lambda r: r['rank'], default=None)
