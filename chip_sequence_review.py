@@ -176,6 +176,10 @@ def evaluate():
                 elif chip in ('Wildcard','Free Hit'):
                     # A Free Hit changes this week's scored squad, not the permanent squad.
                     row['squad']=[players[i]['player'] for i in sorted(active)]
+                    if chip == 'Free Hit':
+                        window = next(w for w in optimizer['free_hit_windows'] if w['gw']==g)
+                        if window.get('strategy'):
+                            row.update(strategy=window['strategy'], bench_cost=window.get('bench_cost'))
                 lines.append(row)
             if g == first:
                 opening = active
