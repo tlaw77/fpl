@@ -1,6 +1,6 @@
 {
   "status": "SUCCESS",
-  "generated_at_utc": "2026-12-30T00:24:57.034142+00:00",
+  "generated_at_utc": "2026-12-30T06:58:34.454921+00:00",
   "engine_version": 7,
   "planner": "bounded same-deadline multi-transfer beam search + GW-specific shared-outcome Monte Carlo + live FT state + season calibration + shared captaincy + deadline-aware sampling + enabling-downgrade retention",
   "projection_model": "season-maturity calibrated + shared captaincy model",
@@ -16,7 +16,7 @@
   "iteration_policy": {
     "layer": "path",
     "deadline_phase": "approaching",
-    "hours_to_deadline": 66.12,
+    "hours_to_deadline": 59.57,
     "iterations": 1600,
     "policy": "lighter normal-week sampling; higher precision inside 72h/24h/6h of official FPL deadline"
   },
@@ -116,6 +116,10 @@
     "actions": [
       {
         "gw": 19,
+        "action": "ROLL"
+      },
+      {
+        "gw": 20,
         "action": "TRANSFER",
         "route": "Calvert-Lewin → João Pedro",
         "transfer_count": 1,
@@ -124,7 +128,7 @@
             "route": "Calvert-Lewin → João Pedro",
             "out_id": 346,
             "in_id": 165,
-            "uplift": 0.53,
+            "uplift": 0.61,
             "addresses_short_term_risk": false
           }
         ],
@@ -135,44 +139,24 @@
         "bank_released": 0.0
       },
       {
-        "gw": 20,
+        "gw": 21,
         "action": "TRANSFER",
-        "route": "Gabriel → Jacquet",
+        "route": "Gabriel → Bogle",
         "transfer_count": 1,
         "transfers": [
           {
-            "route": "Gabriel → Jacquet",
+            "route": "Gabriel → Bogle",
             "out_id": 4,
-            "in_id": 362,
-            "uplift": -0.86,
+            "in_id": 330,
+            "uplift": -0.28,
             "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
         "out_id": 4,
-        "in_id": 362,
+        "in_id": 330,
         "enabler": true,
-        "bank_released": 2.9
-      },
-      {
-        "gw": 21,
-        "action": "TRANSFER",
-        "route": "Janelt → Tavernier",
-        "transfer_count": 1,
-        "transfers": [
-          {
-            "route": "Janelt → Tavernier",
-            "out_id": 98,
-            "in_id": 68,
-            "uplift": 0.58,
-            "addresses_short_term_risk": false
-          }
-        ],
-        "hit": 0,
-        "out_id": 98,
-        "in_id": 68,
-        "enabler": false,
-        "bank_released": 0.0
+        "bank_released": 3.3
       },
       {
         "gw": 22,
@@ -195,14 +179,14 @@
         "bank_released": 4.0
       }
     ],
-    "expected_points": 271.54,
-    "p10_points": 232.43,
-    "p90_points": 313.06,
+    "expected_points": 271.22,
+    "p10_points": 231.65,
+    "p90_points": 312.89,
     "expected_rank_after_path": 1.58,
-    "prob_gain_league_place": 0.557,
+    "prob_gain_league_place": 0.563,
     "prob_finish_ahead_each_rival": [
-      0.642,
-      0.774,
+      0.655,
+      0.761,
       1.0,
       1.0,
       1.0,
@@ -210,139 +194,24 @@
       1.0,
       1.0
     ],
-    "next_gw_expected_points": 68.17,
-    "next_two_gw_expected_points": 131.66,
-    "ending_bank": 5.2,
-    "ending_free_transfers": 1,
-    "first_transfer_incoming_starts": true,
-    "first_deadline_transfer_count": 1,
-    "utility_score": 269.284,
+    "next_gw_expected_points": 68.12,
+    "next_two_gw_expected_points": 131.83,
+    "ending_bank": 7.3,
+    "ending_free_transfers": 2,
+    "first_transfer_incoming_starts": null,
+    "first_deadline_transfer_count": 0,
+    "utility_score": 269.249,
     "contains_enabler": true,
     "unlock_sequence": {
-      "enabler_gw": 20,
-      "enabler_route": "Gabriel → Jacquet",
-      "bank_released": 2.9,
-      "follow_up_gw": 21,
-      "follow_up_route": "Janelt → Tavernier",
+      "enabler_gw": 21,
+      "enabler_route": "Gabriel → Bogle",
+      "bank_released": 3.3,
+      "follow_up_gw": 22,
+      "follow_up_route": "Rogers → Hughes",
       "completed_unlock": true
     }
   },
   "paths": [
-    {
-      "actions": [
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "Calvert-Lewin → João Pedro",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Calvert-Lewin → João Pedro",
-              "out_id": 346,
-              "in_id": 165,
-              "uplift": 0.53,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 346,
-          "in_id": 165,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Gabriel → Jacquet",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Jacquet",
-              "out_id": 4,
-              "in_id": 362,
-              "uplift": -0.86,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 362,
-          "enabler": true,
-          "bank_released": 2.9
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Janelt → Tavernier",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Janelt → Tavernier",
-              "out_id": 98,
-              "in_id": 68,
-              "uplift": 0.58,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 98,
-          "in_id": 68,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "Rogers → Hughes",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Rogers → Hughes",
-              "out_id": 40,
-              "in_id": 212,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 40,
-          "in_id": 212,
-          "enabler": true,
-          "bank_released": 4.0
-        }
-      ],
-      "expected_points": 271.54,
-      "p10_points": 232.43,
-      "p90_points": 313.06,
-      "expected_rank_after_path": 1.58,
-      "prob_gain_league_place": 0.557,
-      "prob_finish_ahead_each_rival": [
-        0.642,
-        0.774,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 68.17,
-      "next_two_gw_expected_points": 131.66,
-      "ending_bank": 5.2,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 269.284,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 20,
-        "enabler_route": "Gabriel → Jacquet",
-        "bank_released": 2.9,
-        "follow_up_gw": 21,
-        "follow_up_route": "Janelt → Tavernier",
-        "completed_unlock": true
-      }
-    },
     {
       "actions": [
         {
@@ -372,22 +241,22 @@
         {
           "gw": 21,
           "action": "TRANSFER",
-          "route": "Gabriel → Branthwaite",
+          "route": "Gabriel → Bogle",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Gabriel → Branthwaite",
+              "route": "Gabriel → Bogle",
               "out_id": 4,
-              "in_id": 230,
-              "uplift": -0.1,
+              "in_id": 330,
+              "uplift": -0.28,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 4,
-          "in_id": 230,
+          "in_id": 330,
           "enabler": true,
-          "bank_released": 2.7
+          "bank_released": 3.3
         },
         {
           "gw": 22,
@@ -410,14 +279,14 @@
           "bank_released": 4.0
         }
       ],
-      "expected_points": 271.23,
-      "p10_points": 231.45,
-      "p90_points": 314.74,
-      "expected_rank_after_path": 1.6,
-      "prob_gain_league_place": 0.556,
+      "expected_points": 271.22,
+      "p10_points": 231.65,
+      "p90_points": 312.89,
+      "expected_rank_after_path": 1.58,
+      "prob_gain_league_place": 0.563,
       "prob_finish_ahead_each_rival": [
-        0.645,
-        0.757,
+        0.655,
+        0.761,
         1.0,
         1.0,
         1.0,
@@ -425,18 +294,18 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 68.25,
-      "next_two_gw_expected_points": 132.22,
-      "ending_bank": 6.7,
+      "next_gw_expected_points": 68.12,
+      "next_two_gw_expected_points": 131.83,
+      "ending_bank": 7.3,
       "ending_free_transfers": 2,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 269.171,
+      "utility_score": 269.249,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 21,
-        "enabler_route": "Gabriel → Branthwaite",
-        "bank_released": 2.7,
+        "enabler_route": "Gabriel → Bogle",
+        "bank_released": 3.3,
         "follow_up_gw": 22,
         "follow_up_route": "Rogers → Hughes",
         "completed_unlock": true
@@ -509,14 +378,14 @@
           "bank_released": 4.0
         }
       ],
-      "expected_points": 271.13,
-      "p10_points": 230.74,
-      "p90_points": 314.35,
-      "expected_rank_after_path": 1.6,
-      "prob_gain_league_place": 0.557,
+      "expected_points": 271.19,
+      "p10_points": 230.03,
+      "p90_points": 312.78,
+      "expected_rank_after_path": 1.57,
+      "prob_gain_league_place": 0.572,
       "prob_finish_ahead_each_rival": [
-        0.646,
-        0.751,
+        0.657,
+        0.769,
         1.0,
         1.0,
         1.0,
@@ -524,13 +393,13 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 68.25,
-      "next_two_gw_expected_points": 132.22,
+      "next_gw_expected_points": 68.12,
+      "next_two_gw_expected_points": 131.83,
       "ending_bank": 7.7,
       "ending_free_transfers": 2,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 268.965,
+      "utility_score": 269.084,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 21,
@@ -570,6 +439,112 @@
         {
           "gw": 21,
           "action": "TRANSFER",
+          "route": "Gabriel → Bogle + Janelt → Tavernier",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Gabriel → Bogle",
+              "out_id": 4,
+              "in_id": 330,
+              "uplift": -0.28,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Janelt → Tavernier",
+              "out_id": 98,
+              "in_id": 68,
+              "uplift": 0.74,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 330,
+          "enabler": true,
+          "bank_released": 3.3
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Rogers → Ahoka",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Rogers → Ahoka",
+              "out_id": 40,
+              "in_id": 613,
+              "uplift": 0.1,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 40,
+          "in_id": 613,
+          "enabler": true,
+          "bank_released": 3.7
+        }
+      ],
+      "expected_points": 271.29,
+      "p10_points": 232.4,
+      "p90_points": 312.34,
+      "expected_rank_after_path": 1.59,
+      "prob_gain_league_place": 0.568,
+      "prob_finish_ahead_each_rival": [
+        0.662,
+        0.75,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 68.12,
+      "next_two_gw_expected_points": 131.83,
+      "ending_bank": 5.3,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 269.036,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 21,
+        "enabler_route": "Gabriel → Bogle + Janelt → Tavernier",
+        "bank_released": 3.3,
+        "follow_up_gw": 22,
+        "follow_up_route": "Rogers → Ahoka",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Calvert-Lewin → João Pedro",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 0.61,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 346,
+          "in_id": 165,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
           "route": "Gabriel → Elvedi + Janelt → Tavernier",
           "transfer_count": 2,
           "transfers": [
@@ -597,31 +572,31 @@
         {
           "gw": 22,
           "action": "TRANSFER",
-          "route": "Rogers → Hughes",
+          "route": "Rogers → Ahoka",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Rogers → Hughes",
+              "route": "Rogers → Ahoka",
               "out_id": 40,
-              "in_id": 212,
-              "uplift": 0.0,
+              "in_id": 613,
+              "uplift": 0.1,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 40,
-          "in_id": 212,
+          "in_id": 613,
           "enabler": true,
-          "bank_released": 4.0
+          "bank_released": 3.7
         }
       ],
-      "expected_points": 271.17,
-      "p10_points": 232.89,
-      "p90_points": 313.05,
+      "expected_points": 271.16,
+      "p10_points": 231.75,
+      "p90_points": 312.1,
       "expected_rank_after_path": 1.6,
       "prob_gain_league_place": 0.56,
       "prob_finish_ahead_each_rival": [
-        0.646,
+        0.651,
         0.753,
         1.0,
         1.0,
@@ -630,437 +605,13 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 68.25,
-      "next_two_gw_expected_points": 132.22,
-      "ending_bank": 6.0,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": null,
-      "first_deadline_transfer_count": 0,
-      "utility_score": 268.921,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 21,
-        "enabler_route": "Gabriel → Elvedi + Janelt → Tavernier",
-        "bank_released": 3.7,
-        "follow_up_gw": 22,
-        "follow_up_route": "Rogers → Hughes",
-        "completed_unlock": true
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Calvert-Lewin → João Pedro",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Calvert-Lewin → João Pedro",
-              "out_id": 346,
-              "in_id": 165,
-              "uplift": 0.61,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 346,
-          "in_id": 165,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Gabriel → Branthwaite + Janelt → Tavernier",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Gabriel → Branthwaite",
-              "out_id": 4,
-              "in_id": 230,
-              "uplift": -0.1,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Janelt → Tavernier",
-              "out_id": 98,
-              "in_id": 68,
-              "uplift": 0.58,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 230,
-          "enabler": true,
-          "bank_released": 2.7
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "Rogers → Hughes",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Rogers → Hughes",
-              "out_id": 40,
-              "in_id": 212,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 40,
-          "in_id": 212,
-          "enabler": true,
-          "bank_released": 4.0
-        }
-      ],
-      "expected_points": 271.16,
-      "p10_points": 232.25,
-      "p90_points": 312.23,
-      "expected_rank_after_path": 1.61,
-      "prob_gain_league_place": 0.554,
-      "prob_finish_ahead_each_rival": [
-        0.638,
-        0.756,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 68.25,
-      "next_two_gw_expected_points": 132.22,
-      "ending_bank": 5.0,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": null,
-      "first_deadline_transfer_count": 0,
-      "utility_score": 268.809,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 21,
-        "enabler_route": "Gabriel → Branthwaite + Janelt → Tavernier",
-        "bank_released": 2.7,
-        "follow_up_gw": 22,
-        "follow_up_route": "Rogers → Hughes",
-        "completed_unlock": true
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Calvert-Lewin → João Pedro",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Calvert-Lewin → João Pedro",
-              "out_id": 346,
-              "in_id": 165,
-              "uplift": 0.61,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 346,
-          "in_id": 165,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Gabriel → Bogle + Janelt → Tavernier",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Gabriel → Bogle",
-              "out_id": 4,
-              "in_id": 330,
-              "uplift": -0.28,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Janelt → Tavernier",
-              "out_id": 98,
-              "in_id": 68,
-              "uplift": 0.74,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 330,
-          "enabler": true,
-          "bank_released": 3.3
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "Rogers → Hughes",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Rogers → Hughes",
-              "out_id": 40,
-              "in_id": 212,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 40,
-          "in_id": 212,
-          "enabler": true,
-          "bank_released": 4.0
-        }
-      ],
-      "expected_points": 271.02,
-      "p10_points": 232.28,
-      "p90_points": 312.96,
-      "expected_rank_after_path": 1.6,
-      "prob_gain_league_place": 0.559,
-      "prob_finish_ahead_each_rival": [
-        0.65,
-        0.754,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 68.25,
-      "next_two_gw_expected_points": 132.22,
-      "ending_bank": 5.6,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": null,
-      "first_deadline_transfer_count": 0,
-      "utility_score": 268.742,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 21,
-        "enabler_route": "Gabriel → Bogle + Janelt → Tavernier",
-        "bank_released": 3.3,
-        "follow_up_gw": 22,
-        "follow_up_route": "Rogers → Hughes",
-        "completed_unlock": true
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Calvert-Lewin → João Pedro",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Calvert-Lewin → João Pedro",
-              "out_id": 346,
-              "in_id": 165,
-              "uplift": 0.61,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 346,
-          "in_id": 165,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Gabriel → Branthwaite + Janelt → Tavernier",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Gabriel → Branthwaite",
-              "out_id": 4,
-              "in_id": 230,
-              "uplift": -0.1,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Janelt → Tavernier",
-              "out_id": 98,
-              "in_id": 68,
-              "uplift": 0.58,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 230,
-          "enabler": true,
-          "bank_released": 2.7
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "Rogers → Ahoka",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Rogers → Ahoka",
-              "out_id": 40,
-              "in_id": 613,
-              "uplift": 0.1,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 40,
-          "in_id": 613,
-          "enabler": true,
-          "bank_released": 3.7
-        }
-      ],
-      "expected_points": 270.92,
-      "p10_points": 232.67,
-      "p90_points": 311.86,
-      "expected_rank_after_path": 1.61,
-      "prob_gain_league_place": 0.552,
-      "prob_finish_ahead_each_rival": [
-        0.638,
-        0.756,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 68.25,
-      "next_two_gw_expected_points": 132.22,
-      "ending_bank": 4.7,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": null,
-      "first_deadline_transfer_count": 0,
-      "utility_score": 268.656,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 21,
-        "enabler_route": "Gabriel → Branthwaite + Janelt → Tavernier",
-        "bank_released": 2.7,
-        "follow_up_gw": 22,
-        "follow_up_route": "Rogers → Ahoka",
-        "completed_unlock": true
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Calvert-Lewin → João Pedro",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Calvert-Lewin → João Pedro",
-              "out_id": 346,
-              "in_id": 165,
-              "uplift": 0.61,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 346,
-          "in_id": 165,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Gabriel → Elvedi + Janelt → Tavernier",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Gabriel → Elvedi",
-              "out_id": 4,
-              "in_id": 598,
-              "uplift": -0.23,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Janelt → Tavernier",
-              "out_id": 98,
-              "in_id": 68,
-              "uplift": 0.74,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 598,
-          "enabler": true,
-          "bank_released": 3.7
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "Rogers → Ahoka",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Rogers → Ahoka",
-              "out_id": 40,
-              "in_id": 613,
-              "uplift": 0.1,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 40,
-          "in_id": 613,
-          "enabler": true,
-          "bank_released": 3.7
-        }
-      ],
-      "expected_points": 270.95,
-      "p10_points": 232.5,
-      "p90_points": 312.48,
-      "expected_rank_after_path": 1.61,
-      "prob_gain_league_place": 0.55,
-      "prob_finish_ahead_each_rival": [
-        0.637,
-        0.752,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 68.25,
-      "next_two_gw_expected_points": 132.22,
+      "next_gw_expected_points": 68.12,
+      "next_two_gw_expected_points": 131.83,
       "ending_bank": 5.7,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 268.639,
+      "utility_score": 268.802,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 21,
@@ -1127,32 +678,32 @@
         {
           "gw": 22,
           "action": "TRANSFER",
-          "route": "Rogers → Ahoka",
+          "route": "Rogers → Hughes",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Rogers → Ahoka",
+              "route": "Rogers → Hughes",
               "out_id": 40,
-              "in_id": 613,
-              "uplift": 0.1,
+              "in_id": 212,
+              "uplift": 0.0,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 40,
-          "in_id": 613,
+          "in_id": 212,
           "enabler": true,
-          "bank_released": 3.7
+          "bank_released": 4.0
         }
       ],
-      "expected_points": 270.82,
-      "p10_points": 231.9,
-      "p90_points": 312.28,
+      "expected_points": 271.13,
+      "p10_points": 231.6,
+      "p90_points": 312.37,
       "expected_rank_after_path": 1.6,
-      "prob_gain_league_place": 0.558,
+      "prob_gain_league_place": 0.561,
       "prob_finish_ahead_each_rival": [
-        0.647,
-        0.754,
+        0.652,
+        0.751,
         1.0,
         1.0,
         1.0,
@@ -1160,20 +711,20 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 68.25,
-      "next_two_gw_expected_points": 132.22,
-      "ending_bank": 5.3,
+      "next_gw_expected_points": 68.12,
+      "next_two_gw_expected_points": 131.83,
+      "ending_bank": 5.6,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 268.501,
+      "utility_score": 268.75,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 21,
         "enabler_route": "Gabriel → Bogle + Janelt → Tavernier",
         "bank_released": 3.3,
         "follow_up_gw": 22,
-        "follow_up_route": "Rogers → Ahoka",
+        "follow_up_route": "Rogers → Hughes",
         "completed_unlock": true
       }
     },
@@ -1251,14 +802,14 @@
           "bank_released": 5.1
         }
       ],
-      "expected_points": 270.78,
-      "p10_points": 231.27,
-      "p90_points": 312.28,
-      "expected_rank_after_path": 1.59,
-      "prob_gain_league_place": 0.562,
+      "expected_points": 270.92,
+      "p10_points": 231.17,
+      "p90_points": 312.96,
+      "expected_rank_after_path": 1.58,
+      "prob_gain_league_place": 0.561,
       "prob_finish_ahead_each_rival": [
-        0.649,
-        0.756,
+        0.65,
+        0.767,
         1.0,
         1.0,
         1.0,
@@ -1266,13 +817,13 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 68.25,
-      "next_two_gw_expected_points": 132.22,
+      "next_gw_expected_points": 68.12,
+      "next_two_gw_expected_points": 131.83,
       "ending_bank": 8.8,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 268.42,
+      "utility_score": 268.583,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 21,
@@ -1280,121 +831,6 @@
         "bank_released": 3.7,
         "follow_up_gw": 22,
         "follow_up_route": "João Pedro → Calvert-Lewin + Rogers → Hughes",
-        "completed_unlock": true
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "Calvert-Lewin → João Pedro",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Calvert-Lewin → João Pedro",
-              "out_id": 346,
-              "in_id": 165,
-              "uplift": 0.53,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 346,
-          "in_id": 165,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Gabriel → Jacquet",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Jacquet",
-              "out_id": 4,
-              "in_id": 362,
-              "uplift": -0.86,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 362,
-          "enabler": true,
-          "bank_released": 2.9
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Rogers → Hughes",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Rogers → Hughes",
-              "out_id": 40,
-              "in_id": 212,
-              "uplift": -0.62,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 40,
-          "in_id": 212,
-          "enabler": true,
-          "bank_released": 4.0
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "João Pedro → Walle Egeli",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "João Pedro → Walle Egeli",
-              "out_id": 165,
-              "in_id": 321,
-              "uplift": -0.08,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 165,
-          "in_id": 321,
-          "enabler": true,
-          "bank_released": 3.5
-        }
-      ],
-      "expected_points": 269.8,
-      "p10_points": 229.99,
-      "p90_points": 311.92,
-      "expected_rank_after_path": 1.62,
-      "prob_gain_league_place": 0.541,
-      "prob_finish_ahead_each_rival": [
-        0.619,
-        0.764,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 68.17,
-      "next_two_gw_expected_points": 131.66,
-      "ending_bank": 10.4,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 267.294,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 20,
-        "enabler_route": "Gabriel → Jacquet",
-        "bank_released": 2.9,
-        "follow_up_gw": 21,
-        "follow_up_route": "Rogers → Hughes",
         "completed_unlock": true
       }
     },
@@ -1443,22 +879,22 @@
         {
           "gw": 21,
           "action": "TRANSFER",
-          "route": "Rogers → Hughes",
+          "route": "Rogers → B.Fernandes",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Rogers → Hughes",
+              "route": "Rogers → B.Fernandes",
               "out_id": 40,
-              "in_id": 212,
-              "uplift": -0.68,
+              "in_id": 426,
+              "uplift": 0.51,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 40,
-          "in_id": 212,
-          "enabler": true,
-          "bank_released": 4.0
+          "in_id": 426,
+          "enabler": false,
+          "bank_released": 0.0
         },
         {
           "gw": 22,
@@ -1470,7 +906,7 @@
               "route": "João Pedro → Walle Egeli",
               "out_id": 165,
               "in_id": 321,
-              "uplift": -0.08,
+              "uplift": 0.0,
               "addresses_short_term_risk": false
             }
           ],
@@ -1481,14 +917,14 @@
           "bank_released": 3.5
         }
       ],
-      "expected_points": 269.77,
-      "p10_points": 230.04,
-      "p90_points": 310.56,
-      "expected_rank_after_path": 1.63,
-      "prob_gain_league_place": 0.541,
+      "expected_points": 271.12,
+      "p10_points": 230.46,
+      "p90_points": 313.43,
+      "expected_rank_after_path": 1.6,
+      "prob_gain_league_place": 0.553,
       "prob_finish_ahead_each_rival": [
-        0.627,
-        0.746,
+        0.638,
+        0.757,
         1.0,
         1.0,
         1.0,
@@ -1496,20 +932,586 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 68.17,
-      "next_two_gw_expected_points": 131.66,
-      "ending_bank": 11.2,
+      "next_gw_expected_points": 68.04,
+      "next_two_gw_expected_points": 131.27,
+      "ending_bank": 3.5,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": true,
       "first_deadline_transfer_count": 1,
-      "utility_score": 267.219,
+      "utility_score": 268.57,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 20,
         "enabler_route": "Gabriel → Elvedi",
         "bank_released": 3.7,
         "follow_up_gw": 21,
+        "follow_up_route": "Rogers → B.Fernandes",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Calvert-Lewin → João Pedro",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 0.53,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 346,
+          "in_id": 165,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Gabriel → Elvedi",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Elvedi",
+              "out_id": 4,
+              "in_id": 598,
+              "uplift": -0.72,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 598,
+          "enabler": true,
+          "bank_released": 3.7
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Rogers → B.Fernandes",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Rogers → B.Fernandes",
+              "out_id": 40,
+              "in_id": 426,
+              "uplift": 0.51,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 40,
+          "in_id": 426,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "João Pedro → Kusi-Asare",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "João Pedro → Kusi-Asare",
+              "out_id": 165,
+              "in_id": 272,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 165,
+          "in_id": 272,
+          "enabler": true,
+          "bank_released": 3.5
+        }
+      ],
+      "expected_points": 271.12,
+      "p10_points": 230.46,
+      "p90_points": 313.43,
+      "expected_rank_after_path": 1.6,
+      "prob_gain_league_place": 0.553,
+      "prob_finish_ahead_each_rival": [
+        0.638,
+        0.757,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 68.04,
+      "next_two_gw_expected_points": 131.27,
+      "ending_bank": 3.5,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 268.57,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 20,
+        "enabler_route": "Gabriel → Elvedi",
+        "bank_released": 3.7,
+        "follow_up_gw": 21,
+        "follow_up_route": "Rogers → B.Fernandes",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Calvert-Lewin → João Pedro",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 0.53,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 346,
+          "in_id": 165,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Gabriel → Elvedi",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Elvedi",
+              "out_id": 4,
+              "in_id": 598,
+              "uplift": -0.72,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 598,
+          "enabler": true,
+          "bank_released": 3.7
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Rogers → B.Fernandes",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Rogers → B.Fernandes",
+              "out_id": 40,
+              "in_id": 426,
+              "uplift": 0.51,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 40,
+          "in_id": 426,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "João Pedro → J.Angulo",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "João Pedro → J.Angulo",
+              "out_id": 165,
+              "in_id": 651,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 165,
+          "in_id": 651,
+          "enabler": true,
+          "bank_released": 3.3
+        }
+      ],
+      "expected_points": 271.12,
+      "p10_points": 230.46,
+      "p90_points": 313.43,
+      "expected_rank_after_path": 1.6,
+      "prob_gain_league_place": 0.553,
+      "prob_finish_ahead_each_rival": [
+        0.638,
+        0.757,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 68.04,
+      "next_two_gw_expected_points": 131.27,
+      "ending_bank": 3.3,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 268.569,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 20,
+        "enabler_route": "Gabriel → Elvedi",
+        "bank_released": 3.7,
+        "follow_up_gw": 21,
+        "follow_up_route": "Rogers → B.Fernandes",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Calvert-Lewin → João Pedro",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 0.61,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 346,
+          "in_id": 165,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Gabriel → Elvedi + Janelt → Tavernier",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Gabriel → Elvedi",
+              "out_id": 4,
+              "in_id": 598,
+              "uplift": -0.23,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Janelt → Tavernier",
+              "out_id": 98,
+              "in_id": 68,
+              "uplift": 0.74,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 598,
+          "enabler": true,
+          "bank_released": 3.7
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Rogers → Hughes",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Rogers → Hughes",
+              "out_id": 40,
+              "in_id": 212,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 40,
+          "in_id": 212,
+          "enabler": true,
+          "bank_released": 4.0
+        }
+      ],
+      "expected_points": 270.97,
+      "p10_points": 230.8,
+      "p90_points": 312.32,
+      "expected_rank_after_path": 1.6,
+      "prob_gain_league_place": 0.556,
+      "prob_finish_ahead_each_rival": [
+        0.645,
+        0.754,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 68.12,
+      "next_two_gw_expected_points": 131.83,
+      "ending_bank": 6.0,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 268.493,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 21,
+        "enabler_route": "Gabriel → Elvedi + Janelt → Tavernier",
+        "bank_released": 3.7,
+        "follow_up_gw": 22,
         "follow_up_route": "Rogers → Hughes",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Calvert-Lewin → João Pedro",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 0.53,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 346,
+          "in_id": 165,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Rogers → Hughes",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Rogers → Hughes",
+              "out_id": 40,
+              "in_id": 212,
+              "uplift": -0.99,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 40,
+          "in_id": 212,
+          "enabler": true,
+          "bank_released": 4.0
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Janelt → Tavernier",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Janelt → Tavernier",
+              "out_id": 98,
+              "in_id": 68,
+              "uplift": 0.74,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 98,
+          "in_id": 68,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "João Pedro → Walle Egeli",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "João Pedro → Walle Egeli",
+              "out_id": 165,
+              "in_id": 321,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 165,
+          "in_id": 321,
+          "enabler": true,
+          "bank_released": 3.5
+        }
+      ],
+      "expected_points": 270.79,
+      "p10_points": 231.26,
+      "p90_points": 313.32,
+      "expected_rank_after_path": 1.61,
+      "prob_gain_league_place": 0.557,
+      "prob_finish_ahead_each_rival": [
+        0.642,
+        0.749,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 68.04,
+      "next_two_gw_expected_points": 131.25,
+      "ending_bank": 5.8,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 268.354,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 20,
+        "enabler_route": "Rogers → Hughes",
+        "bank_released": 4.0,
+        "follow_up_gw": 21,
+        "follow_up_route": "Janelt → Tavernier",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Calvert-Lewin → João Pedro",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 0.53,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 346,
+          "in_id": 165,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Rogers → Hughes",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Rogers → Hughes",
+              "out_id": 40,
+              "in_id": 212,
+              "uplift": -0.99,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 40,
+          "in_id": 212,
+          "enabler": true,
+          "bank_released": 4.0
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Janelt → Tavernier",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Janelt → Tavernier",
+              "out_id": 98,
+              "in_id": 68,
+              "uplift": 0.74,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 98,
+          "in_id": 68,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "João Pedro → Kusi-Asare",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "João Pedro → Kusi-Asare",
+              "out_id": 165,
+              "in_id": 272,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 165,
+          "in_id": 272,
+          "enabler": true,
+          "bank_released": 3.5
+        }
+      ],
+      "expected_points": 270.78,
+      "p10_points": 231.26,
+      "p90_points": 313.32,
+      "expected_rank_after_path": 1.61,
+      "prob_gain_league_place": 0.557,
+      "prob_finish_ahead_each_rival": [
+        0.643,
+        0.749,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 68.04,
+      "next_two_gw_expected_points": 131.25,
+      "ending_bank": 5.8,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 268.347,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 20,
+        "enabler_route": "Rogers → Hughes",
+        "bank_released": 4.0,
+        "follow_up_gw": 21,
+        "follow_up_route": "Janelt → Tavernier",
         "completed_unlock": true
       }
     }
