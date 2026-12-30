@@ -26,6 +26,16 @@ function group(el,hasSignal,hasPortfolio){
  return 'evidence';
 }
 function setGroup(el,value){if(el.dataset.transferGroup!==value)el.dataset.transferGroup=value}
+function expires(r,d){
+ return !!r && !d.confirmed_wildcard && !r.locked_wildcard && r.next_gw===d.next_gw &&
+ r.expiry===r.next_gw && r.remaining?.includes('Free Hit') && r.slots>0;
+}
+function prioritize(r,d){
+ if(!expires(r,d))return r;
+ const picks=Object.values(r.risk.picks).filter(x=>x.plan.some(t=>t.gw===r.next_gw&&t.chip==='Free Hit'&&t.squad?.length===15));
+ const best=picks.sort((a,b)=>b.opening_points-a.opening_points||b.points-a.points)[0];
+ return {...r,risk:{...r.risk,picks:best?{Adaptive:best}:{}}};
+}
 function render(){
  const view=q('#view-transfer'),host=q('#dc-transfer-view',view);if(!view||!host)return;
  const signal=q('[data-decision-signal]',view),portfolio=q('[data-ft-portfolio]',view);
@@ -37,15 +47,38 @@ function render(){
  if(view.dataset.transferMode!==mode)view.dataset.transferMode=mode;
  const d=window.FPLCoreData||{},a=d.decision_synthesis?.current_action||{},gw=d.next_gw||d.decision_synthesis?.next_gw;
  const text=(selector,value)=>{const el=q(selector,nav);if(el.textContent!==value)el.textContent=value};
- updateAlignment(d,nav,view);
+ const due=expires(latestReview,d);
+ if(!due)updateAlignment(d,nav,view);
+ else q('[data-alignment]',nav).hidden=true;
+ let card=q('[data-free-hit-decision]',nav);
+ if(!due)card?.remove();
+ else {
+  if(!card){card=document.createElement('section');card.dataset.freeHitDecision='1';nav.append(card)}
+  const r=latestReview,x=r.source_utc===d.generated_at_utc?r.risk.picks.Adaptive:null;
+  if(card._pick!==x||card._gw!==gw||!card.childNodes.length){
+   card._pick=x;card._gw=gw;card.replaceChildren();
+   const add=(tag,msg)=>{const el=document.createElement(tag);el.textContent=msg;card.append(el);return el};
+   add('h2','GW'+gw+' · Free Hit expires this week');
+   const xi=x?.captains||[];
+   if(xi.length===11){
+    const bench=x.plan.find(t=>t.gw===gw).squad.filter(n=>!xi.some(c=>c.name===n));
+    add('p',x.opening_points.toFixed(2)+' projected points · Free transfers carried forward: '+x.after);
+    add('p','Starting XI · '+xi.map(c=>c.name+(c.default?' (C)':'')).join(', '));
+    add('p','Bench · '+bench.join(', '));
+    const b=add('button','Review Free Hit in Pick Team');
+    b.type='button';b.dataset.applyStrategy='Adaptive';b.dataset.snapshot=r.source_utc;
+   }else add('p','Waiting for a verified Free Hit squad. Check chip availability before the deadline.');
+  }
+ }
  text('[data-transfer-week]',gw?`PLANNING FOR GW${gw}`:'TRANSFER PLANNING');
- text('[data-transfer-help]',d.confirmed_wildcard&&mode==='compare'?'Future strategies use your confirmed Wildcard squad.':MODES[mode][1]);
+ text('[data-transfer-help]',due?'Choose a one-week squad. Your permanent squad returns afterwards.':d.confirmed_wildcard&&mode==='compare'?'Future strategies use your confirmed Wildcard squad.':MODES[mode][1]);
  const ft=d.free_transfers_remaining_next_gw??a.free_transfers_remaining,bank=d.current_bank??d.me?.bank;
  text('[data-transfer-budget]',[ft!=null?`${ft} free transfer${Number(ft)===1?'':'s'} available`:null,bank!=null?`£${Number(bank).toFixed(1)}m in bank`:null].filter(Boolean).join(' · '));
  nav.querySelectorAll('[data-transfer-mode]').forEach(b=>{const value=String(b.dataset.transferMode===mode);if(b.getAttribute('aria-pressed')!==value)b.setAttribute('aria-pressed',value)});
  [...view.children].filter(el=>el!==host).forEach(el=>setGroup(el,group(el,!!signal,!!portfolio)));
  [...host.children].forEach(el=>setGroup(el,group(el,!!signal,!!portfolio)));
  // The brief's legacy metrics duplicate the heuristic leader and otherwise lack a stable selector.
+ if(due)[...view.children,...host.children].filter(el=>el.matches('[data-decision-signal],#transfer-timing,[data-ft-portfolio]')).forEach(el=>setGroup(el,'obsolete'));
  if(signal)[...host.children].filter(el=>/IMPACT OF RECOMMENDED TRANSFER|WHAT THE MODEL IMPROVES/.test(q('.eyebrow',el)?.textContent||'')).forEach(el=>setGroup(el,'obsolete'));
 }
 let latestReview;
@@ -90,12 +123,14 @@ function updateAlignment(d,nav,view){
  summary.hidden=mode!=='decision' || !review;
 }
 function showStrategies(review){
- const risk=review?.risk;
+ let risk=review?.risk;
  const view=q('#view-transfer');
  if(!view||!risk||review.next_gw!==window.FPLCoreData?.next_gw)return;
  const panel=document.createElement('section');
  if(window.FPLCoreData?.confirmed_wildcard&&!review.locked_wildcard)return;
- latestReview=review;window.FPLStrategyDraft?.setReview(review);
+ review=prioritize(review,window.FPLCoreData);
+ risk=review.risk;latestReview=review;window.FPLStrategyDraft?.setReview(review);
+ if(!Object.keys(risk.picks).length){q('[data-strategy-review]',view)?.remove();render();return}
  panel.dataset.strategyReview='1';
  panel.className='dc-card';
  const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
