@@ -1,6 +1,6 @@
 {
   "status": "SUCCESS",
-  "generated_at_utc": "2026-12-30T22:23:30.989741+00:00",
+  "generated_at_utc": "2026-12-30T22:30:07.803885+00:00",
   "engine_version": 7,
   "planner": "bounded same-deadline multi-transfer beam search + GW-specific shared-outcome Monte Carlo + live FT state + season calibration + shared captaincy + deadline-aware sampling + enabling-downgrade retention",
   "projection_model": "season-maturity calibrated + shared captaincy model",
@@ -16,7 +16,7 @@
   "iteration_policy": {
     "layer": "path",
     "deadline_phase": "approaching",
-    "hours_to_deadline": 44.16,
+    "hours_to_deadline": 44.04,
     "iterations": 1600,
     "policy": "lighter normal-week sampling; higher precision inside 72h/24h/6h of official FPL deadline"
   },
@@ -144,7 +144,7 @@
             "route": "Janelt → Caicedo",
             "out_id": 98,
             "in_id": 159,
-            "uplift": 0.86,
+            "uplift": 0.74,
             "addresses_short_term_risk": false
           }
         ],
@@ -161,16 +161,9 @@
       {
         "gw": 22,
         "action": "TRANSFER",
-        "route": "Silva → Mukiele + Gabriel → Elvedi",
-        "transfer_count": 2,
+        "route": "Gabriel → Elvedi",
+        "transfer_count": 1,
         "transfers": [
-          {
-            "route": "Silva → Mukiele",
-            "out_id": 566,
-            "in_id": 533,
-            "uplift": 0.34,
-            "addresses_short_term_risk": false
-          },
           {
             "route": "Gabriel → Elvedi",
             "out_id": 4,
@@ -180,20 +173,20 @@
           }
         ],
         "hit": 0,
-        "out_id": 566,
-        "in_id": 533,
+        "out_id": 4,
+        "in_id": 598,
         "enabler": true,
         "bank_released": 3.7
       }
     ],
-    "expected_points": 269.49,
-    "p10_points": 230.85,
-    "p90_points": 312.08,
-    "expected_rank_after_path": 1.56,
-    "prob_gain_league_place": 0.573,
+    "expected_points": 270.09,
+    "p10_points": 232.62,
+    "p90_points": 309.77,
+    "expected_rank_after_path": 1.55,
+    "prob_gain_league_place": 0.583,
     "prob_finish_ahead_each_rival": [
-      0.629,
-      0.815,
+      0.616,
+      0.832,
       1.0,
       1.0,
       1.0,
@@ -201,17 +194,17 @@
       1.0,
       1.0
     ],
-    "next_gw_expected_points": 67.64,
-    "next_two_gw_expected_points": 131.46,
+    "next_gw_expected_points": 67.9,
+    "next_two_gw_expected_points": 131.84,
     "ending_bank": 5.2,
-    "ending_free_transfers": 1,
+    "ending_free_transfers": 2,
     "first_transfer_incoming_starts": true,
     "first_deadline_transfer_count": 1,
-    "utility_score": 267.423,
+    "utility_score": 268.536,
     "contains_enabler": true,
     "unlock_sequence": {
       "enabler_gw": 22,
-      "enabler_route": "Silva → Mukiele + Gabriel → Elvedi",
+      "enabler_route": "Gabriel → Elvedi",
       "bank_released": 3.7,
       "follow_up_gw": null,
       "follow_up_route": null,
@@ -251,7 +244,106 @@
               "route": "Janelt → Caicedo",
               "out_id": 98,
               "in_id": 159,
-              "uplift": 0.86,
+              "uplift": 0.74,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 98,
+          "in_id": 159,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 21,
+          "action": "ROLL"
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Gabriel → Elvedi",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Elvedi",
+              "out_id": 4,
+              "in_id": 598,
+              "uplift": 0.05,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 598,
+          "enabler": true,
+          "bank_released": 3.7
+        }
+      ],
+      "expected_points": 270.09,
+      "p10_points": 232.62,
+      "p90_points": 309.77,
+      "expected_rank_after_path": 1.55,
+      "prob_gain_league_place": 0.583,
+      "prob_finish_ahead_each_rival": [
+        0.616,
+        0.832,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 67.9,
+      "next_two_gw_expected_points": 131.84,
+      "ending_bank": 5.2,
+      "ending_free_transfers": 2,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 268.536,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 22,
+        "enabler_route": "Gabriel → Elvedi",
+        "bank_released": 3.7,
+        "follow_up_gw": null,
+        "follow_up_route": null,
+        "completed_unlock": false
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Hill → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hill → Silva",
+              "out_id": 60,
+              "in_id": 566,
+              "uplift": 1.17,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 566,
+          "enabler": false,
+          "bank_released": 0.6
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Janelt → Caicedo",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Janelt → Caicedo",
+              "out_id": 98,
+              "in_id": 159,
+              "uplift": 0.74,
               "addresses_short_term_risk": false
             }
           ],
@@ -293,14 +385,14 @@
           "bank_released": 3.7
         }
       ],
-      "expected_points": 269.49,
-      "p10_points": 230.85,
-      "p90_points": 312.08,
-      "expected_rank_after_path": 1.56,
-      "prob_gain_league_place": 0.573,
+      "expected_points": 270.3,
+      "p10_points": 232.49,
+      "p90_points": 309.66,
+      "expected_rank_after_path": 1.54,
+      "prob_gain_league_place": 0.594,
       "prob_finish_ahead_each_rival": [
-        0.629,
-        0.815,
+        0.627,
+        0.829,
         1.0,
         1.0,
         1.0,
@@ -308,13 +400,13 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 67.64,
-      "next_two_gw_expected_points": 131.46,
+      "next_gw_expected_points": 67.9,
+      "next_two_gw_expected_points": 131.84,
       "ending_bank": 5.2,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": true,
       "first_deadline_transfer_count": 1,
-      "utility_score": 267.423,
+      "utility_score": 268.398,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 22,
@@ -357,530 +449,7 @@
               "route": "Janelt → Caicedo",
               "out_id": 98,
               "in_id": 159,
-              "uplift": 0.86,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 98,
-          "in_id": 159,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 21,
-          "action": "ROLL"
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "Silva → Mukiele + Rogers → Hughes",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Silva → Mukiele",
-              "out_id": 566,
-              "in_id": 533,
-              "uplift": 0.34,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Rogers → Hughes",
-              "out_id": 40,
-              "in_id": 212,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 566,
-          "in_id": 533,
-          "enabler": true,
-          "bank_released": 4.0
-        }
-      ],
-      "expected_points": 269.44,
-      "p10_points": 229.94,
-      "p90_points": 312.15,
-      "expected_rank_after_path": 1.55,
-      "prob_gain_league_place": 0.575,
-      "prob_finish_ahead_each_rival": [
-        0.628,
-        0.818,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 67.64,
-      "next_two_gw_expected_points": 131.46,
-      "ending_bank": 5.5,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 267.283,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 22,
-        "enabler_route": "Silva → Mukiele + Rogers → Hughes",
-        "bank_released": 4.0,
-        "follow_up_gw": null,
-        "follow_up_route": null,
-        "completed_unlock": false
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "Hill → Silva",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Hill → Silva",
-              "out_id": 60,
-              "in_id": 566,
-              "uplift": 1.17,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 60,
-          "in_id": 566,
-          "enabler": false,
-          "bank_released": 0.6
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Janelt → Caicedo",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Janelt → Caicedo",
-              "out_id": 98,
-              "in_id": 159,
-              "uplift": 0.86,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 98,
-          "in_id": 159,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 21,
-          "action": "ROLL"
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "Silva → Mukiele + Rogers → George Hemmings",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Silva → Mukiele",
-              "out_id": 566,
-              "in_id": 533,
-              "uplift": 0.34,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Rogers → George Hemmings",
-              "out_id": 40,
-              "in_id": 51,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 566,
-          "in_id": 533,
-          "enabler": true,
-          "bank_released": 3.9
-        }
-      ],
-      "expected_points": 269.44,
-      "p10_points": 229.94,
-      "p90_points": 312.15,
-      "expected_rank_after_path": 1.55,
-      "prob_gain_league_place": 0.575,
-      "prob_finish_ahead_each_rival": [
-        0.628,
-        0.818,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 67.64,
-      "next_two_gw_expected_points": 131.46,
-      "ending_bank": 5.4,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 267.283,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 22,
-        "enabler_route": "Silva → Mukiele + Rogers → George Hemmings",
-        "bank_released": 3.9,
-        "follow_up_gw": null,
-        "follow_up_route": null,
-        "completed_unlock": false
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "Hill → Silva",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Hill → Silva",
-              "out_id": 60,
-              "in_id": 566,
-              "uplift": 1.17,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 60,
-          "in_id": 566,
-          "enabler": false,
-          "bank_released": 0.6
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Janelt → Caicedo",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Janelt → Caicedo",
-              "out_id": 98,
-              "in_id": 159,
-              "uplift": 0.86,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 98,
-          "in_id": 159,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 21,
-          "action": "ROLL"
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "Silva → Mukiele + Rogers → McAteer",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Silva → Mukiele",
-              "out_id": 566,
-              "in_id": 533,
-              "uplift": 0.34,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Rogers → McAteer",
-              "out_id": 40,
-              "in_id": 323,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 566,
-          "in_id": 533,
-          "enabler": true,
-          "bank_released": 3.9
-        }
-      ],
-      "expected_points": 269.44,
-      "p10_points": 229.94,
-      "p90_points": 312.15,
-      "expected_rank_after_path": 1.55,
-      "prob_gain_league_place": 0.575,
-      "prob_finish_ahead_each_rival": [
-        0.628,
-        0.818,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 67.64,
-      "next_two_gw_expected_points": 131.46,
-      "ending_bank": 5.4,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 267.283,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 22,
-        "enabler_route": "Silva → Mukiele + Rogers → McAteer",
-        "bank_released": 3.9,
-        "follow_up_gw": null,
-        "follow_up_route": null,
-        "completed_unlock": false
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "Hill → Silva",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Hill → Silva",
-              "out_id": 60,
-              "in_id": 566,
-              "uplift": 1.17,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 60,
-          "in_id": 566,
-          "enabler": false,
-          "bank_released": 0.6
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Janelt → Caicedo",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Janelt → Caicedo",
-              "out_id": 98,
-              "in_id": 159,
-              "uplift": 0.86,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 98,
-          "in_id": 159,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 21,
-          "action": "ROLL"
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "Silva → Mukiele + Rogers → Reed",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Silva → Mukiele",
-              "out_id": 566,
-              "in_id": 533,
-              "uplift": 0.34,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Rogers → Reed",
-              "out_id": 40,
-              "in_id": 270,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 566,
-          "in_id": 533,
-          "enabler": true,
-          "bank_released": 3.9
-        }
-      ],
-      "expected_points": 269.44,
-      "p10_points": 229.94,
-      "p90_points": 312.15,
-      "expected_rank_after_path": 1.55,
-      "prob_gain_league_place": 0.574,
-      "prob_finish_ahead_each_rival": [
-        0.627,
-        0.818,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 67.64,
-      "next_two_gw_expected_points": 131.46,
-      "ending_bank": 5.4,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 267.279,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 22,
-        "enabler_route": "Silva → Mukiele + Rogers → Reed",
-        "bank_released": 3.9,
-        "follow_up_gw": null,
-        "follow_up_route": null,
-        "completed_unlock": false
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "Hill → Silva",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Hill → Silva",
-              "out_id": 60,
-              "in_id": 566,
-              "uplift": 1.17,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 60,
-          "in_id": 566,
-          "enabler": false,
-          "bank_released": 0.6
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Janelt → Caicedo",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Janelt → Caicedo",
-              "out_id": 98,
-              "in_id": 159,
-              "uplift": 0.86,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 98,
-          "in_id": 159,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 21,
-          "action": "ROLL"
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "Gabriel → Elvedi",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Elvedi",
-              "out_id": 4,
-              "in_id": 598,
-              "uplift": 0.05,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 598,
-          "enabler": true,
-          "bank_released": 3.7
-        }
-      ],
-      "expected_points": 269.01,
-      "p10_points": 230.64,
-      "p90_points": 310.71,
-      "expected_rank_after_path": 1.57,
-      "prob_gain_league_place": 0.571,
-      "prob_finish_ahead_each_rival": [
-        0.616,
-        0.818,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 67.64,
-      "next_two_gw_expected_points": 131.46,
-      "ending_bank": 5.2,
-      "ending_free_transfers": 2,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 267.275,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 22,
-        "enabler_route": "Gabriel → Elvedi",
-        "bank_released": 3.7,
-        "follow_up_gw": null,
-        "follow_up_route": null,
-        "completed_unlock": false
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "Hill → Silva",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Hill → Silva",
-              "out_id": 60,
-              "in_id": 566,
-              "uplift": 1.17,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 60,
-          "in_id": 566,
-          "enabler": false,
-          "bank_released": 0.6
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Janelt → Caicedo",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Janelt → Caicedo",
-              "out_id": 98,
-              "in_id": 159,
-              "uplift": 0.86,
+              "uplift": 0.74,
               "addresses_short_term_risk": false
             }
           ],
@@ -915,14 +484,14 @@
           "bank_released": 4.0
         }
       ],
-      "expected_points": 268.97,
-      "p10_points": 229.09,
-      "p90_points": 310.81,
-      "expected_rank_after_path": 1.57,
-      "prob_gain_league_place": 0.568,
+      "expected_points": 269.86,
+      "p10_points": 232.89,
+      "p90_points": 309.57,
+      "expected_rank_after_path": 1.54,
+      "prob_gain_league_place": 0.586,
       "prob_finish_ahead_each_rival": [
-        0.62,
-        0.809,
+        0.627,
+        0.828,
         1.0,
         1.0,
         1.0,
@@ -930,13 +499,13 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 67.64,
-      "next_two_gw_expected_points": 131.46,
+      "next_gw_expected_points": 67.9,
+      "next_two_gw_expected_points": 131.84,
       "ending_bank": 5.5,
       "ending_free_transfers": 2,
       "first_transfer_incoming_starts": true,
       "first_deadline_transfer_count": 1,
-      "utility_score": 267.027,
+      "utility_score": 268.397,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 22,
@@ -979,7 +548,7 @@
               "route": "Janelt → Caicedo",
               "out_id": 98,
               "in_id": 159,
-              "uplift": 0.86,
+              "uplift": 0.74,
               "addresses_short_term_risk": false
             }
           ],
@@ -1014,14 +583,14 @@
           "bank_released": 3.9
         }
       ],
-      "expected_points": 268.97,
-      "p10_points": 229.09,
-      "p90_points": 310.81,
-      "expected_rank_after_path": 1.57,
-      "prob_gain_league_place": 0.568,
+      "expected_points": 269.86,
+      "p10_points": 232.89,
+      "p90_points": 309.57,
+      "expected_rank_after_path": 1.54,
+      "prob_gain_league_place": 0.586,
       "prob_finish_ahead_each_rival": [
-        0.62,
-        0.809,
+        0.627,
+        0.828,
         1.0,
         1.0,
         1.0,
@@ -1029,13 +598,13 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 67.64,
-      "next_two_gw_expected_points": 131.46,
+      "next_gw_expected_points": 67.9,
+      "next_two_gw_expected_points": 131.84,
       "ending_bank": 5.4,
       "ending_free_transfers": 2,
       "first_transfer_incoming_starts": true,
       "first_deadline_transfer_count": 1,
-      "utility_score": 267.027,
+      "utility_score": 268.397,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 22,
@@ -1078,7 +647,7 @@
               "route": "Janelt → Caicedo",
               "out_id": 98,
               "in_id": 159,
-              "uplift": 0.86,
+              "uplift": 0.74,
               "addresses_short_term_risk": false
             }
           ],
@@ -1113,14 +682,14 @@
           "bank_released": 3.9
         }
       ],
-      "expected_points": 268.97,
-      "p10_points": 229.09,
-      "p90_points": 310.81,
-      "expected_rank_after_path": 1.57,
-      "prob_gain_league_place": 0.568,
+      "expected_points": 269.86,
+      "p10_points": 232.89,
+      "p90_points": 309.57,
+      "expected_rank_after_path": 1.54,
+      "prob_gain_league_place": 0.586,
       "prob_finish_ahead_each_rival": [
-        0.62,
-        0.809,
+        0.627,
+        0.828,
         1.0,
         1.0,
         1.0,
@@ -1128,18 +697,442 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 67.64,
-      "next_two_gw_expected_points": 131.46,
+      "next_gw_expected_points": 67.9,
+      "next_two_gw_expected_points": 131.84,
       "ending_bank": 5.4,
       "ending_free_transfers": 2,
       "first_transfer_incoming_starts": true,
       "first_deadline_transfer_count": 1,
-      "utility_score": 267.027,
+      "utility_score": 268.397,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 22,
         "enabler_route": "Rogers → McAteer",
         "bank_released": 3.9,
+        "follow_up_gw": null,
+        "follow_up_route": null,
+        "completed_unlock": false
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Hill → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hill → Silva",
+              "out_id": 60,
+              "in_id": 566,
+              "uplift": 1.17,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 566,
+          "enabler": false,
+          "bank_released": 0.6
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Janelt → Caicedo",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Janelt → Caicedo",
+              "out_id": 98,
+              "in_id": 159,
+              "uplift": 0.74,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 98,
+          "in_id": 159,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 21,
+          "action": "ROLL"
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Silva → Mukiele + Rogers → McAteer",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Silva → Mukiele",
+              "out_id": 566,
+              "in_id": 533,
+              "uplift": 0.34,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Rogers → McAteer",
+              "out_id": 40,
+              "in_id": 323,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 566,
+          "in_id": 533,
+          "enabler": true,
+          "bank_released": 3.9
+        }
+      ],
+      "expected_points": 270.09,
+      "p10_points": 232.1,
+      "p90_points": 309.8,
+      "expected_rank_after_path": 1.54,
+      "prob_gain_league_place": 0.587,
+      "prob_finish_ahead_each_rival": [
+        0.626,
+        0.83,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 67.9,
+      "next_two_gw_expected_points": 131.84,
+      "ending_bank": 5.4,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 268.161,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 22,
+        "enabler_route": "Silva → Mukiele + Rogers → McAteer",
+        "bank_released": 3.9,
+        "follow_up_gw": null,
+        "follow_up_route": null,
+        "completed_unlock": false
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Hill → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hill → Silva",
+              "out_id": 60,
+              "in_id": 566,
+              "uplift": 1.17,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 566,
+          "enabler": false,
+          "bank_released": 0.6
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Janelt → Caicedo",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Janelt → Caicedo",
+              "out_id": 98,
+              "in_id": 159,
+              "uplift": 0.74,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 98,
+          "in_id": 159,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 21,
+          "action": "ROLL"
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Silva → Mukiele + Rogers → George Hemmings",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Silva → Mukiele",
+              "out_id": 566,
+              "in_id": 533,
+              "uplift": 0.34,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Rogers → George Hemmings",
+              "out_id": 40,
+              "in_id": 51,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 566,
+          "in_id": 533,
+          "enabler": true,
+          "bank_released": 3.9
+        }
+      ],
+      "expected_points": 270.09,
+      "p10_points": 232.1,
+      "p90_points": 309.8,
+      "expected_rank_after_path": 1.54,
+      "prob_gain_league_place": 0.586,
+      "prob_finish_ahead_each_rival": [
+        0.625,
+        0.83,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 67.9,
+      "next_two_gw_expected_points": 131.84,
+      "ending_bank": 5.4,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 268.154,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 22,
+        "enabler_route": "Silva → Mukiele + Rogers → George Hemmings",
+        "bank_released": 3.9,
+        "follow_up_gw": null,
+        "follow_up_route": null,
+        "completed_unlock": false
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Hill → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hill → Silva",
+              "out_id": 60,
+              "in_id": 566,
+              "uplift": 1.17,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 566,
+          "enabler": false,
+          "bank_released": 0.6
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Janelt → Caicedo",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Janelt → Caicedo",
+              "out_id": 98,
+              "in_id": 159,
+              "uplift": 0.74,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 98,
+          "in_id": 159,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 21,
+          "action": "ROLL"
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Silva → Mukiele + Rogers → Reed",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Silva → Mukiele",
+              "out_id": 566,
+              "in_id": 533,
+              "uplift": 0.34,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Rogers → Reed",
+              "out_id": 40,
+              "in_id": 270,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 566,
+          "in_id": 533,
+          "enabler": true,
+          "bank_released": 3.9
+        }
+      ],
+      "expected_points": 270.09,
+      "p10_points": 232.1,
+      "p90_points": 309.8,
+      "expected_rank_after_path": 1.54,
+      "prob_gain_league_place": 0.586,
+      "prob_finish_ahead_each_rival": [
+        0.625,
+        0.83,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 67.9,
+      "next_two_gw_expected_points": 131.84,
+      "ending_bank": 5.4,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 268.154,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 22,
+        "enabler_route": "Silva → Mukiele + Rogers → Reed",
+        "bank_released": 3.9,
+        "follow_up_gw": null,
+        "follow_up_route": null,
+        "completed_unlock": false
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Hill → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hill → Silva",
+              "out_id": 60,
+              "in_id": 566,
+              "uplift": 1.17,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 566,
+          "enabler": false,
+          "bank_released": 0.6
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Janelt → Caicedo",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Janelt → Caicedo",
+              "out_id": 98,
+              "in_id": 159,
+              "uplift": 0.74,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 98,
+          "in_id": 159,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 21,
+          "action": "ROLL"
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Silva → Mukiele + Rogers → Hughes",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Silva → Mukiele",
+              "out_id": 566,
+              "in_id": 533,
+              "uplift": 0.34,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Rogers → Hughes",
+              "out_id": 40,
+              "in_id": 212,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 566,
+          "in_id": 533,
+          "enabler": true,
+          "bank_released": 4.0
+        }
+      ],
+      "expected_points": 270.09,
+      "p10_points": 232.1,
+      "p90_points": 309.8,
+      "expected_rank_after_path": 1.54,
+      "prob_gain_league_place": 0.586,
+      "prob_finish_ahead_each_rival": [
+        0.625,
+        0.83,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 67.9,
+      "next_two_gw_expected_points": 131.84,
+      "ending_bank": 5.5,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 268.153,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 22,
+        "enabler_route": "Silva → Mukiele + Rogers → Hughes",
+        "bank_released": 4.0,
         "follow_up_gw": null,
         "follow_up_route": null,
         "completed_unlock": false
@@ -1161,7 +1154,7 @@
               "route": "Janelt → Caicedo",
               "out_id": 98,
               "in_id": 159,
-              "uplift": 0.86,
+              "uplift": 0.74,
               "addresses_short_term_risk": false
             },
             {
@@ -1219,28 +1212,28 @@
           "bank_released": 4.0
         }
       ],
-      "expected_points": 268.62,
-      "p10_points": 229.83,
-      "p90_points": 310.19,
+      "expected_points": 269.14,
+      "p10_points": 230.7,
+      "p90_points": 309.69,
       "expected_rank_after_path": 1.57,
-      "prob_gain_league_place": 0.562,
+      "prob_gain_league_place": 0.564,
       "prob_finish_ahead_each_rival": [
-        0.617,
-        0.814,
-        0.999,
+        0.61,
+        0.818,
+        1.0,
         1.0,
         1.0,
         1.0,
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 67.54,
-      "next_two_gw_expected_points": 131.38,
+      "next_gw_expected_points": 67.8,
+      "next_two_gw_expected_points": 131.76,
       "ending_bank": 9.0,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 266.471,
+      "utility_score": 267.011,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 21,
@@ -1267,7 +1260,7 @@
               "route": "Janelt → Caicedo",
               "out_id": 98,
               "in_id": 159,
-              "uplift": 0.86,
+              "uplift": 0.74,
               "addresses_short_term_risk": false
             },
             {
@@ -1325,28 +1318,28 @@
           "bank_released": 3.9
         }
       ],
-      "expected_points": 268.62,
-      "p10_points": 229.83,
-      "p90_points": 310.19,
+      "expected_points": 269.14,
+      "p10_points": 230.7,
+      "p90_points": 309.69,
       "expected_rank_after_path": 1.57,
-      "prob_gain_league_place": 0.562,
+      "prob_gain_league_place": 0.564,
       "prob_finish_ahead_each_rival": [
-        0.617,
-        0.814,
-        0.999,
+        0.61,
+        0.818,
+        1.0,
         1.0,
         1.0,
         1.0,
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 67.54,
-      "next_two_gw_expected_points": 131.38,
+      "next_gw_expected_points": 67.8,
+      "next_two_gw_expected_points": 131.76,
       "ending_bank": 8.9,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 266.47,
+      "utility_score": 267.011,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 21,
@@ -1366,49 +1359,49 @@
         {
           "gw": 20,
           "action": "TRANSFER",
-          "route": "Janelt → Caicedo + Hill → Tarkowski",
+          "route": "Gabriel → Silva + Janelt → Szoboszlai",
           "transfer_count": 2,
           "transfers": [
             {
-              "route": "Janelt → Caicedo",
-              "out_id": 98,
-              "in_id": 159,
-              "uplift": 0.86,
+              "route": "Gabriel → Silva",
+              "out_id": 4,
+              "in_id": 566,
+              "uplift": 0.14,
               "addresses_short_term_risk": false
             },
             {
-              "route": "Hill → Tarkowski",
-              "out_id": 60,
-              "in_id": 229,
-              "uplift": 0.47,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 98,
-          "in_id": 159,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Gabriel → Elvedi",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Elvedi",
-              "out_id": 4,
-              "in_id": 598,
-              "uplift": 0.05,
+              "route": "Janelt → Szoboszlai",
+              "out_id": 98,
+              "in_id": 368,
+              "uplift": 0.89,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 4,
-          "in_id": 598,
+          "in_id": 566,
           "enabler": true,
-          "bank_released": 3.7
+          "bank_released": 2.9
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Hill → van Ewijk",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hill → van Ewijk",
+              "out_id": 60,
+              "in_id": 175,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 175,
+          "enabler": true,
+          "bank_released": 2.1
         },
         {
           "gw": 22,
@@ -1431,35 +1424,35 @@
           "bank_released": 4.0
         }
       ],
-      "expected_points": 268.37,
-      "p10_points": 229.92,
-      "p90_points": 311.21,
-      "expected_rank_after_path": 1.57,
-      "prob_gain_league_place": 0.561,
+      "expected_points": 268.42,
+      "p10_points": 230.93,
+      "p90_points": 306.65,
+      "expected_rank_after_path": 1.58,
+      "prob_gain_league_place": 0.551,
       "prob_finish_ahead_each_rival": [
-        0.613,
-        0.815,
-        1.0,
+        0.589,
+        0.829,
+        0.998,
         1.0,
         1.0,
         1.0,
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 67.54,
-      "next_two_gw_expected_points": 131.37,
-      "ending_bank": 8.4,
+      "next_gw_expected_points": 67.8,
+      "next_two_gw_expected_points": 130.88,
+      "ending_bank": 8.3,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 266.246,
+      "utility_score": 266.355,
       "contains_enabler": true,
       "unlock_sequence": {
-        "enabler_gw": 21,
-        "enabler_route": "Gabriel → Elvedi",
-        "bank_released": 3.7,
-        "follow_up_gw": 22,
-        "follow_up_route": "Rogers → Hughes",
+        "enabler_gw": 20,
+        "enabler_route": "Gabriel → Silva + Janelt → Szoboszlai",
+        "bank_released": 2.9,
+        "follow_up_gw": 21,
+        "follow_up_route": "Hill → van Ewijk",
         "completed_unlock": true
       }
     }
