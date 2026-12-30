@@ -120,7 +120,7 @@ def evaluate():
             active.append(captain)
         return tuple(sorted(active))
 
-    def score(plan, route, wc_squad):
+    def score(plan, route, wc_squad, opening_fh=None):
         ids, original = current, current
         bank, ft = round(budget['bank']*10), start_ft
         gain, lines, transactions = 0, [], []
@@ -130,7 +130,7 @@ def evaluate():
             active = ids
             hit = 0
             if chip in ('Free Hit','Wildcard'):
-                active = fh[g] if chip == 'Free Hit' else wc_squad
+                active = (opening_fh if g==first else fh[g]) if chip == 'Free Hit' else wc_squad
                 if active == ids or not legal(active):
                     return
                 spend = cost(ids, active, original)
@@ -180,6 +180,10 @@ def evaluate():
                         window = next(w for w in optimizer['free_hit_windows'] if w['gw']==g)
                         if window.get('strategy'):
                             row.update(strategy=window['strategy'], bench_cost=window.get('bench_cost'))
+                        if g == first:
+                            clubs, defence = stacks(projections(active)[g][4])
+                            row.update(strategy=variants[active], ids=sorted(active), clubs=clubs, defence=defence,
+                                       prices=fh_prices(active), bench_cost=sum(price[i] for i in subs)/10)
                 lines.append(row)
             if g == first:
                 opening = active
@@ -285,6 +289,76 @@ def evaluate():
             if row['out_id'] != out and row['in_id'] != inc:
                 boost_routes.add(((first, bundle + ((row['out_id'],row['in_id']),)),))
 
+    market_snapshot = read('market')
+    status = {p['player_id']: p.get('market_status') or '' for p in market_snapshot['players']}
+    purchases = {p['player_id']:p.get('purchase_price') for p in budget['players']}
+    def fh_prices(ids):
+        spare = round(budget['bank']*10) - cost(current,ids,current)
+        rises = [i for i in sorted(ids-current) if status.get(i,'').endswith('rise_pressure')]
+        falls, protected = [], []
+        for i in sorted(current-ids):
+            if not status.get(i,'').endswith('fall_pressure'):
+                continue
+            paid = purchases.get(i)
+            premium = price[i]-round(paid*10) if paid is not None else 0
+            (protected if premium>0 and premium%2 else falls).append(i)
+        names = lambda group: [players[i]['player'] for i in group]
+        return dict(spare=spare, stressed=spare-len(rises)-len(falls),
+                    rises=names(rises), falls=names(falls), protected=names(protected),
+                    strong=names([i for i in rises+falls if status[i].startswith('strong_')]),
+                    as_of=market_snapshot.get('generated_at_utc'), confidence=budget.get('budget_confidence'),
+                    missing=len((current ^ ids)-status.keys()))
+    def stacks(xi):
+        clubs = Counter(players[i]['club'] for i in xi)
+        defence = Counter(players[i]['club'] for i in xi if players[i]['position'] in ('GKP','DEF'))
+        return ({k:v for k,v in clubs.items() if v>1},{k:v for k,v in defence.items() if v>1})
+    @lru_cache(None)
+    def assess(ids):
+        pts, xi, _ = opt.p.lineup_expected([players[i] for i in sorted(ids)], first, exp)
+        clubs, defence = stacks(xi)
+        return pts, frozenset(xi), sum(v-2 for v in clubs.values()), sum(v-1 for v in defence.values())
+    def free_hit_choices(seed):
+        # Search same-position replacements, reselecting XI and captain at every step.
+        choices = {}
+        for pos in opt.POS_ORDER:
+            pool_ids = [i for i in players if players[i]['position']==pos and price[i]>0 and fit(i)]
+            choices[pos] = sorted(pool_ids,key=lambda i:(-exp[first][i][0],price[i],i))[:18]
+        def variant(split):
+            ids = seed
+            def rank(team):
+                pts, xi, triples, pairs = assess(team)
+                return (triples+(pairs if split else 0), -round(pts,6), -fh_prices(team)['stressed'], sorted(team))
+            for _ in range(8):
+                if rank(ids)[0]==0:
+                    return ids
+                _, xi, _, _ = assess(ids)
+                clubs, defence = stacks(sorted(xi))
+                options = [ids]
+                for i in sorted(xi):
+                    pos, team = players[i]['position'], players[i]['club']
+                    if clubs.get(team,0)<3 and not (split and team in defence and pos in ('GKP','DEF')):
+                        continue
+                    for j in choices[pos]:
+                        if j in ids or players[j]['club']==team:
+                            continue
+                        trial = ids-{i}|{j}
+                        if trial!=current and legal(trial) and fh_prices(trial)['spare']>=0:
+                            options.append(trial)
+                winner = min(options,key=rank)
+                if rank(winner)[0]>=rank(ids)[0]:
+                    return None
+                ids = winner
+            return ids if not rank(ids)[0] else None
+        result = {seed:'Attack Strong'}
+        used = {assess(seed)[1]}
+        for label, split in [('Max two per club',False),('Split defence',True)]:
+            candidate = variant(split)
+            if candidate and assess(candidate)[1] not in used:
+                used.add(assess(candidate)[1])
+                result[candidate] = label
+        return result
+    variants = free_hit_choices(fh[first]) if first in fh and 'Free Hit' in chips and not locked and inventory.get('last_free_hit_gw')!=first-1 else {}
+
     for size in range(min(len(chips), len(own_dates))+1):
         for order in permutations(chips,size):
             for dates in combinations(own_dates,size):
@@ -302,7 +376,8 @@ def evaluate():
                     if any(not fit(i) for g, pairs in route if g > first and plan.get(g) not in ('Free Hit','Wildcard') for _,i in pairs):
                         continue
                     for candidate in squads if 'Wildcard' in order else [None]:
-                        score(plan,dict(route),candidate)
+                        for choice in variants if plan.get(first)=='Free Hit' else [None]:
+                            score(plan,dict(route),candidate,choice)
     # A legal expiring Free Hit takes precedence over future transfer value.
     if first == expiry and 'Free Hit' in best and not locked:
         finalists = {k:v for k,v in finalists.items() if k[0]=='Free Hit'}
@@ -441,6 +516,11 @@ def evaluate():
         gap = max(r['total_points'] for r in latest['rivals'])-me['total_points']
         policy, adaptive_rank = league.adaptive_policy(first,gap,trials,bool(season))
         picks['Adaptive'] = max(options,key=adaptive_rank)
+        if any(t['gw']==first and t['chip']=='Free Hit' for t in picks['Adaptive']['plan']):
+            attack = [x for x in options if details[id(x)][1]==fh[first] and any(
+                t['gw']==first and t['chip']=='Free Hit' for t in x['plan'])]
+            if attack:
+                picks['Adaptive'] = max(attack,key=adaptive_rank)
         rolls = [x for x in options if not any(t['gw']==first for t in x['moves']+x['plan'])]
         if rolls:
             picks['Bank transfers'] = max(rolls,key=adaptive_rank)
@@ -510,6 +590,12 @@ def evaluate():
               and not any(t['hit'] for t in x['moves'] if t['gw']==first)
               and all(fit(i) for i in signature(x)[1]-current)], adaptive_rank)
 
+        for team,label in variants.items():
+            same = [x for x in options if signature(x)==('Free Hit',team)]
+            if same:
+                picks[label] = max(same,key=adaptive_rank)
+        if first==expiry and 'Attack Strong' in picks:
+            picks = {'Adaptive':picks['Attack Strong'], **{k:picks[k] for k in variants.values() if k in picks and k!='Attack Strong'}}
         for x in picks.values():
             if 'captains' in x:
                 continue
