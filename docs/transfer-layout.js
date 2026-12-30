@@ -33,8 +33,31 @@ function expires(r,d){
 function prioritize(r,d){
  if(!expires(r,d))return r;
  const picks=Object.values(r.risk.picks).filter(x=>x.plan.some(t=>t.gw===r.next_gw&&t.chip==='Free Hit'&&t.squad?.length===15));
+ const current=picks.filter(x=>x.plan.some(t=>t.gw===r.next_gw&&t.prices));
+ if(current.length){
+  const options={};
+  for(const x of current){
+   const label=x.plan.find(t=>t.gw===r.next_gw).strategy;
+   options[label==='Attack Strong'?'Adaptive':label]=x;
+  }
+  if(options.Adaptive)return {...r,risk:{...r.risk,picks:options}};
+ }
  const best=picks.sort((a,b)=>b.opening_points-a.opening_points||b.points-a.points)[0];
  return {...r,risk:{...r.risk,picks:best?{Adaptive:best}:{}}};
+}
+function riskLines(step){
+ const p=step?.prices;if(!p)return [];
+ const money=t=>(t<0?'−':'')+'£'+(Math.abs(t)/10).toFixed(1)+'m';
+ const list=obj=>Object.entries(obj||{}).map(([club,n])=>club+' ×'+n).join(', ')||'none';
+ const flags=[...p.rises.map(n=>n+' ↑'),...p.falls.map(n=>n+' ↓')];
+ return ['XI club overlaps · '+list(step.clubs),'Shared clean sheets · '+list(step.defence),
+  'Spare '+money(p.spare)+' → '+money(p.stressed)+' if each flagged price moves £0.1m against you',
+  p.missing?'Check missing prices before drafting':p.stressed<0?'At risk of becoming unaffordable':p.stressed===0?'No cushion after flagged moves':'Within budget after flagged moves',
+  flags.length?'Price pressure · '+flags.join(', '):'No adverse moves flagged',
+  p.strong.length?'Strong pressure · '+p.strong.join(', '):'',
+  p.protected.length?'First fall leaves selling price unchanged · '+p.protected.join(', '):'',
+  p.missing?'Incomplete market coverage. Verify prices.':'',
+  'Budget '+(p.confidence||'estimated')+' · '+(p.as_of?new Date(p.as_of).toLocaleString('en-IE',{timeZone:'Europe/Dublin'})+' Dublin':'market time unknown')+' · Scenario only, verify in FPL.'].filter(Boolean);
 }
 function render(){
  const view=q('#view-transfer'),host=q('#dc-transfer-view',view);if(!view||!host)return;
@@ -68,8 +91,22 @@ function render(){
     add('p',x.opening_points.toFixed(2)+' projected points · Free transfers carried forward: '+x.after);
     add('p','Starting XI · '+xi.map(c=>c.name+(c.default?' (C)':'')).join(', '));
     add('p','Bench · '+bench.join(', '));
+    riskLines(step).forEach(line=>add('p',line));
     const b=add('button','Review Free Hit in Pick Team');
     b.type='button';b.dataset.applyStrategy='Adaptive';b.dataset.snapshot=r.source_utc;
+    for(const [name,alt] of Object.entries(r.risk.picks)){
+     if(name==='Adaptive')continue;
+     const other=alt.plan.find(t=>t.gw===gw);
+     const delta=alt.opening_points-x.opening_points;
+     add('h3',other.strategy+' · '+alt.opening_points.toFixed(2)+' pts ('+(delta>=0?'+':'')+delta.toFixed(2)+')');
+     const changes=(a,b)=>a.filter(n=>!b.includes(n)).join(', ');
+     const original=xi.map(c=>c.name), revised=alt.captains.map(c=>c.name);
+     add('p','XI · '+changes(original,revised)+' → '+changes(revised,original));
+     add('p','Squad · '+changes(step.squad,other.squad)+' → '+changes(other.squad,step.squad));
+     riskLines(other).forEach(line=>add('p',line));
+     const btn=add('button','Review '+other.strategy+' in Pick Team');
+     btn.type='button';btn.dataset.applyStrategy=name;btn.dataset.snapshot=r.source_utc;
+    }
    }else add('p','Waiting for a verified Free Hit squad. Check chip availability before the deadline.');
   }
  }
@@ -242,6 +279,7 @@ function showStrategies(review){
   });
   if(steps[0]?.gw!==review.next_gw)items.unshift('<p>GW'+review.next_gw+' · Roll</p>');
   q('[data-strategy-detail]',panel).innerHTML=`<h3>${title(name)} · ${x.low}–${x.high} pts</h3>
+  ${riskLines(x.plan.find(t=>t.gw===review.next_gw)).map(v=>'<p>'+escape(v)+'</p>').join('')}
   <p class="subtle">Middle 80% of simulated scores · ${x.hits} hit points</p>
   ${entries.find(e=>e[0]===name)[2].length>1?'<p>Same plan chosen by '+entries.find(e=>e[0]===name)[2].map(escape).join(', ')+'</p>':''}
   ${x.opening_points!=null && risk.picks.Adaptive && name!=='Adaptive'?'<p>Compared with Adaptive · GW'+review.next_gw+' '+(x.opening_points-risk.picks.Adaptive.opening_points).toFixed(2)+' pts · through GW'+review.through+' '+(x.points-risk.picks.Adaptive.points).toFixed(2)+' pts</p>':''}
