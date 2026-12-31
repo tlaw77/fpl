@@ -1,6 +1,6 @@
 {
   "status": "SUCCESS",
-  "generated_at_utc": "2026-12-31T16:42:43.774219+00:00",
+  "generated_at_utc": "2026-12-31T22:17:01.799363+00:00",
   "engine_version": 7,
   "planner": "bounded same-deadline multi-transfer beam search + GW-specific shared-outcome Monte Carlo + live FT state + season calibration + shared captaincy + deadline-aware sampling",
   "projection_model": "season-maturity calibrated + shared captaincy model",
@@ -12,12 +12,12 @@
     22
   ],
   "beam_width": 18,
-  "iterations": 1600,
+  "iterations": 2200,
   "iteration_policy": {
     "layer": "path",
-    "deadline_phase": "approaching",
-    "hours_to_deadline": 25.8,
-    "iterations": 1600,
+    "deadline_phase": "deadline_day",
+    "hours_to_deadline": 20.23,
+    "iterations": 2200,
     "policy": "lighter normal-week sampling; higher precision inside 72h/24h/6h of official FPL deadline"
   },
   "starting_free_transfers": 1,
@@ -166,14 +166,14 @@
         "action": "ROLL"
       }
     ],
-    "expected_points": 275.2,
-    "p10_points": 235.75,
-    "p90_points": 318.72,
-    "expected_rank_after_path": 1.47,
-    "prob_gain_league_place": 0.632,
+    "expected_points": 274.56,
+    "p10_points": 233.5,
+    "p90_points": 316.64,
+    "expected_rank_after_path": 1.44,
+    "prob_gain_league_place": 0.65,
     "prob_finish_ahead_each_rival": [
-      0.678,
-      0.851,
+      0.696,
+      0.86,
       1.0,
       1.0,
       1.0,
@@ -187,7 +187,7 @@
     "ending_free_transfers": 2,
     "first_transfer_incoming_starts": null,
     "first_deadline_transfer_count": 0,
-    "utility_score": 273.812
+    "utility_score": 273.12
   },
   "paths": [
     {
@@ -244,14 +244,14 @@
           "action": "ROLL"
         }
       ],
-      "expected_points": 275.2,
-      "p10_points": 235.75,
-      "p90_points": 318.72,
-      "expected_rank_after_path": 1.47,
-      "prob_gain_league_place": 0.632,
+      "expected_points": 274.56,
+      "p10_points": 233.5,
+      "p90_points": 316.64,
+      "expected_rank_after_path": 1.44,
+      "prob_gain_league_place": 0.65,
       "prob_finish_ahead_each_rival": [
-        0.678,
-        0.851,
+        0.696,
+        0.86,
         1.0,
         1.0,
         1.0,
@@ -265,175 +265,7 @@
       "ending_free_transfers": 2,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 273.812
-    },
-    {
-      "actions": [
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Hill → Van Hecke",
-              "out_id": 60,
-              "in_id": 112,
-              "uplift": 1.85,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Calvert-Lewin → João Pedro",
-              "out_id": 346,
-              "in_id": 165,
-              "uplift": 2.89,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 60,
-          "in_id": 112
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Tzolakis → Rulli",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Tzolakis → Rulli",
-              "out_id": 572,
-              "in_id": 587,
-              "uplift": 0.54,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 572,
-          "in_id": 587
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "Verbruggen → Tzolakis",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Verbruggen → Tzolakis",
-              "out_id": 109,
-              "in_id": 572,
-              "uplift": 0.41,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 109,
-          "in_id": 572
-        }
-      ],
-      "expected_points": 275.16,
-      "p10_points": 235.63,
-      "p90_points": 318.87,
-      "expected_rank_after_path": 1.47,
-      "prob_gain_league_place": 0.632,
-      "prob_finish_ahead_each_rival": [
-        0.679,
-        0.852,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 67.96,
-      "next_two_gw_expected_points": 134.02,
-      "ending_bank": 0.6,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": null,
-      "first_deadline_transfer_count": 0,
-      "utility_score": 273.42
-    },
-    {
-      "actions": [
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Hill → Van Hecke",
-              "out_id": 60,
-              "in_id": 112,
-              "uplift": 1.85,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Calvert-Lewin → João Pedro",
-              "out_id": 346,
-              "in_id": 165,
-              "uplift": 2.89,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 60,
-          "in_id": 112
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Tzolakis → Rulli",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Tzolakis → Rulli",
-              "out_id": 572,
-              "in_id": 587,
-              "uplift": 0.54,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 572,
-          "in_id": 587
-        },
-        {
-          "gw": 22,
-          "action": "ROLL"
-        }
-      ],
-      "expected_points": 274.79,
-      "p10_points": 235.22,
-      "p90_points": 317.18,
-      "expected_rank_after_path": 1.47,
-      "prob_gain_league_place": 0.628,
-      "prob_finish_ahead_each_rival": [
-        0.676,
-        0.857,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 67.96,
-      "next_two_gw_expected_points": 134.02,
-      "ending_bank": 0.5,
-      "ending_free_transfers": 2,
-      "first_transfer_incoming_starts": null,
-      "first_deadline_transfer_count": 0,
-      "utility_score": 273.406
+      "utility_score": 273.12
     },
     {
       "actions": [
@@ -503,14 +335,14 @@
           "in_id": 572
         }
       ],
-      "expected_points": 275.15,
-      "p10_points": 235.53,
-      "p90_points": 318.87,
-      "expected_rank_after_path": 1.47,
-      "prob_gain_league_place": 0.631,
+      "expected_points": 274.66,
+      "p10_points": 233.63,
+      "p90_points": 317.27,
+      "expected_rank_after_path": 1.44,
+      "prob_gain_league_place": 0.655,
       "prob_finish_ahead_each_rival": [
-        0.678,
-        0.851,
+        0.7,
+        0.865,
         1.0,
         1.0,
         1.0,
@@ -524,7 +356,175 @@
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 273.391
+      "utility_score": 272.906
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Hill → Van Hecke",
+              "out_id": 60,
+              "in_id": 112,
+              "uplift": 1.85,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 2.89,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 112
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Tzolakis → Rulli",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Tzolakis → Rulli",
+              "out_id": 572,
+              "in_id": 587,
+              "uplift": 0.54,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 572,
+          "in_id": 587
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Verbruggen → Tzolakis",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Verbruggen → Tzolakis",
+              "out_id": 109,
+              "in_id": 572,
+              "uplift": 0.41,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 109,
+          "in_id": 572
+        }
+      ],
+      "expected_points": 274.65,
+      "p10_points": 233.61,
+      "p90_points": 317.27,
+      "expected_rank_after_path": 1.44,
+      "prob_gain_league_place": 0.654,
+      "prob_finish_ahead_each_rival": [
+        0.698,
+        0.865,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 67.96,
+      "next_two_gw_expected_points": 134.02,
+      "ending_bank": 0.6,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 272.887
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Hill → Van Hecke",
+              "out_id": 60,
+              "in_id": 112,
+              "uplift": 1.85,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 2.89,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 112
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Tzolakis → Rulli",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Tzolakis → Rulli",
+              "out_id": 572,
+              "in_id": 587,
+              "uplift": 0.54,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 572,
+          "in_id": 587
+        },
+        {
+          "gw": 22,
+          "action": "ROLL"
+        }
+      ],
+      "expected_points": 274.26,
+      "p10_points": 233.46,
+      "p90_points": 316.24,
+      "expected_rank_after_path": 1.44,
+      "prob_gain_league_place": 0.647,
+      "prob_finish_ahead_each_rival": [
+        0.699,
+        0.86,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 67.96,
+      "next_two_gw_expected_points": 134.02,
+      "ending_bank": 0.5,
+      "ending_free_transfers": 2,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 272.862
     },
     {
       "actions": [
@@ -594,14 +594,14 @@
           "in_id": 112
         }
       ],
-      "expected_points": 274.76,
-      "p10_points": 234.79,
-      "p90_points": 317.26,
-      "expected_rank_after_path": 1.5,
-      "prob_gain_league_place": 0.622,
+      "expected_points": 274.28,
+      "p10_points": 234.57,
+      "p90_points": 317.19,
+      "expected_rank_after_path": 1.46,
+      "prob_gain_league_place": 0.639,
       "prob_finish_ahead_each_rival": [
-        0.669,
-        0.835,
+        0.685,
+        0.852,
         1.0,
         1.0,
         1.0,
@@ -615,7 +615,91 @@
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 272.836
+      "utility_score": 272.548
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Hill → Branthwaite",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hill → Branthwaite",
+              "out_id": 60,
+              "in_id": 230,
+              "uplift": 0.7,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 230
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Calvert-Lewin → João Pedro",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 2.89,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 346,
+          "in_id": 165
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Verbruggen → Rulli",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Verbruggen → Rulli",
+              "out_id": 109,
+              "in_id": 587,
+              "uplift": 0.94,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 109,
+          "in_id": 587
+        },
+        {
+          "gw": 22,
+          "action": "ROLL"
+        }
+      ],
+      "expected_points": 273.54,
+      "p10_points": 234.09,
+      "p90_points": 316.05,
+      "expected_rank_after_path": 1.51,
+      "prob_gain_league_place": 0.614,
+      "prob_finish_ahead_each_rival": [
+        0.663,
+        0.83,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 67.96,
+      "next_two_gw_expected_points": 133.43,
+      "ending_bank": 0.3,
+      "ending_free_transfers": 2,
+      "first_transfer_incoming_starts": false,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 271.976
     },
     {
       "actions": [
@@ -692,14 +776,14 @@
           "in_id": 166
         }
       ],
-      "expected_points": 274.63,
-      "p10_points": 234.91,
-      "p90_points": 318.33,
-      "expected_rank_after_path": 1.48,
-      "prob_gain_league_place": 0.616,
+      "expected_points": 273.61,
+      "p10_points": 232.96,
+      "p90_points": 315.55,
+      "expected_rank_after_path": 1.47,
+      "prob_gain_league_place": 0.625,
       "prob_finish_ahead_each_rival": [
-        0.661,
-        0.856,
+        0.662,
+        0.873,
         1.0,
         1.0,
         1.0,
@@ -713,91 +797,7 @@
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": true,
       "first_deadline_transfer_count": 1,
-      "utility_score": 272.799
-    },
-    {
-      "actions": [
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "Hill → Branthwaite",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Hill → Branthwaite",
-              "out_id": 60,
-              "in_id": 230,
-              "uplift": 0.7,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 60,
-          "in_id": 230
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Calvert-Lewin → João Pedro",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Calvert-Lewin → João Pedro",
-              "out_id": 346,
-              "in_id": 165,
-              "uplift": 2.89,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 346,
-          "in_id": 165
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Verbruggen → Rulli",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Verbruggen → Rulli",
-              "out_id": 109,
-              "in_id": 587,
-              "uplift": 0.94,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 109,
-          "in_id": 587
-        },
-        {
-          "gw": 22,
-          "action": "ROLL"
-        }
-      ],
-      "expected_points": 274.25,
-      "p10_points": 234.06,
-      "p90_points": 315.37,
-      "expected_rank_after_path": 1.51,
-      "prob_gain_league_place": 0.618,
-      "prob_finish_ahead_each_rival": [
-        0.657,
-        0.831,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 67.96,
-      "next_two_gw_expected_points": 133.43,
-      "ending_bank": 0.3,
-      "ending_free_transfers": 2,
-      "first_transfer_incoming_starts": false,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 272.564
+      "utility_score": 271.749
     },
     {
       "actions": [
@@ -853,14 +853,14 @@
           "action": "ROLL"
         }
       ],
-      "expected_points": 273.1,
-      "p10_points": 234.27,
-      "p90_points": 314.63,
-      "expected_rank_after_path": 1.5,
-      "prob_gain_league_place": 0.607,
+      "expected_points": 272.61,
+      "p10_points": 232.65,
+      "p90_points": 314.24,
+      "expected_rank_after_path": 1.47,
+      "prob_gain_league_place": 0.628,
       "prob_finish_ahead_each_rival": [
-        0.662,
-        0.835,
+        0.677,
+        0.854,
         1.0,
         1.0,
         1.0,
@@ -874,7 +874,7 @@
       "ending_free_transfers": 2,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 271.626
+      "utility_score": 271.171
     },
     {
       "actions": [
@@ -909,21 +909,35 @@
         },
         {
           "gw": 21,
-          "action": "ROLL"
+          "action": "TRANSFER",
+          "route": "Gabriel → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Silva",
+              "out_id": 4,
+              "in_id": 566,
+              "uplift": 0.49,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 566
         },
         {
           "gw": 22,
           "action": "ROLL"
         }
       ],
-      "expected_points": 272.38,
-      "p10_points": 233.75,
-      "p90_points": 315.29,
-      "expected_rank_after_path": 1.52,
-      "prob_gain_league_place": 0.592,
+      "expected_points": 272.53,
+      "p10_points": 232.77,
+      "p90_points": 314.13,
+      "expected_rank_after_path": 1.47,
+      "prob_gain_league_place": 0.625,
       "prob_finish_ahead_each_rival": [
-        0.646,
-        0.834,
+        0.675,
+        0.855,
         1.0,
         1.0,
         1.0,
@@ -933,11 +947,11 @@
       ],
       "next_gw_expected_points": 67.96,
       "next_two_gw_expected_points": 134.02,
-      "ending_bank": 0.7,
-      "ending_free_transfers": 3,
+      "ending_bank": 3.6,
+      "ending_free_transfers": 2,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 271.196
+      "utility_score": 271.11
     },
     {
       "actions": [
@@ -1007,14 +1021,14 @@
           "in_id": 533
         }
       ],
-      "expected_points": 273.04,
-      "p10_points": 233.85,
-      "p90_points": 315.91,
-      "expected_rank_after_path": 1.52,
-      "prob_gain_league_place": 0.593,
+      "expected_points": 272.81,
+      "p10_points": 232.61,
+      "p90_points": 314.41,
+      "expected_rank_after_path": 1.46,
+      "prob_gain_league_place": 0.637,
       "prob_finish_ahead_each_rival": [
-        0.644,
-        0.836,
+        0.685,
+        0.859,
         1.0,
         1.0,
         1.0,
@@ -1028,7 +1042,7 @@
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 271.087
+      "utility_score": 271.056
     },
     {
       "actions": [
@@ -1063,36 +1077,22 @@
         },
         {
           "gw": 21,
-          "action": "TRANSFER",
-          "route": "Gabriel → Silva",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Silva",
-              "out_id": 4,
-              "in_id": 566,
-              "uplift": 0.49,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 566
+          "action": "ROLL"
         },
         {
           "gw": 22,
           "action": "ROLL"
         }
       ],
-      "expected_points": 272.6,
-      "p10_points": 233.57,
-      "p90_points": 315.22,
-      "expected_rank_after_path": 1.52,
-      "prob_gain_league_place": 0.594,
+      "expected_points": 272.1,
+      "p10_points": 232.38,
+      "p90_points": 313.43,
+      "expected_rank_after_path": 1.48,
+      "prob_gain_league_place": 0.625,
       "prob_finish_ahead_each_rival": [
-        0.647,
-        0.83,
-        0.999,
+        0.674,
+        0.851,
+        1.0,
         1.0,
         1.0,
         1.0,
@@ -1101,11 +1101,11 @@
       ],
       "next_gw_expected_points": 67.96,
       "next_two_gw_expected_points": 134.02,
-      "ending_bank": 3.6,
-      "ending_free_transfers": 2,
+      "ending_bank": 0.7,
+      "ending_free_transfers": 3,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 270.997
+      "utility_score": 271.004
     },
     {
       "actions": [
@@ -1168,14 +1168,14 @@
           "action": "ROLL"
         }
       ],
-      "expected_points": 272.54,
-      "p10_points": 233.01,
-      "p90_points": 313.95,
-      "expected_rank_after_path": 1.52,
-      "prob_gain_league_place": 0.591,
+      "expected_points": 272.19,
+      "p10_points": 232.26,
+      "p90_points": 312.46,
+      "expected_rank_after_path": 1.48,
+      "prob_gain_league_place": 0.615,
       "prob_finish_ahead_each_rival": [
-        0.652,
-        0.832,
+        0.66,
+        0.857,
         1.0,
         1.0,
         1.0,
@@ -1189,7 +1189,7 @@
       "ending_free_transfers": 2,
       "first_transfer_incoming_starts": true,
       "first_deadline_transfer_count": 1,
-      "utility_score": 270.921
+      "utility_score": 270.689
     }
   ],
   "method_note": "Each path is scored with the actual squad owned in each Gameweek. A deadline may use one, two or three transfers up to the available free-transfer bank; a no-FT state retains only a single-hit contingency. Current-deadline hits use live FT state. Early-season extremes are shrunk toward priors. Legal XI selection uses the shared captaincy model. Monte Carlo sampling is lighter midweek and increases close to the official FPL deadline without changing decision thresholds."
