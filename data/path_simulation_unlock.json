@@ -1,6 +1,6 @@
 {
   "status": "SUCCESS",
-  "generated_at_utc": "2027-01-01T10:23:42.974846+00:00",
+  "generated_at_utc": "2027-01-01T18:23:51.336394+00:00",
   "engine_version": 7,
   "planner": "bounded same-deadline multi-transfer beam search + GW-specific shared-outcome Monte Carlo + live FT state + season calibration + shared captaincy + deadline-aware sampling + enabling-downgrade retention",
   "projection_model": "season-maturity calibrated + shared captaincy model",
@@ -12,12 +12,12 @@
     22
   ],
   "beam_width": 18,
-  "iterations": 2200,
+  "iterations": 3000,
   "iteration_policy": {
     "layer": "path",
-    "deadline_phase": "deadline_day",
-    "hours_to_deadline": 8.14,
-    "iterations": 2200,
+    "deadline_phase": "final",
+    "hours_to_deadline": 0.14,
+    "iterations": 3000,
     "policy": "lighter normal-week sampling; higher precision inside 72h/24h/6h of official FPL deadline"
   },
   "starting_free_transfers": 1,
@@ -128,14 +128,14 @@
             "route": "Hill → Van Hecke",
             "out_id": 60,
             "in_id": 112,
-            "uplift": 1.85,
+            "uplift": 2.02,
             "addresses_short_term_risk": false
           },
           {
             "route": "Calvert-Lewin → João Pedro",
             "out_id": 346,
             "in_id": 165,
-            "uplift": 2.89,
+            "uplift": 3.13,
             "addresses_short_term_risk": false
           }
         ],
@@ -168,32 +168,32 @@
       {
         "gw": 22,
         "action": "TRANSFER",
-        "route": "Rogers → Reed",
+        "route": "Rogers → Shepherd",
         "transfer_count": 1,
         "transfers": [
           {
-            "route": "Rogers → Reed",
+            "route": "Rogers → Shepherd",
             "out_id": 40,
-            "in_id": 270,
+            "in_id": 189,
             "uplift": 0.0,
             "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
         "out_id": 40,
-        "in_id": 270,
+        "in_id": 189,
         "enabler": true,
         "bank_released": 3.9
       }
     ],
-    "expected_points": 274.38,
-    "p10_points": 234.99,
-    "p90_points": 316.14,
-    "expected_rank_after_path": 1.43,
-    "prob_gain_league_place": 0.657,
+    "expected_points": 272.86,
+    "p10_points": 231.9,
+    "p90_points": 314.75,
+    "expected_rank_after_path": 1.46,
+    "prob_gain_league_place": 0.636,
     "prob_finish_ahead_each_rival": [
-      0.703,
-      0.869,
+      0.678,
+      0.859,
       1.0,
       1.0,
       1.0,
@@ -201,17 +201,17 @@
       1.0,
       1.0
     ],
-    "next_gw_expected_points": 67.84,
-    "next_two_gw_expected_points": 133.77,
+    "next_gw_expected_points": 67.6,
+    "next_two_gw_expected_points": 133.41,
     "ending_bank": 4.6,
     "ending_free_transfers": 1,
     "first_transfer_incoming_starts": null,
     "first_deadline_transfer_count": 0,
-    "utility_score": 272.865,
+    "utility_score": 270.984,
     "contains_enabler": true,
     "unlock_sequence": {
       "enabler_gw": 22,
-      "enabler_route": "Rogers → Reed",
+      "enabler_route": "Rogers → Shepherd",
       "bank_released": 3.9,
       "follow_up_gw": null,
       "follow_up_route": null,
@@ -235,544 +235,14 @@
               "route": "Hill → Van Hecke",
               "out_id": 60,
               "in_id": 112,
-              "uplift": 1.85,
+              "uplift": 2.02,
               "addresses_short_term_risk": false
             },
             {
               "route": "Calvert-Lewin → João Pedro",
               "out_id": 346,
               "in_id": 165,
-              "uplift": 2.89,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 60,
-          "in_id": 112,
-          "enabler": false,
-          "bank_released": 0.8
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Verbruggen → Rulli",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Verbruggen → Rulli",
-              "out_id": 109,
-              "in_id": 587,
-              "uplift": 0.94,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 109,
-          "in_id": 587,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "Rogers → Reed",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Rogers → Reed",
-              "out_id": 40,
-              "in_id": 270,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 40,
-          "in_id": 270,
-          "enabler": true,
-          "bank_released": 3.9
-        }
-      ],
-      "expected_points": 274.38,
-      "p10_points": 234.99,
-      "p90_points": 316.14,
-      "expected_rank_after_path": 1.43,
-      "prob_gain_league_place": 0.657,
-      "prob_finish_ahead_each_rival": [
-        0.703,
-        0.869,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 67.84,
-      "next_two_gw_expected_points": 133.77,
-      "ending_bank": 4.6,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": null,
-      "first_deadline_transfer_count": 0,
-      "utility_score": 272.865,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 22,
-        "enabler_route": "Rogers → Reed",
-        "bank_released": 3.9,
-        "follow_up_gw": null,
-        "follow_up_route": null,
-        "completed_unlock": false
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Hill → Van Hecke",
-              "out_id": 60,
-              "in_id": 112,
-              "uplift": 1.85,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Calvert-Lewin → João Pedro",
-              "out_id": 346,
-              "in_id": 165,
-              "uplift": 2.89,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 60,
-          "in_id": 112,
-          "enabler": false,
-          "bank_released": 0.8
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Verbruggen → Rulli",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Verbruggen → Rulli",
-              "out_id": 109,
-              "in_id": 587,
-              "uplift": 0.94,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 109,
-          "in_id": 587,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "Rogers → Dowell",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Rogers → Dowell",
-              "out_id": 40,
-              "in_id": 288,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 40,
-          "in_id": 288,
-          "enabler": true,
-          "bank_released": 3.9
-        }
-      ],
-      "expected_points": 274.38,
-      "p10_points": 234.99,
-      "p90_points": 316.14,
-      "expected_rank_after_path": 1.43,
-      "prob_gain_league_place": 0.657,
-      "prob_finish_ahead_each_rival": [
-        0.703,
-        0.869,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 67.84,
-      "next_two_gw_expected_points": 133.77,
-      "ending_bank": 4.6,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": null,
-      "first_deadline_transfer_count": 0,
-      "utility_score": 272.865,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 22,
-        "enabler_route": "Rogers → Dowell",
-        "bank_released": 3.9,
-        "follow_up_gw": null,
-        "follow_up_route": null,
-        "completed_unlock": false
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Hill → Van Hecke",
-              "out_id": 60,
-              "in_id": 112,
-              "uplift": 1.85,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Calvert-Lewin → João Pedro",
-              "out_id": 346,
-              "in_id": 165,
-              "uplift": 2.89,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 60,
-          "in_id": 112,
-          "enabler": false,
-          "bank_released": 0.8
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Verbruggen → Rulli",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Verbruggen → Rulli",
-              "out_id": 109,
-              "in_id": 587,
-              "uplift": 0.94,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 109,
-          "in_id": 587,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "Rogers → Hughes",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Rogers → Hughes",
-              "out_id": 40,
-              "in_id": 212,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 40,
-          "in_id": 212,
-          "enabler": true,
-          "bank_released": 4.0
-        }
-      ],
-      "expected_points": 274.38,
-      "p10_points": 234.99,
-      "p90_points": 316.14,
-      "expected_rank_after_path": 1.43,
-      "prob_gain_league_place": 0.657,
-      "prob_finish_ahead_each_rival": [
-        0.703,
-        0.869,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 67.84,
-      "next_two_gw_expected_points": 133.77,
-      "ending_bank": 4.7,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": null,
-      "first_deadline_transfer_count": 0,
-      "utility_score": 272.864,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 22,
-        "enabler_route": "Rogers → Hughes",
-        "bank_released": 4.0,
-        "follow_up_gw": null,
-        "follow_up_route": null,
-        "completed_unlock": false
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Hill → Van Hecke",
-              "out_id": 60,
-              "in_id": 112,
-              "uplift": 1.85,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Calvert-Lewin → João Pedro",
-              "out_id": 346,
-              "in_id": 165,
-              "uplift": 2.89,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 60,
-          "in_id": 112,
-          "enabler": false,
-          "bank_released": 0.8
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Verbruggen → Rulli",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Verbruggen → Rulli",
-              "out_id": 109,
-              "in_id": 587,
-              "uplift": 0.94,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 109,
-          "in_id": 587,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "Rogers → George Hemmings",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Rogers → George Hemmings",
-              "out_id": 40,
-              "in_id": 51,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 40,
-          "in_id": 51,
-          "enabler": true,
-          "bank_released": 3.9
-        }
-      ],
-      "expected_points": 274.38,
-      "p10_points": 234.99,
-      "p90_points": 316.14,
-      "expected_rank_after_path": 1.43,
-      "prob_gain_league_place": 0.657,
-      "prob_finish_ahead_each_rival": [
-        0.703,
-        0.869,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 67.84,
-      "next_two_gw_expected_points": 133.77,
-      "ending_bank": 4.6,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": null,
-      "first_deadline_transfer_count": 0,
-      "utility_score": 272.864,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 22,
-        "enabler_route": "Rogers → George Hemmings",
-        "bank_released": 3.9,
-        "follow_up_gw": null,
-        "follow_up_route": null,
-        "completed_unlock": false
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Hill → Van Hecke",
-              "out_id": 60,
-              "in_id": 112,
-              "uplift": 1.85,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Calvert-Lewin → João Pedro",
-              "out_id": 346,
-              "in_id": 165,
-              "uplift": 2.89,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 60,
-          "in_id": 112,
-          "enabler": false,
-          "bank_released": 0.8
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Verbruggen → Rulli",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Verbruggen → Rulli",
-              "out_id": 109,
-              "in_id": 587,
-              "uplift": 0.94,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 109,
-          "in_id": 587,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "Rogers → McAteer",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Rogers → McAteer",
-              "out_id": 40,
-              "in_id": 323,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 40,
-          "in_id": 323,
-          "enabler": true,
-          "bank_released": 3.9
-        }
-      ],
-      "expected_points": 274.38,
-      "p10_points": 234.99,
-      "p90_points": 316.14,
-      "expected_rank_after_path": 1.43,
-      "prob_gain_league_place": 0.657,
-      "prob_finish_ahead_each_rival": [
-        0.703,
-        0.869,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 67.84,
-      "next_two_gw_expected_points": 133.77,
-      "ending_bank": 4.6,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": null,
-      "first_deadline_transfer_count": 0,
-      "utility_score": 272.864,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 22,
-        "enabler_route": "Rogers → McAteer",
-        "bank_released": 3.9,
-        "follow_up_gw": null,
-        "follow_up_route": null,
-        "completed_unlock": false
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Hill → Van Hecke",
-              "out_id": 60,
-              "in_id": 112,
-              "uplift": 1.85,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Calvert-Lewin → João Pedro",
-              "out_id": 346,
-              "in_id": 165,
-              "uplift": 2.89,
+              "uplift": 3.13,
               "addresses_short_term_risk": false
             }
           ],
@@ -823,14 +293,14 @@
           "bank_released": 3.9
         }
       ],
-      "expected_points": 274.38,
-      "p10_points": 234.99,
-      "p90_points": 316.14,
-      "expected_rank_after_path": 1.43,
-      "prob_gain_league_place": 0.657,
+      "expected_points": 272.86,
+      "p10_points": 231.9,
+      "p90_points": 314.75,
+      "expected_rank_after_path": 1.46,
+      "prob_gain_league_place": 0.636,
       "prob_finish_ahead_each_rival": [
-        0.703,
-        0.869,
+        0.678,
+        0.859,
         1.0,
         1.0,
         1.0,
@@ -838,13 +308,13 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 67.84,
-      "next_two_gw_expected_points": 133.77,
+      "next_gw_expected_points": 67.6,
+      "next_two_gw_expected_points": 133.41,
       "ending_bank": 4.6,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 272.864,
+      "utility_score": 270.984,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 22,
@@ -859,35 +329,26 @@
       "actions": [
         {
           "gw": 19,
-          "action": "TRANSFER",
-          "route": "N.Jackson → João Pedro",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "N.Jackson → João Pedro",
-              "out_id": 166,
-              "in_id": 165,
-              "uplift": 2.1,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 166,
-          "in_id": 165,
-          "enabler": false,
-          "bank_released": 0.0
+          "action": "ROLL"
         },
         {
           "gw": 20,
           "action": "TRANSFER",
-          "route": "Hill → Van Hecke",
-          "transfer_count": 1,
+          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
+          "transfer_count": 2,
           "transfers": [
             {
               "route": "Hill → Van Hecke",
               "out_id": 60,
               "in_id": 112,
-              "uplift": 1.85,
+              "uplift": 2.02,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 3.13,
               "addresses_short_term_risk": false
             }
           ],
@@ -900,20 +361,20 @@
         {
           "gw": 21,
           "action": "TRANSFER",
-          "route": "Calvert-Lewin → N.Jackson",
+          "route": "Verbruggen → Rulli",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Calvert-Lewin → N.Jackson",
-              "out_id": 346,
-              "in_id": 166,
-              "uplift": 1.35,
+              "route": "Verbruggen → Rulli",
+              "out_id": 109,
+              "in_id": 587,
+              "uplift": 0.94,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 346,
-          "in_id": 166,
+          "out_id": 109,
+          "in_id": 587,
           "enabler": false,
           "bank_released": 0.0
         },
@@ -938,14 +399,14 @@
           "bank_released": 4.0
         }
       ],
-      "expected_points": 272.26,
-      "p10_points": 232.1,
-      "p90_points": 314.46,
-      "expected_rank_after_path": 1.47,
-      "prob_gain_league_place": 0.628,
+      "expected_points": 272.86,
+      "p10_points": 231.9,
+      "p90_points": 314.75,
+      "expected_rank_after_path": 1.46,
+      "prob_gain_league_place": 0.636,
       "prob_finish_ahead_each_rival": [
-        0.666,
-        0.863,
+        0.678,
+        0.859,
         1.0,
         1.0,
         1.0,
@@ -953,13 +414,13 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 68.64,
-      "next_two_gw_expected_points": 134.32,
+      "next_gw_expected_points": 67.6,
+      "next_two_gw_expected_points": 133.41,
       "ending_bank": 4.7,
       "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 270.433,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 270.983,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 22,
@@ -974,35 +435,26 @@
       "actions": [
         {
           "gw": 19,
-          "action": "TRANSFER",
-          "route": "N.Jackson → João Pedro",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "N.Jackson → João Pedro",
-              "out_id": 166,
-              "in_id": 165,
-              "uplift": 2.1,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 166,
-          "in_id": 165,
-          "enabler": false,
-          "bank_released": 0.0
+          "action": "ROLL"
         },
         {
           "gw": 20,
           "action": "TRANSFER",
-          "route": "Hill → Van Hecke",
-          "transfer_count": 1,
+          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
+          "transfer_count": 2,
           "transfers": [
             {
               "route": "Hill → Van Hecke",
               "out_id": 60,
               "in_id": 112,
-              "uplift": 1.85,
+              "uplift": 2.02,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 3.13,
               "addresses_short_term_risk": false
             }
           ],
@@ -1015,20 +467,20 @@
         {
           "gw": 21,
           "action": "TRANSFER",
-          "route": "Calvert-Lewin → N.Jackson",
+          "route": "Verbruggen → Rulli",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Calvert-Lewin → N.Jackson",
-              "out_id": 346,
-              "in_id": 166,
-              "uplift": 1.35,
+              "route": "Verbruggen → Rulli",
+              "out_id": 109,
+              "in_id": 587,
+              "uplift": 0.94,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 346,
-          "in_id": 166,
+          "out_id": 109,
+          "in_id": 587,
           "enabler": false,
           "bank_released": 0.0
         },
@@ -1053,14 +505,14 @@
           "bank_released": 3.9
         }
       ],
-      "expected_points": 272.26,
-      "p10_points": 232.1,
-      "p90_points": 314.46,
-      "expected_rank_after_path": 1.47,
-      "prob_gain_league_place": 0.628,
+      "expected_points": 272.86,
+      "p10_points": 231.85,
+      "p90_points": 314.75,
+      "expected_rank_after_path": 1.46,
+      "prob_gain_league_place": 0.636,
       "prob_finish_ahead_each_rival": [
-        0.666,
-        0.863,
+        0.678,
+        0.859,
         1.0,
         1.0,
         1.0,
@@ -1068,13 +520,13 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 68.64,
-      "next_two_gw_expected_points": 134.32,
+      "next_gw_expected_points": 67.6,
+      "next_two_gw_expected_points": 133.41,
       "ending_bank": 4.6,
       "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 270.433,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 270.976,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 22,
@@ -1089,35 +541,26 @@
       "actions": [
         {
           "gw": 19,
-          "action": "TRANSFER",
-          "route": "N.Jackson → João Pedro",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "N.Jackson → João Pedro",
-              "out_id": 166,
-              "in_id": 165,
-              "uplift": 2.1,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 166,
-          "in_id": 165,
-          "enabler": false,
-          "bank_released": 0.0
+          "action": "ROLL"
         },
         {
           "gw": 20,
           "action": "TRANSFER",
-          "route": "Hill → Van Hecke",
-          "transfer_count": 1,
+          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
+          "transfer_count": 2,
           "transfers": [
             {
               "route": "Hill → Van Hecke",
               "out_id": 60,
               "in_id": 112,
-              "uplift": 1.85,
+              "uplift": 2.02,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 3.13,
               "addresses_short_term_risk": false
             }
           ],
@@ -1130,20 +573,20 @@
         {
           "gw": 21,
           "action": "TRANSFER",
-          "route": "Calvert-Lewin → N.Jackson",
+          "route": "Verbruggen → Rulli",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Calvert-Lewin → N.Jackson",
-              "out_id": 346,
-              "in_id": 166,
-              "uplift": 1.35,
+              "route": "Verbruggen → Rulli",
+              "out_id": 109,
+              "in_id": 587,
+              "uplift": 0.94,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 346,
-          "in_id": 166,
+          "out_id": 109,
+          "in_id": 587,
           "enabler": false,
           "bank_released": 0.0
         },
@@ -1168,14 +611,14 @@
           "bank_released": 3.9
         }
       ],
-      "expected_points": 272.26,
-      "p10_points": 232.1,
-      "p90_points": 314.46,
-      "expected_rank_after_path": 1.47,
-      "prob_gain_league_place": 0.628,
+      "expected_points": 272.86,
+      "p10_points": 231.85,
+      "p90_points": 314.75,
+      "expected_rank_after_path": 1.46,
+      "prob_gain_league_place": 0.636,
       "prob_finish_ahead_each_rival": [
-        0.666,
-        0.863,
+        0.678,
+        0.859,
         1.0,
         1.0,
         1.0,
@@ -1183,13 +626,543 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 68.64,
-      "next_two_gw_expected_points": 134.32,
+      "next_gw_expected_points": 67.6,
+      "next_two_gw_expected_points": 133.41,
       "ending_bank": 4.6,
       "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 270.433,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 270.976,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 22,
+        "enabler_route": "Rogers → McAteer",
+        "bank_released": 3.9,
+        "follow_up_gw": null,
+        "follow_up_route": null,
+        "completed_unlock": false
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Hill → Van Hecke",
+              "out_id": 60,
+              "in_id": 112,
+              "uplift": 2.02,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 3.13,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 112,
+          "enabler": false,
+          "bank_released": 0.8
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Verbruggen → Rulli",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Verbruggen → Rulli",
+              "out_id": 109,
+              "in_id": 587,
+              "uplift": 0.94,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 109,
+          "in_id": 587,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Rogers → Reed",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Rogers → Reed",
+              "out_id": 40,
+              "in_id": 270,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 40,
+          "in_id": 270,
+          "enabler": true,
+          "bank_released": 3.9
+        }
+      ],
+      "expected_points": 272.86,
+      "p10_points": 231.85,
+      "p90_points": 314.75,
+      "expected_rank_after_path": 1.46,
+      "prob_gain_league_place": 0.636,
+      "prob_finish_ahead_each_rival": [
+        0.678,
+        0.859,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 67.6,
+      "next_two_gw_expected_points": 133.41,
+      "ending_bank": 4.6,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 270.976,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 22,
+        "enabler_route": "Rogers → Reed",
+        "bank_released": 3.9,
+        "follow_up_gw": null,
+        "follow_up_route": null,
+        "completed_unlock": false
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Hill → Van Hecke",
+              "out_id": 60,
+              "in_id": 112,
+              "uplift": 2.02,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 3.13,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 112,
+          "enabler": false,
+          "bank_released": 0.8
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Gabriel → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Silva",
+              "out_id": 4,
+              "in_id": 566,
+              "uplift": 0.68,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 566,
+          "enabler": false,
+          "bank_released": 2.9
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Rogers → Hughes",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Rogers → Hughes",
+              "out_id": 40,
+              "in_id": 212,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 40,
+          "in_id": 212,
+          "enabler": true,
+          "bank_released": 4.0
+        }
+      ],
+      "expected_points": 270.96,
+      "p10_points": 230.87,
+      "p90_points": 312.38,
+      "expected_rank_after_path": 1.5,
+      "prob_gain_league_place": 0.606,
+      "prob_finish_ahead_each_rival": [
+        0.654,
+        0.848,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 67.6,
+      "next_two_gw_expected_points": 133.41,
+      "ending_bank": 7.6,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 269.014,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 22,
+        "enabler_route": "Rogers → Hughes",
+        "bank_released": 4.0,
+        "follow_up_gw": null,
+        "follow_up_route": null,
+        "completed_unlock": false
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Hill → Van Hecke",
+              "out_id": 60,
+              "in_id": 112,
+              "uplift": 2.02,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 3.13,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 112,
+          "enabler": false,
+          "bank_released": 0.8
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Gabriel → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Silva",
+              "out_id": 4,
+              "in_id": 566,
+              "uplift": 0.68,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 566,
+          "enabler": false,
+          "bank_released": 2.9
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Rogers → Reed",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Rogers → Reed",
+              "out_id": 40,
+              "in_id": 270,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 40,
+          "in_id": 270,
+          "enabler": true,
+          "bank_released": 3.9
+        }
+      ],
+      "expected_points": 270.96,
+      "p10_points": 230.87,
+      "p90_points": 312.38,
+      "expected_rank_after_path": 1.5,
+      "prob_gain_league_place": 0.606,
+      "prob_finish_ahead_each_rival": [
+        0.654,
+        0.848,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 67.6,
+      "next_two_gw_expected_points": 133.41,
+      "ending_bank": 7.5,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 269.013,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 22,
+        "enabler_route": "Rogers → Reed",
+        "bank_released": 3.9,
+        "follow_up_gw": null,
+        "follow_up_route": null,
+        "completed_unlock": false
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Hill → Van Hecke",
+              "out_id": 60,
+              "in_id": 112,
+              "uplift": 2.02,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 3.13,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 112,
+          "enabler": false,
+          "bank_released": 0.8
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Gabriel → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Silva",
+              "out_id": 4,
+              "in_id": 566,
+              "uplift": 0.68,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 566,
+          "enabler": false,
+          "bank_released": 2.9
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Rogers → George Hemmings",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Rogers → George Hemmings",
+              "out_id": 40,
+              "in_id": 51,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 40,
+          "in_id": 51,
+          "enabler": true,
+          "bank_released": 3.9
+        }
+      ],
+      "expected_points": 270.96,
+      "p10_points": 230.87,
+      "p90_points": 312.38,
+      "expected_rank_after_path": 1.5,
+      "prob_gain_league_place": 0.606,
+      "prob_finish_ahead_each_rival": [
+        0.654,
+        0.848,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 67.6,
+      "next_two_gw_expected_points": 133.41,
+      "ending_bank": 7.5,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 269.012,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 22,
+        "enabler_route": "Rogers → George Hemmings",
+        "bank_released": 3.9,
+        "follow_up_gw": null,
+        "follow_up_route": null,
+        "completed_unlock": false
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Hill → Van Hecke",
+              "out_id": 60,
+              "in_id": 112,
+              "uplift": 2.02,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 3.13,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 112,
+          "enabler": false,
+          "bank_released": 0.8
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Gabriel → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Silva",
+              "out_id": 4,
+              "in_id": 566,
+              "uplift": 0.68,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 566,
+          "enabler": false,
+          "bank_released": 2.9
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Rogers → McAteer",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Rogers → McAteer",
+              "out_id": 40,
+              "in_id": 323,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 40,
+          "in_id": 323,
+          "enabler": true,
+          "bank_released": 3.9
+        }
+      ],
+      "expected_points": 270.96,
+      "p10_points": 230.87,
+      "p90_points": 312.38,
+      "expected_rank_after_path": 1.5,
+      "prob_gain_league_place": 0.606,
+      "prob_finish_ahead_each_rival": [
+        0.654,
+        0.848,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 67.6,
+      "next_two_gw_expected_points": 133.41,
+      "ending_bank": 7.5,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": null,
+      "first_deadline_transfer_count": 0,
+      "utility_score": 269.012,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 22,
@@ -1232,7 +1205,7 @@
               "route": "Hill → Van Hecke",
               "out_id": 60,
               "in_id": 112,
-              "uplift": 1.85,
+              "uplift": 2.02,
               "addresses_short_term_risk": false
             }
           ],
@@ -1252,7 +1225,7 @@
               "route": "Calvert-Lewin → N.Jackson",
               "out_id": 346,
               "in_id": 166,
-              "uplift": 1.35,
+              "uplift": 1.59,
               "addresses_short_term_risk": false
             }
           ],
@@ -1265,32 +1238,32 @@
         {
           "gw": 22,
           "action": "TRANSFER",
-          "route": "Rogers → Reed",
+          "route": "Rogers → Hughes",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Rogers → Reed",
+              "route": "Rogers → Hughes",
               "out_id": 40,
-              "in_id": 270,
+              "in_id": 212,
               "uplift": 0.0,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 40,
-          "in_id": 270,
+          "in_id": 212,
           "enabler": true,
-          "bank_released": 3.9
+          "bank_released": 4.0
         }
       ],
-      "expected_points": 272.26,
-      "p10_points": 232.1,
-      "p90_points": 314.46,
-      "expected_rank_after_path": 1.47,
-      "prob_gain_league_place": 0.628,
+      "expected_points": 270.47,
+      "p10_points": 231.09,
+      "p90_points": 311.98,
+      "expected_rank_after_path": 1.5,
+      "prob_gain_league_place": 0.599,
       "prob_finish_ahead_each_rival": [
-        0.666,
-        0.863,
+        0.648,
+        0.856,
         1.0,
         1.0,
         1.0,
@@ -1298,17 +1271,132 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 68.64,
-      "next_two_gw_expected_points": 134.32,
+      "next_gw_expected_points": 68.4,
+      "next_two_gw_expected_points": 133.96,
+      "ending_bank": 4.7,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 268.615,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 22,
+        "enabler_route": "Rogers → Hughes",
+        "bank_released": 4.0,
+        "follow_up_gw": null,
+        "follow_up_route": null,
+        "completed_unlock": false
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "N.Jackson → João Pedro",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "N.Jackson → João Pedro",
+              "out_id": 166,
+              "in_id": 165,
+              "uplift": 2.1,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 166,
+          "in_id": 165,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Van Hecke",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hill → Van Hecke",
+              "out_id": 60,
+              "in_id": 112,
+              "uplift": 2.02,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 112,
+          "enabler": false,
+          "bank_released": 0.8
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Calvert-Lewin → N.Jackson",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Calvert-Lewin → N.Jackson",
+              "out_id": 346,
+              "in_id": 166,
+              "uplift": 1.59,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 346,
+          "in_id": 166,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Rogers → George Hemmings",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Rogers → George Hemmings",
+              "out_id": 40,
+              "in_id": 51,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 40,
+          "in_id": 51,
+          "enabler": true,
+          "bank_released": 3.9
+        }
+      ],
+      "expected_points": 270.47,
+      "p10_points": 231.09,
+      "p90_points": 311.98,
+      "expected_rank_after_path": 1.5,
+      "prob_gain_league_place": 0.599,
+      "prob_finish_ahead_each_rival": [
+        0.648,
+        0.856,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 68.4,
+      "next_two_gw_expected_points": 133.96,
       "ending_bank": 4.6,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": true,
       "first_deadline_transfer_count": 1,
-      "utility_score": 270.433,
+      "utility_score": 268.615,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 22,
-        "enabler_route": "Rogers → Reed",
+        "enabler_route": "Rogers → George Hemmings",
         "bank_released": 3.9,
         "follow_up_gw": null,
         "follow_up_route": null,
@@ -1347,7 +1435,7 @@
               "route": "Hill → Van Hecke",
               "out_id": 60,
               "in_id": 112,
-              "uplift": 1.85,
+              "uplift": 2.02,
               "addresses_short_term_risk": false
             }
           ],
@@ -1367,7 +1455,7 @@
               "route": "Calvert-Lewin → N.Jackson",
               "out_id": 346,
               "in_id": 166,
-              "uplift": 1.35,
+              "uplift": 1.59,
               "addresses_short_term_risk": false
             }
           ],
@@ -1380,32 +1468,32 @@
         {
           "gw": 22,
           "action": "TRANSFER",
-          "route": "Rogers → Dowell",
+          "route": "Rogers → McAteer",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Rogers → Dowell",
+              "route": "Rogers → McAteer",
               "out_id": 40,
-              "in_id": 288,
+              "in_id": 323,
               "uplift": 0.0,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 40,
-          "in_id": 288,
+          "in_id": 323,
           "enabler": true,
           "bank_released": 3.9
         }
       ],
-      "expected_points": 272.26,
-      "p10_points": 232.1,
-      "p90_points": 314.46,
-      "expected_rank_after_path": 1.47,
-      "prob_gain_league_place": 0.628,
+      "expected_points": 270.47,
+      "p10_points": 231.09,
+      "p90_points": 311.98,
+      "expected_rank_after_path": 1.5,
+      "prob_gain_league_place": 0.599,
       "prob_finish_ahead_each_rival": [
-        0.666,
-        0.863,
+        0.648,
+        0.856,
         1.0,
         1.0,
         1.0,
@@ -1413,132 +1501,17 @@
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 68.64,
-      "next_two_gw_expected_points": 134.32,
+      "next_gw_expected_points": 68.4,
+      "next_two_gw_expected_points": 133.96,
       "ending_bank": 4.6,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": true,
       "first_deadline_transfer_count": 1,
-      "utility_score": 270.433,
+      "utility_score": 268.615,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 22,
-        "enabler_route": "Rogers → Dowell",
-        "bank_released": 3.9,
-        "follow_up_gw": null,
-        "follow_up_route": null,
-        "completed_unlock": false
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "N.Jackson → João Pedro",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "N.Jackson → João Pedro",
-              "out_id": 166,
-              "in_id": 165,
-              "uplift": 2.1,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 166,
-          "in_id": 165,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Hill → Van Hecke",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Hill → Van Hecke",
-              "out_id": 60,
-              "in_id": 112,
-              "uplift": 1.85,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 60,
-          "in_id": 112,
-          "enabler": false,
-          "bank_released": 0.8
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Calvert-Lewin → N.Jackson",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Calvert-Lewin → N.Jackson",
-              "out_id": 346,
-              "in_id": 166,
-              "uplift": 1.35,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 346,
-          "in_id": 166,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "Rogers → Shepherd",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Rogers → Shepherd",
-              "out_id": 40,
-              "in_id": 189,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 40,
-          "in_id": 189,
-          "enabler": true,
-          "bank_released": 3.9
-        }
-      ],
-      "expected_points": 272.26,
-      "p10_points": 232.1,
-      "p90_points": 314.46,
-      "expected_rank_after_path": 1.47,
-      "prob_gain_league_place": 0.628,
-      "prob_finish_ahead_each_rival": [
-        0.666,
-        0.863,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 68.64,
-      "next_two_gw_expected_points": 134.32,
-      "ending_bank": 4.6,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 270.432,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 22,
-        "enabler_route": "Rogers → Shepherd",
+        "enabler_route": "Rogers → McAteer",
         "bank_released": 3.9,
         "follow_up_gw": null,
         "follow_up_route": null,
