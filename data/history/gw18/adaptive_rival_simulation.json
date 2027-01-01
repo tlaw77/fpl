@@ -1,0 +1,1140 @@
+{
+  "status": "SUCCESS",
+  "generated_at_utc": "2027-01-01T18:22:38.387270+00:00",
+  "engine_version": 3,
+  "iterations": 2800,
+  "iteration_policy": {
+    "layer": "adaptive",
+    "deadline_phase": "final",
+    "hours_to_deadline": 0.14,
+    "iterations": 2800,
+    "policy": "lighter normal-week sampling; higher precision inside 72h/24h/6h of official FPL deadline"
+  },
+  "horizon_gws": [
+    19,
+    20,
+    21,
+    22
+  ],
+  "projection_model": "season-maturity calibrated + shared captaincy model",
+  "season_maturity_weight": 0.75,
+  "rival_policy": "probabilistic bounded transfer behaviour learned from observed FPL transfer history; no hidden bank; no assumed hits",
+  "policy_variants_per_rival": 14,
+  "rival_behaviour": [
+    {
+      "entry_id": 7711703,
+      "team_name": "Shamrock Sheilas",
+      "rank": 1,
+      "observed_transfer_events": 2,
+      "observed_transfers": 9,
+      "action_probability": 0.32,
+      "hit_probability": 0.2
+    },
+    {
+      "entry_id": 6324266,
+      "team_name": "Ballon Dorgu",
+      "rank": 3,
+      "observed_transfer_events": 9,
+      "observed_transfers": 18,
+      "action_probability": 0.549,
+      "hit_probability": 0.2
+    },
+    {
+      "entry_id": 9967314,
+      "team_name": "the Four Horseman",
+      "rank": 4,
+      "observed_transfer_events": 11,
+      "observed_transfers": 14,
+      "action_probability": 0.589,
+      "hit_probability": 0.157
+    },
+    {
+      "entry_id": 5202441,
+      "team_name": "Rayan Kirk-i",
+      "rank": 5,
+      "observed_transfer_events": 6,
+      "observed_transfers": 13,
+      "action_probability": 0.383,
+      "hit_probability": 0.2
+    },
+    {
+      "entry_id": 5129943,
+      "team_name": "YesWeCanice FC",
+      "rank": 6,
+      "observed_transfer_events": 10,
+      "observed_transfers": 17,
+      "action_probability": 0.598,
+      "hit_probability": 0.2
+    },
+    {
+      "entry_id": 8179701,
+      "team_name": "Wirtz to best",
+      "rank": 7,
+      "observed_transfer_events": 0,
+      "observed_transfers": 0,
+      "action_probability": 0.32,
+      "hit_probability": 0.02
+    },
+    {
+      "entry_id": 5227829,
+      "team_name": "De-Mainoo Event",
+      "rank": 8,
+      "observed_transfer_events": 8,
+      "observed_transfers": 16,
+      "action_probability": 0.455,
+      "hit_probability": 0.2
+    },
+    {
+      "entry_id": 2166366,
+      "team_name": "Johnians 2026Taepotz",
+      "rank": 9,
+      "observed_transfer_events": 9,
+      "observed_transfers": 24,
+      "action_probability": 0.523,
+      "hit_probability": 0.2
+    }
+  ],
+  "recommendation": {
+    "actions": [
+      {
+        "gw": 19,
+        "action": "ROLL"
+      },
+      {
+        "gw": 20,
+        "action": "TRANSFER",
+        "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
+        "transfer_count": 2,
+        "transfers": [
+          {
+            "route": "Hill → Van Hecke",
+            "out_id": 60,
+            "in_id": 112,
+            "uplift": 2.02,
+            "addresses_short_term_risk": false
+          },
+          {
+            "route": "Calvert-Lewin → João Pedro",
+            "out_id": 346,
+            "in_id": 165,
+            "uplift": 3.13,
+            "addresses_short_term_risk": false
+          }
+        ],
+        "hit": 0,
+        "out_id": 60,
+        "in_id": 112
+      },
+      {
+        "gw": 21,
+        "action": "TRANSFER",
+        "route": "Verbruggen → Rulli",
+        "transfer_count": 1,
+        "transfers": [
+          {
+            "route": "Verbruggen → Rulli",
+            "out_id": 109,
+            "in_id": 587,
+            "uplift": 0.94,
+            "addresses_short_term_risk": false
+          }
+        ],
+        "hit": 0,
+        "out_id": 109,
+        "in_id": 587
+      },
+      {
+        "gw": 22,
+        "action": "TRANSFER",
+        "route": "Gabriel → Mukiele",
+        "transfer_count": 1,
+        "transfers": [
+          {
+            "route": "Gabriel → Mukiele",
+            "out_id": 4,
+            "in_id": 533,
+            "uplift": 0.26,
+            "addresses_short_term_risk": false
+          }
+        ],
+        "hit": 0,
+        "out_id": 4,
+        "in_id": 533
+      }
+    ],
+    "expected_points": 274.2,
+    "p10_points": 233.91,
+    "p90_points": 316.56,
+    "expected_rank_after_path": 1.53,
+    "prob_gain_league_place": 0.581,
+    "prob_finish_ahead_each_rival": [
+      0.638,
+      0.832,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "static_rival_expected_rank": 1.46,
+    "probabilistic_rival_rank_penalty": 0.07,
+    "utility_score": 271.719
+  },
+  "paths": [
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Hill → Van Hecke",
+              "out_id": 60,
+              "in_id": 112,
+              "uplift": 2.02,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 3.13,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 112
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Verbruggen → Rulli",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Verbruggen → Rulli",
+              "out_id": 109,
+              "in_id": 587,
+              "uplift": 0.94,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 109,
+          "in_id": 587
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Gabriel → Mukiele",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Mukiele",
+              "out_id": 4,
+              "in_id": 533,
+              "uplift": 0.26,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 533
+        }
+      ],
+      "expected_points": 274.2,
+      "p10_points": 233.91,
+      "p90_points": 316.56,
+      "expected_rank_after_path": 1.53,
+      "prob_gain_league_place": 0.581,
+      "prob_finish_ahead_each_rival": [
+        0.638,
+        0.832,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "static_rival_expected_rank": 1.46,
+      "probabilistic_rival_rank_penalty": 0.07,
+      "utility_score": 271.719
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Hill → Van Hecke",
+              "out_id": 60,
+              "in_id": 112,
+              "uplift": 2.02,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 3.13,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 112
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Tzolakis → Rulli",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Tzolakis → Rulli",
+              "out_id": 572,
+              "in_id": 587,
+              "uplift": 0.54,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 572,
+          "in_id": 587
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Rulli → Tzolakis",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Rulli → Tzolakis",
+              "out_id": 587,
+              "in_id": 572,
+              "uplift": 0.41,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 587,
+          "in_id": 572
+        }
+      ],
+      "expected_points": 273.96,
+      "p10_points": 234.39,
+      "p90_points": 316.02,
+      "expected_rank_after_path": 1.53,
+      "prob_gain_league_place": 0.579,
+      "prob_finish_ahead_each_rival": [
+        0.629,
+        0.836,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "static_rival_expected_rank": 1.46,
+      "probabilistic_rival_rank_penalty": 0.07,
+      "utility_score": 271.534
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Hill → Van Hecke",
+              "out_id": 60,
+              "in_id": 112,
+              "uplift": 2.02,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 3.13,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 112
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Tzolakis → Rulli",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Tzolakis → Rulli",
+              "out_id": 572,
+              "in_id": 587,
+              "uplift": 0.54,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 572,
+          "in_id": 587
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Verbruggen → Tzolakis",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Verbruggen → Tzolakis",
+              "out_id": 109,
+              "in_id": 572,
+              "uplift": 0.41,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 109,
+          "in_id": 572
+        }
+      ],
+      "expected_points": 273.95,
+      "p10_points": 234.39,
+      "p90_points": 316.19,
+      "expected_rank_after_path": 1.54,
+      "prob_gain_league_place": 0.578,
+      "prob_finish_ahead_each_rival": [
+        0.629,
+        0.835,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "static_rival_expected_rank": 1.46,
+      "probabilistic_rival_rank_penalty": 0.08,
+      "utility_score": 271.518
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Hill → Van Hecke",
+              "out_id": 60,
+              "in_id": 112,
+              "uplift": 2.02,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 3.13,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 112
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Verbruggen → Rulli",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Verbruggen → Rulli",
+              "out_id": 109,
+              "in_id": 587,
+              "uplift": 0.94,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 109,
+          "in_id": 587
+        },
+        {
+          "gw": 22,
+          "action": "ROLL"
+        }
+      ],
+      "expected_points": 273.89,
+      "p10_points": 234.28,
+      "p90_points": 316.46,
+      "expected_rank_after_path": 1.54,
+      "prob_gain_league_place": 0.578,
+      "prob_finish_ahead_each_rival": [
+        0.629,
+        0.831,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "static_rival_expected_rank": 1.47,
+      "probabilistic_rival_rank_penalty": 0.07,
+      "utility_score": 271.438
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Hill → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hill → Silva",
+              "out_id": 60,
+              "in_id": 566,
+              "uplift": 1.16,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 566
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Calvert-Lewin → João Pedro",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 3.46,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 346,
+          "in_id": 165
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Verbruggen → Rulli",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Verbruggen → Rulli",
+              "out_id": 109,
+              "in_id": 587,
+              "uplift": 0.94,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 109,
+          "in_id": 587
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Silva → Van Hecke",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Silva → Van Hecke",
+              "out_id": 566,
+              "in_id": 112,
+              "uplift": 0.52,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 566,
+          "in_id": 112
+        }
+      ],
+      "expected_points": 273.67,
+      "p10_points": 233.89,
+      "p90_points": 315.75,
+      "expected_rank_after_path": 1.54,
+      "prob_gain_league_place": 0.58,
+      "prob_finish_ahead_each_rival": [
+        0.633,
+        0.824,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "static_rival_expected_rank": 1.48,
+      "probabilistic_rival_rank_penalty": 0.06,
+      "utility_score": 271.182
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Hill → Van Hecke",
+              "out_id": 60,
+              "in_id": 112,
+              "uplift": 2.02,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 3.13,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 112
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Tzolakis → Rulli",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Tzolakis → Rulli",
+              "out_id": 572,
+              "in_id": 587,
+              "uplift": 0.54,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 572,
+          "in_id": 587
+        },
+        {
+          "gw": 22,
+          "action": "ROLL"
+        }
+      ],
+      "expected_points": 273.58,
+      "p10_points": 233.88,
+      "p90_points": 316.18,
+      "expected_rank_after_path": 1.53,
+      "prob_gain_league_place": 0.576,
+      "prob_finish_ahead_each_rival": [
+        0.632,
+        0.834,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "static_rival_expected_rank": 1.46,
+      "probabilistic_rival_rank_penalty": 0.07,
+      "utility_score": 271.145
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Hill → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hill → Silva",
+              "out_id": 60,
+              "in_id": 566,
+              "uplift": 1.16,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 566
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Calvert-Lewin → João Pedro",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 3.46,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 346,
+          "in_id": 165
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Verbruggen → Rulli",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Verbruggen → Rulli",
+              "out_id": 109,
+              "in_id": 587,
+              "uplift": 0.94,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 109,
+          "in_id": 587
+        },
+        {
+          "gw": 22,
+          "action": "ROLL"
+        }
+      ],
+      "expected_points": 273.14,
+      "p10_points": 232.67,
+      "p90_points": 315.11,
+      "expected_rank_after_path": 1.56,
+      "prob_gain_league_place": 0.573,
+      "prob_finish_ahead_each_rival": [
+        0.624,
+        0.816,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "static_rival_expected_rank": 1.51,
+      "probabilistic_rival_rank_penalty": 0.05,
+      "utility_score": 270.483
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Hill → Van Hecke",
+              "out_id": 60,
+              "in_id": 112,
+              "uplift": 2.02,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 3.13,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 112
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Gabriel → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Silva",
+              "out_id": 4,
+              "in_id": 566,
+              "uplift": 0.68,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 566
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Silva → Mukiele",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Silva → Mukiele",
+              "out_id": 566,
+              "in_id": 533,
+              "uplift": 0.34,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 566,
+          "in_id": 533
+        }
+      ],
+      "expected_points": 272.38,
+      "p10_points": 232.74,
+      "p90_points": 313.91,
+      "expected_rank_after_path": 1.57,
+      "prob_gain_league_place": 0.548,
+      "prob_finish_ahead_each_rival": [
+        0.609,
+        0.821,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "static_rival_expected_rank": 1.49,
+      "probabilistic_rival_rank_penalty": 0.08,
+      "utility_score": 269.774
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Hill → Van Hecke",
+              "out_id": 60,
+              "in_id": 112,
+              "uplift": 2.02,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 3.13,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 112
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Gabriel → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Silva",
+              "out_id": 4,
+              "in_id": 566,
+              "uplift": 0.68,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 566
+        },
+        {
+          "gw": 22,
+          "action": "ROLL"
+        }
+      ],
+      "expected_points": 271.96,
+      "p10_points": 232.35,
+      "p90_points": 313.46,
+      "expected_rank_after_path": 1.57,
+      "prob_gain_league_place": 0.547,
+      "prob_finish_ahead_each_rival": [
+        0.614,
+        0.813,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "static_rival_expected_rank": 1.5,
+      "probabilistic_rival_rank_penalty": 0.07,
+      "utility_score": 269.337
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Hill → Van Hecke",
+              "out_id": 60,
+              "in_id": 112,
+              "uplift": 2.02,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 3.13,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 112
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Janelt → Caicedo",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Janelt → Caicedo",
+              "out_id": 98,
+              "in_id": 159,
+              "uplift": 0.56,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 98,
+          "in_id": 159
+        },
+        {
+          "gw": 22,
+          "action": "ROLL"
+        }
+      ],
+      "expected_points": 271.86,
+      "p10_points": 232.55,
+      "p90_points": 313.17,
+      "expected_rank_after_path": 1.58,
+      "prob_gain_league_place": 0.542,
+      "prob_finish_ahead_each_rival": [
+        0.604,
+        0.813,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "static_rival_expected_rank": 1.5,
+      "probabilistic_rival_rank_penalty": 0.08,
+      "utility_score": 269.223
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "N.Jackson → João Pedro",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "N.Jackson → João Pedro",
+              "out_id": 166,
+              "in_id": 165,
+              "uplift": 2.1,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 166,
+          "in_id": 165
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Van Hecke",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hill → Van Hecke",
+              "out_id": 60,
+              "in_id": 112,
+              "uplift": 2.02,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 112
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Calvert-Lewin → N.Jackson",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Calvert-Lewin → N.Jackson",
+              "out_id": 346,
+              "in_id": 166,
+              "uplift": 1.59,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 346,
+          "in_id": 166
+        },
+        {
+          "gw": 22,
+          "action": "ROLL"
+        }
+      ],
+      "expected_points": 271.64,
+      "p10_points": 231.7,
+      "p90_points": 312.85,
+      "expected_rank_after_path": 1.58,
+      "prob_gain_league_place": 0.537,
+      "prob_finish_ahead_each_rival": [
+        0.598,
+        0.823,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "static_rival_expected_rank": 1.49,
+      "probabilistic_rival_rank_penalty": 0.09,
+      "utility_score": 268.957
+    },
+    {
+      "actions": [
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Hill → Van Hecke",
+              "out_id": 60,
+              "in_id": 112,
+              "uplift": 2.02,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 3.13,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 112
+        },
+        {
+          "gw": 21,
+          "action": "ROLL"
+        },
+        {
+          "gw": 22,
+          "action": "ROLL"
+        }
+      ],
+      "expected_points": 271.18,
+      "p10_points": 231.25,
+      "p90_points": 312.37,
+      "expected_rank_after_path": 1.6,
+      "prob_gain_league_place": 0.531,
+      "prob_finish_ahead_each_rival": [
+        0.594,
+        0.809,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "static_rival_expected_rank": 1.51,
+      "probabilistic_rival_rank_penalty": 0.09,
+      "utility_score": 268.402
+    }
+  ],
+  "method_note": "Challenger model. Rivals are not assumed to optimise perfectly every deadline. Each rival receives multiple plausible roll/transfer paths, with action probability shrunk toward a population prior using observed transfer history. Candidate moves remain rational but noisy. Sampling precision increases as the official FPL deadline approaches."
+}

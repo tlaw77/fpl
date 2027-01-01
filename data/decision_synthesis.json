@@ -2,18 +2,18 @@
   "budget_blocked": null,
   "budget_step": null,
   "status": "SUCCESS",
-  "generated_at_utc": "2027-01-01T18:23:15.071642+00:00",
+  "generated_at_utc": "2027-01-01T23:57:06.017823+00:00",
   "version": 4,
-  "current_gw": 18,
-  "next_gw": 19,
+  "current_gw": 19,
+  "next_gw": 20,
   "current_action": {
     "action": "HOLD",
-    "headline": "Review Free Hit before transfers",
+    "headline": "Hold / roll",
     "confidence": 74,
     "comparison_incomplete": false,
     "execution_ready": false,
-    "execution_reason": "Free Hit scenario GW19: 1/5 transfers carry into GW20. All moves that week are temporary. No extra transfer accrues. Confirm chip availability before activation.",
-    "reason": "Free Hit scenario GW19: 1/5 transfers carry into GW20. All moves that week are temporary. No extra transfer accrues. Confirm chip availability before activation.",
+    "execution_reason": "Review Wildcard for GW20 before making ordinary transfers. The full sequence projects +3.9 points versus banking through GW25. Verify prices, availability and the deadline in FPL before activating. Wait for updated team news: João Pedro",
+    "reason": "The leading transfer edge is 12.1 projected points over holding and does not yet clear the full evidence hurdle with sufficient agreement on that exact route. Holding moves the bank from 1/5 to 2/5; no free transfer expires. The incoming player has the easier immediate fixture run.",
     "completed_transfer": null,
     "free_transfers_remaining": 1,
     "free_transfer_cap": 5,
@@ -22,11 +22,11 @@
     "transfer_count": 0
   },
   "robustness": {
-    "season_maturity_weight": 0.75,
-    "single_step_leader": "Vuskovic → De Cuyper",
-    "single_step_edge_over_hold_6gw": 0.88,
-    "multi_gw_first_action": "ROLL",
-    "adaptive_rival_first_action": "ROLL",
+    "season_maturity_weight": 0.76,
+    "single_step_leader": "Reed → Caicedo",
+    "single_step_edge_over_hold_6gw": 12.08,
+    "multi_gw_first_action": "Van den Berg → Van Hecke",
+    "adaptive_rival_first_action": "Van den Berg → Van Hecke",
     "exact_route_consensus_models": 2,
     "measured_leader_support_models": 1,
     "same_incoming_target_consensus_models": 2,
@@ -35,14 +35,14 @@
     "required_edge": 2.0,
     "required_consensus_models": 2,
     "transfer_clears_gate": false,
-    "multi_transfer_clears_gate": false,
+    "multi_transfer_clears_gate": null,
     "multi_transfer_route": null,
     "multi_transfer_count": 0,
     "multi_transfer_edge_over_roll": 0.0,
     "multi_transfer_required_edge": 3.5,
-    "active_route": "Review Free Hit before transfers",
-    "active_route_type": "hold",
-    "active_edge_over_hold_6gw": 0.88,
+    "active_route": "Reed → Caicedo",
+    "active_route_type": "single_transfer_challenger",
+    "active_edge_over_hold_6gw": 12.08,
     "active_required_edge": 2.0,
     "active_validation_kind": "model_agreement",
     "active_validation_label": "Model agreement",
@@ -52,27 +52,27 @@
     "free_transfers_before_decision": 1,
     "free_transfer_cap": 5,
     "free_transfer_headroom": 4,
-    "hold_next_week_free_transfers": 1,
+    "hold_next_week_free_transfers": 2,
     "free_transfer_would_expire_on_hold": false,
-    "rollover_pressure": "none",
-    "rollover_edge_credit": 0,
+    "rollover_pressure": "bankable",
+    "rollover_edge_credit": 0.0,
     "fixture_timing": {
       "available": true,
-      "route": "Vuskovic → De Cuyper",
-      "next_fixture_swing": 0.0,
-      "weighted_three_fixture_swing": 0.0,
+      "route": "Reed → Caicedo",
+      "next_fixture_swing": 1.0,
+      "weighted_three_fixture_swing": 0.7,
       "outgoing_difficulties": [
-        2.0,
         3.0,
-        4.0
+        3.0,
+        3.0
       ],
       "incoming_difficulties": [
         2.0,
-        3.0,
+        2.0,
         4.0
       ],
-      "timing": "balanced",
-      "summary": "The fixture swing is broadly balanced rather than time-critical."
+      "timing": "front_loaded",
+      "summary": "The incoming player has the easier immediate fixture run."
     },
     "hit_timing": {
       "required": false,
@@ -81,322 +81,426 @@
     }
   },
   "forward_plan": {
-    "free_hit_scenario": {
-      "gw": 19,
-      "bank": 1,
-      "now": true
-    },
+    "free_hit_scenario": null,
     "primary_path_first_action": {
-      "gw": 19,
-      "action": "HOLD"
+      "gw": 20,
+      "action": "TRANSFER",
+      "route": "Van den Berg → Van Hecke",
+      "transfer_count": 1,
+      "transfers": [
+        {
+          "route": "Van den Berg → Van Hecke",
+          "out_id": 85,
+          "in_id": 112,
+          "uplift": 3.69,
+          "addresses_short_term_risk": false
+        }
+      ],
+      "hit": 0,
+      "out_id": 85,
+      "in_id": 112
     },
     "adaptive_path_first_action": {
-      "gw": 19,
-      "action": "HOLD"
+      "gw": 20,
+      "action": "TRANSFER",
+      "route": "Van den Berg → Van Hecke",
+      "transfer_count": 1,
+      "transfers": [
+        {
+          "route": "Van den Berg → Van Hecke",
+          "out_id": 85,
+          "in_id": 112,
+          "uplift": 3.69,
+          "addresses_short_term_risk": false
+        }
+      ],
+      "hit": 0,
+      "out_id": 85,
+      "in_id": 112
     },
     "note": "Forward paths are planning evidence, not instructions to pre-commit future transfers. Re-optimise after each deadline and new information."
   },
   "transfer_options": [
     {
       "key": "roll",
-      "label": "Permanent route paused for Free Hit review",
-      "available": false,
+      "label": "Roll to build the bank",
+      "available": true,
       "recommended_path": false,
       "adaptive_support": false,
       "first_action": {
-        "gw": 19,
+        "gw": 20,
         "action": "ROLL"
       },
-      "later_action": null,
+      "later_action": {
+        "gw": 21,
+        "action": "TRANSFER",
+        "route": "Gabriel → Silva + Reed → Manzambi",
+        "transfer_count": 2,
+        "transfers": [
+          {
+            "route": "Gabriel → Silva",
+            "out_id": 4,
+            "in_id": 566,
+            "uplift": 2.56,
+            "addresses_short_term_risk": false
+          },
+          {
+            "route": "Reed → Manzambi",
+            "out_id": 270,
+            "in_id": 53,
+            "uplift": 3.68,
+            "addresses_short_term_risk": false
+          }
+        ],
+        "hit": 0,
+        "out_id": 4,
+        "in_id": 566
+      },
       "transfer_count_now": 0,
       "free_transfers_before": 1,
       "free_transfers_after_deadline": 2,
       "hit_cost": 0,
-      "expected_points": 273.74,
-      "next_gw_expected_points": 67.6,
-      "next_two_gw_expected_points": 133.41,
-      "p10_points": 233.94,
-      "p90_points": 316.69,
+      "expected_points": 266.92,
+      "next_gw_expected_points": 63.33,
+      "next_two_gw_expected_points": 132.0,
+      "p10_points": 227.35,
+      "p90_points": 308.53,
       "edge_vs_roll": 0.0,
-      "ending_bank": 0.7,
-      "ending_free_transfers": 2,
+      "ending_bank": 0.3,
+      "ending_free_transfers": 1,
       "actions": [
         {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
           "gw": 20,
-          "action": "TRANSFER",
-          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Hill → Van Hecke",
-              "out_id": 60,
-              "in_id": 112,
-              "uplift": 2.02,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Calvert-Lewin → João Pedro",
-              "out_id": 346,
-              "in_id": 165,
-              "uplift": 3.13,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 60,
-          "in_id": 112
+          "action": "ROLL"
         },
         {
           "gw": 21,
           "action": "TRANSFER",
-          "route": "Verbruggen → Rulli",
-          "transfer_count": 1,
+          "route": "Gabriel → Silva + Reed → Manzambi",
+          "transfer_count": 2,
           "transfers": [
             {
-              "route": "Verbruggen → Rulli",
-              "out_id": 109,
-              "in_id": 587,
-              "uplift": 0.94,
+              "route": "Gabriel → Silva",
+              "out_id": 4,
+              "in_id": 566,
+              "uplift": 2.56,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Reed → Manzambi",
+              "out_id": 270,
+              "in_id": 53,
+              "uplift": 3.68,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 109,
-          "in_id": 587
+          "out_id": 4,
+          "in_id": 566
         },
         {
           "gw": 22,
-          "action": "ROLL"
+          "action": "TRANSFER",
+          "route": "De Cuyper → Van Hecke",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "De Cuyper → Van Hecke",
+              "out_id": 115,
+              "in_id": 112,
+              "uplift": 0.72,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 115,
+          "in_id": 112
+        },
+        {
+          "gw": 23,
+          "action": "TRANSFER",
+          "route": "Walle Egeli → Calvert-Lewin",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Walle Egeli → Calvert-Lewin",
+              "out_id": 321,
+              "in_id": 346,
+              "uplift": 0.49,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 321,
+          "in_id": 346
         }
       ]
     },
     {
       "key": "one_now",
-      "label": "Permanent route paused for Free Hit review",
-      "available": false,
-      "recommended_path": false,
+      "label": "Use one free transfer now",
+      "available": true,
+      "recommended_path": true,
       "adaptive_support": false,
       "first_action": {
-        "gw": 19,
+        "gw": 20,
         "action": "TRANSFER",
-        "route": "Hill → Silva",
+        "route": "Van den Berg → Van Hecke",
         "transfer_count": 1,
         "transfers": [
           {
-            "route": "Hill → Silva",
-            "out_id": 60,
-            "in_id": 566,
-            "uplift": 1.16,
+            "route": "Van den Berg → Van Hecke",
+            "out_id": 85,
+            "in_id": 112,
+            "uplift": 3.69,
             "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
-        "out_id": 60,
-        "in_id": 566
+        "out_id": 85,
+        "in_id": 112
       },
-      "later_action": null,
+      "later_action": {
+        "gw": 21,
+        "action": "TRANSFER",
+        "route": "Wirtz → Manzambi",
+        "transfer_count": 1,
+        "transfers": [
+          {
+            "route": "Wirtz → Manzambi",
+            "out_id": 366,
+            "in_id": 53,
+            "uplift": 2.29,
+            "addresses_short_term_risk": false
+          }
+        ],
+        "hit": 0,
+        "out_id": 366,
+        "in_id": 53
+      },
       "transfer_count_now": 1,
       "free_transfers_before": 1,
       "free_transfers_after_deadline": 1,
       "hit_cost": 0,
-      "expected_points": 273.49,
-      "next_gw_expected_points": 67.68,
-      "next_two_gw_expected_points": 132.89,
-      "p10_points": 234.41,
-      "p90_points": 316.73,
-      "edge_vs_roll": -0.25,
-      "ending_bank": 0.7,
+      "expected_points": 268.14,
+      "next_gw_expected_points": 65.1,
+      "next_two_gw_expected_points": 132.54,
+      "p10_points": 228.65,
+      "p90_points": 309.35,
+      "edge_vs_roll": 1.22,
+      "ending_bank": 3.1,
       "ending_free_transfers": 1,
       "actions": [
         {
-          "gw": 19,
-          "action": "TRANSFER",
-          "route": "Hill → Silva",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Hill → Silva",
-              "out_id": 60,
-              "in_id": 566,
-              "uplift": 1.16,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 60,
-          "in_id": 566
-        },
-        {
           "gw": 20,
           "action": "TRANSFER",
-          "route": "Calvert-Lewin → João Pedro",
+          "route": "Van den Berg → Van Hecke",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Calvert-Lewin → João Pedro",
-              "out_id": 346,
-              "in_id": 165,
-              "uplift": 3.46,
+              "route": "Van den Berg → Van Hecke",
+              "out_id": 85,
+              "in_id": 112,
+              "uplift": 3.69,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 346,
-          "in_id": 165
+          "out_id": 85,
+          "in_id": 112
         },
         {
           "gw": 21,
           "action": "TRANSFER",
-          "route": "Verbruggen → Rulli",
+          "route": "Wirtz → Manzambi",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Verbruggen → Rulli",
-              "out_id": 109,
-              "in_id": 587,
-              "uplift": 0.94,
+              "route": "Wirtz → Manzambi",
+              "out_id": 366,
+              "in_id": 53,
+              "uplift": 2.29,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 109,
-          "in_id": 587
+          "out_id": 366,
+          "in_id": 53
         },
         {
           "gw": 22,
           "action": "TRANSFER",
-          "route": "Silva → Van Hecke",
+          "route": "Walle Egeli → Calvert-Lewin",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Silva → Van Hecke",
-              "out_id": 566,
-              "in_id": 112,
-              "uplift": 0.52,
+              "route": "Walle Egeli → Calvert-Lewin",
+              "out_id": 321,
+              "in_id": 346,
+              "uplift": 2.26,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 566,
-          "in_id": 112
+          "out_id": 321,
+          "in_id": 346
+        },
+        {
+          "gw": 23,
+          "action": "TRANSFER",
+          "route": "Gabriel → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Silva",
+              "out_id": 4,
+              "in_id": 566,
+              "uplift": 0.59,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 566
         }
       ]
     },
     {
       "key": "multiple_now",
-      "label": "Permanent route paused for Free Hit review",
-      "available": false,
-      "recommended_path": false,
-      "adaptive_support": false,
-      "later_action": null
+      "label": "Use multiple free transfers now",
+      "available": false
     },
     {
       "key": "staged",
-      "label": "Permanent route paused for Free Hit review",
-      "available": false,
+      "label": "Wait, then transfer later",
+      "available": true,
       "recommended_path": false,
       "adaptive_support": false,
       "first_action": {
-        "gw": 19,
+        "gw": 20,
         "action": "ROLL"
       },
-      "later_action": null,
+      "later_action": {
+        "gw": 21,
+        "action": "TRANSFER",
+        "route": "Gabriel → Silva + Reed → Manzambi",
+        "transfer_count": 2,
+        "transfers": [
+          {
+            "route": "Gabriel → Silva",
+            "out_id": 4,
+            "in_id": 566,
+            "uplift": 2.56,
+            "addresses_short_term_risk": false
+          },
+          {
+            "route": "Reed → Manzambi",
+            "out_id": 270,
+            "in_id": 53,
+            "uplift": 3.68,
+            "addresses_short_term_risk": false
+          }
+        ],
+        "hit": 0,
+        "out_id": 4,
+        "in_id": 566
+      },
       "transfer_count_now": 0,
       "free_transfers_before": 1,
       "free_transfers_after_deadline": 2,
       "hit_cost": 0,
-      "expected_points": 273.74,
-      "next_gw_expected_points": 67.6,
-      "next_two_gw_expected_points": 133.41,
-      "p10_points": 233.94,
-      "p90_points": 316.69,
+      "expected_points": 266.92,
+      "next_gw_expected_points": 63.33,
+      "next_two_gw_expected_points": 132.0,
+      "p10_points": 227.35,
+      "p90_points": 308.53,
       "edge_vs_roll": 0.0,
-      "ending_bank": 0.7,
-      "ending_free_transfers": 2,
+      "ending_bank": 0.3,
+      "ending_free_transfers": 1,
       "actions": [
         {
-          "gw": 19,
-          "action": "ROLL"
-        },
-        {
           "gw": 20,
-          "action": "TRANSFER",
-          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
-          "transfer_count": 2,
-          "transfers": [
-            {
-              "route": "Hill → Van Hecke",
-              "out_id": 60,
-              "in_id": 112,
-              "uplift": 2.02,
-              "addresses_short_term_risk": false
-            },
-            {
-              "route": "Calvert-Lewin → João Pedro",
-              "out_id": 346,
-              "in_id": 165,
-              "uplift": 3.13,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 60,
-          "in_id": 112
+          "action": "ROLL"
         },
         {
           "gw": 21,
           "action": "TRANSFER",
-          "route": "Verbruggen → Rulli",
-          "transfer_count": 1,
+          "route": "Gabriel → Silva + Reed → Manzambi",
+          "transfer_count": 2,
           "transfers": [
             {
-              "route": "Verbruggen → Rulli",
-              "out_id": 109,
-              "in_id": 587,
-              "uplift": 0.94,
+              "route": "Gabriel → Silva",
+              "out_id": 4,
+              "in_id": 566,
+              "uplift": 2.56,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Reed → Manzambi",
+              "out_id": 270,
+              "in_id": 53,
+              "uplift": 3.68,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 109,
-          "in_id": 587
+          "out_id": 4,
+          "in_id": 566
         },
         {
           "gw": 22,
-          "action": "ROLL"
+          "action": "TRANSFER",
+          "route": "De Cuyper → Van Hecke",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "De Cuyper → Van Hecke",
+              "out_id": 115,
+              "in_id": 112,
+              "uplift": 0.72,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 115,
+          "in_id": 112
+        },
+        {
+          "gw": 23,
+          "action": "TRANSFER",
+          "route": "Walle Egeli → Calvert-Lewin",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Walle Egeli → Calvert-Lewin",
+              "out_id": 321,
+              "in_id": 346,
+              "uplift": 0.49,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 321,
+          "in_id": 346
         }
       ]
     }
   ],
   "team_news_review": {
     "status": "SUCCESS",
-    "generated_at_utc": "2027-01-01T18:21:56.405423+00:00",
-    "next_gw": 19,
-    "risks": [
-      {
-        "player_id": 60,
-        "player": "Hill",
-        "kind": "official_fpl_flag",
-        "summary": "Head injury - 75% chance of playing",
-        "assumption": "Official FPL availability",
-        "availability_by_gw": {},
-        "official_availability": 0.75,
-        "sources": [],
-        "unresolved": true
-      }
+    "generated_at_utc": "2027-01-01T23:55:25.346222+00:00",
+    "next_gw": 20,
+    "risks": [],
+    "expired_reviews": [
+      "João Pedro"
     ],
-    "expired_reviews": [],
     "squad_players_checked": 15,
     "reviewed_players": 0,
     "execution_ready": false,
     "method_note": "Official FPL availability plus dated, sourced analyst minutes scenarios. Caps are assumptions, not injury probabilities. Minimum of official availability and scenario cap avoids double counting. Missing review is not evidence of fitness.",
     "news_feed_healthy": true,
-    "news_checked_at_utc": "2027-01-01T18:21:52.948803+00:00",
-    "news_players_checked": 18,
+    "news_checked_at_utc": "2027-01-01T23:55:22.390395+00:00",
+    "news_players_checked": 19,
     "news_query_failures": 0,
     "first_step_sensitivity": {
       "method": "Deterministic first-transfer comparison; hold each resulting squad for two GWs, no future transfers or Monte Carlo. Both-cleared and both-miss are hypothetical, not forecasts.",
@@ -407,20 +511,20 @@
             {
               "option": "roll",
               "route": "Roll",
-              "next_gw": 67.6,
-              "next_two_gw": 131.07
+              "next_gw": 63.33,
+              "next_two_gw": 129.56
             },
             {
               "option": "one_now",
-              "route": "Hill → Silva",
-              "next_gw": 67.68,
-              "next_two_gw": 131.15
+              "route": "Van den Berg → Van Hecke",
+              "next_gw": 65.1,
+              "next_two_gw": 132.11
             },
             {
               "option": "staged",
               "route": "Roll",
-              "next_gw": 67.6,
-              "next_two_gw": 131.07
+              "next_gw": 63.33,
+              "next_two_gw": 129.56
             }
           ]
         },
@@ -430,20 +534,20 @@
             {
               "option": "roll",
               "route": "Roll",
-              "next_gw": 67.6,
-              "next_two_gw": 131.07
+              "next_gw": 63.33,
+              "next_two_gw": 129.56
             },
             {
               "option": "one_now",
-              "route": "Hill → Silva",
-              "next_gw": 67.68,
-              "next_two_gw": 131.15
+              "route": "Van den Berg → Van Hecke",
+              "next_gw": 65.1,
+              "next_two_gw": 132.11
             },
             {
               "option": "staged",
               "route": "Roll",
-              "next_gw": 67.6,
-              "next_two_gw": 131.07
+              "next_gw": 63.33,
+              "next_two_gw": 129.56
             }
           ]
         },
@@ -453,70 +557,497 @@
             {
               "option": "roll",
               "route": "Roll",
-              "next_gw": 67.6,
-              "next_two_gw": 131.07
+              "next_gw": 63.33,
+              "next_two_gw": 129.56
             },
             {
               "option": "one_now",
-              "route": "Hill → Silva",
-              "next_gw": 67.68,
-              "next_two_gw": 131.15
+              "route": "Van den Berg → Van Hecke",
+              "next_gw": 65.1,
+              "next_two_gw": 132.11
             },
             {
               "option": "staged",
               "route": "Roll",
-              "next_gw": 67.6,
-              "next_two_gw": 131.07
+              "next_gw": 63.33,
+              "next_two_gw": 129.56
             }
           ]
         }
       ]
     },
     "chip_incoming_checked": [
-      "Van den Berg",
-      "De Cuyper",
-      "João Pedro",
-      "Hughes",
-      "Reed",
-      "Palmer",
-      "Walle Egeli",
-      "Wirtz",
-      "Szoboszlai"
+      "Manzambi",
+      "Van Hecke",
+      "Groß",
+      "Caicedo",
+      "Delap",
+      "Barnes",
+      "Silva",
+      "Tzolakis",
+      "Rulli"
     ],
     "excluded_boost_buys": []
   },
   "chips": {
     "action": "CONSIDER",
     "review": {
-      "chip": "Free Hit",
+      "chip": "Wildcard",
       "price_review": null,
-      "boost_alternatives": [],
+      "boost_alternatives": [
+        {
+          "moves": [],
+          "points": 412.35,
+          "spare_tenths": 12,
+          "opening_gain": 0.0,
+          "later_moves": [],
+          "pressure": [],
+          "stressed_tenths": 12,
+          "after": 2,
+          "schedule": [
+            [
+              20,
+              "Bench Boost"
+            ],
+            [
+              21,
+              "Wildcard"
+            ],
+            [
+              22,
+              "Free Hit"
+            ],
+            [
+              24,
+              "Triple Captain"
+            ]
+          ]
+        },
+        {
+          "moves": [
+            "Hughes → Belloumi"
+          ],
+          "points": 415.54,
+          "spare_tenths": 3,
+          "opening_gain": 3.19,
+          "later_moves": [],
+          "pressure": [],
+          "stressed_tenths": 3,
+          "after": 1,
+          "schedule": [
+            [
+              20,
+              "Bench Boost"
+            ],
+            [
+              21,
+              "Wildcard"
+            ],
+            [
+              22,
+              "Free Hit"
+            ],
+            [
+              24,
+              "Triple Captain"
+            ]
+          ]
+        },
+        {
+          "moves": [
+            "Hughes → Caicedo"
+          ],
+          "points": 416.66,
+          "spare_tenths": 0,
+          "opening_gain": 4.31,
+          "later_moves": [],
+          "pressure": [],
+          "stressed_tenths": 0,
+          "after": 1,
+          "schedule": [
+            [
+              20,
+              "Bench Boost"
+            ],
+            [
+              21,
+              "Wildcard"
+            ],
+            [
+              22,
+              "Free Hit"
+            ],
+            [
+              24,
+              "Triple Captain"
+            ]
+          ]
+        },
+        {
+          "moves": [
+            "Hughes → McGinn"
+          ],
+          "points": 415.76,
+          "spare_tenths": 0,
+          "opening_gain": 3.41,
+          "later_moves": [],
+          "pressure": [],
+          "stressed_tenths": 0,
+          "after": 1,
+          "schedule": [
+            [
+              20,
+              "Bench Boost"
+            ],
+            [
+              21,
+              "Wildcard"
+            ],
+            [
+              22,
+              "Free Hit"
+            ],
+            [
+              24,
+              "Triple Captain"
+            ]
+          ]
+        },
+        {
+          "moves": [
+            "Palmer → Kinsky"
+          ],
+          "points": 416.3,
+          "spare_tenths": 5,
+          "opening_gain": 3.95,
+          "later_moves": [],
+          "pressure": [],
+          "stressed_tenths": 5,
+          "after": 1,
+          "schedule": [
+            [
+              20,
+              "Bench Boost"
+            ],
+            [
+              21,
+              "Wildcard"
+            ],
+            [
+              22,
+              "Free Hit"
+            ],
+            [
+              24,
+              "Triple Captain"
+            ]
+          ]
+        },
+        {
+          "moves": [
+            "Palmer → Rulli"
+          ],
+          "points": 416.06,
+          "spare_tenths": 1,
+          "opening_gain": 3.7,
+          "later_moves": [],
+          "pressure": [],
+          "stressed_tenths": 1,
+          "after": 1,
+          "schedule": [
+            [
+              20,
+              "Bench Boost"
+            ],
+            [
+              21,
+              "Wildcard"
+            ],
+            [
+              22,
+              "Free Hit"
+            ],
+            [
+              24,
+              "Triple Captain"
+            ]
+          ]
+        },
+        {
+          "moves": [
+            "Palmer → Tzolakis"
+          ],
+          "points": 416.39,
+          "spare_tenths": 2,
+          "opening_gain": 4.04,
+          "later_moves": [],
+          "pressure": [],
+          "stressed_tenths": 2,
+          "after": 1,
+          "schedule": [
+            [
+              20,
+              "Bench Boost"
+            ],
+            [
+              21,
+              "Wildcard"
+            ],
+            [
+              22,
+              "Free Hit"
+            ],
+            [
+              24,
+              "Triple Captain"
+            ]
+          ]
+        },
+        {
+          "moves": [
+            "Reed → Caicedo"
+          ],
+          "points": 416.72,
+          "spare_tenths": 1,
+          "opening_gain": 4.36,
+          "later_moves": [],
+          "pressure": [],
+          "stressed_tenths": 1,
+          "after": 1,
+          "schedule": [
+            [
+              20,
+              "Bench Boost"
+            ],
+            [
+              21,
+              "Wildcard"
+            ],
+            [
+              22,
+              "Free Hit"
+            ],
+            [
+              24,
+              "Triple Captain"
+            ]
+          ]
+        },
+        {
+          "moves": [
+            "Reed → McGinn"
+          ],
+          "points": 415.82,
+          "spare_tenths": 1,
+          "opening_gain": 3.47,
+          "later_moves": [],
+          "pressure": [],
+          "stressed_tenths": 1,
+          "after": 1,
+          "schedule": [
+            [
+              20,
+              "Bench Boost"
+            ],
+            [
+              21,
+              "Wildcard"
+            ],
+            [
+              22,
+              "Free Hit"
+            ],
+            [
+              24,
+              "Triple Captain"
+            ]
+          ]
+        },
+        {
+          "moves": [
+            "Reed → Osorio"
+          ],
+          "points": 415.68,
+          "spare_tenths": 0,
+          "opening_gain": 3.33,
+          "later_moves": [],
+          "pressure": [],
+          "stressed_tenths": 0,
+          "after": 1,
+          "schedule": [
+            [
+              20,
+              "Bench Boost"
+            ],
+            [
+              21,
+              "Wildcard"
+            ],
+            [
+              22,
+              "Free Hit"
+            ],
+            [
+              24,
+              "Triple Captain"
+            ]
+          ]
+        },
+        {
+          "moves": [
+            "Van den Berg → Van Hecke"
+          ],
+          "points": 414.12,
+          "spare_tenths": 10,
+          "opening_gain": 1.77,
+          "later_moves": [],
+          "pressure": [],
+          "stressed_tenths": 10,
+          "after": 1,
+          "schedule": [
+            [
+              20,
+              "Bench Boost"
+            ],
+            [
+              21,
+              "Wildcard"
+            ],
+            [
+              22,
+              "Free Hit"
+            ],
+            [
+              24,
+              "Triple Captain"
+            ]
+          ]
+        },
+        {
+          "moves": [
+            "Walle Egeli → Delap"
+          ],
+          "points": 415.7,
+          "spare_tenths": 1,
+          "opening_gain": 3.35,
+          "later_moves": [],
+          "pressure": [],
+          "stressed_tenths": 1,
+          "after": 1,
+          "schedule": [
+            [
+              20,
+              "Bench Boost"
+            ],
+            [
+              21,
+              "Wildcard"
+            ],
+            [
+              22,
+              "Free Hit"
+            ],
+            [
+              24,
+              "Triple Captain"
+            ]
+          ]
+        },
+        {
+          "moves": [
+            "Walle Egeli → Muniz"
+          ],
+          "points": 414.95,
+          "spare_tenths": 1,
+          "opening_gain": 2.6,
+          "later_moves": [],
+          "pressure": [],
+          "stressed_tenths": 1,
+          "after": 1,
+          "schedule": [
+            [
+              20,
+              "Bench Boost"
+            ],
+            [
+              21,
+              "Wildcard"
+            ],
+            [
+              22,
+              "Free Hit"
+            ],
+            [
+              24,
+              "Triple Captain"
+            ]
+          ]
+        },
+        {
+          "moves": [
+            "Walle Egeli → Thomas-Asante"
+          ],
+          "points": 414.8,
+          "spare_tenths": 4,
+          "opening_gain": 2.45,
+          "later_moves": [],
+          "pressure": [],
+          "stressed_tenths": 4,
+          "after": 1,
+          "schedule": [
+            [
+              20,
+              "Bench Boost"
+            ],
+            [
+              21,
+              "Wildcard"
+            ],
+            [
+              22,
+              "Free Hit"
+            ],
+            [
+              24,
+              "Triple Captain"
+            ]
+          ]
+        }
+      ],
       "excluded_buys": [],
-      "points": 401.35,
-      "bank": 3.1,
+      "points": 431.85,
+      "bank": 0.1,
       "after": 1,
       "trials": 3000,
-      "through": 24,
-      "expiry": 19,
-      "slack": 0,
+      "through": 25,
+      "expiry": 38,
+      "slack": 2,
       "remaining": [
-        "Free Hit"
+        "Wildcard",
+        "Free Hit",
+        "Triple Captain",
+        "Bench Boost"
       ],
       "schedule": [
         {
-          "gw": 19,
+          "gw": 20,
+          "chip": "Wildcard"
+        },
+        {
+          "gw": 21,
+          "chip": "Triple Captain"
+        },
+        {
+          "gw": 22,
           "chip": "Free Hit"
+        },
+        {
+          "gw": 23,
+          "chip": "Bench Boost"
         }
       ],
       "moves": [],
       "squad": [
-        {
-          "id": 4,
-          "name": "Gabriel",
-          "club": "Arsenal",
-          "new": false,
-          "price": 8.4
-        },
         {
           "id": 40,
           "name": "Rogers",
@@ -525,60 +1056,53 @@
           "price": 8.2
         },
         {
-          "id": 85,
-          "name": "Van den Berg",
-          "club": "Brentford",
+          "id": 53,
+          "name": "Manzambi",
+          "club": "Aston Villa",
           "new": true,
-          "price": 4.9
+          "price": 6.4
         },
         {
-          "id": 109,
-          "name": "Verbruggen",
-          "club": "Brighton",
-          "new": false,
-          "price": 5.0
+          "id": 112,
+          "name": "Van Hecke",
+          "club": "Spurs",
+          "new": true,
+          "price": 5.1
         },
         {
           "id": 115,
           "name": "De Cuyper",
           "club": "Brighton",
-          "new": true,
+          "new": false,
           "price": 5.9
+        },
+        {
+          "id": 124,
+          "name": "Groß",
+          "club": "Brighton",
+          "new": true,
+          "price": 6.4
+        },
+        {
+          "id": 159,
+          "name": "Caicedo",
+          "club": "Chelsea",
+          "new": true,
+          "price": 5.3
         },
         {
           "id": 165,
           "name": "João Pedro",
           "club": "Chelsea",
-          "new": true,
+          "new": false,
           "price": 7.8
         },
         {
-          "id": 212,
-          "name": "Hughes",
-          "club": "Crystal Palace",
+          "id": 167,
+          "name": "Delap",
+          "club": "Nott'm Forest",
           "new": true,
-          "price": 4.1
-        },
-        {
-          "id": 270,
-          "name": "Reed",
-          "club": "Fulham",
-          "new": true,
-          "price": 4.2
-        },
-        {
-          "id": 301,
-          "name": "Palmer",
-          "club": "Ipswich Town",
-          "new": true,
-          "price": 3.8
-        },
-        {
-          "id": 321,
-          "name": "Walle Egeli",
-          "club": "Ipswich Town",
-          "new": true,
-          "price": 4.2
+          "price": 5.3
         },
         {
           "id": 334,
@@ -588,20 +1112,6 @@
           "price": 5.6
         },
         {
-          "id": 366,
-          "name": "Wirtz",
-          "club": "Liverpool",
-          "new": true,
-          "price": 8.1
-        },
-        {
-          "id": 368,
-          "name": "Szoboszlai",
-          "club": "Liverpool",
-          "new": true,
-          "price": 6.9
-        },
-        {
           "id": 411,
           "name": "Haaland",
           "club": "Man City",
@@ -609,24 +1119,292 @@
           "price": 15.9
         },
         {
+          "id": 453,
+          "name": "Barnes",
+          "club": "Newcastle",
+          "new": true,
+          "price": 6.8
+        },
+        {
           "id": 504,
           "name": "Vuskovic",
           "club": "Brighton",
           "new": false,
           "price": 5.7
+        },
+        {
+          "id": 566,
+          "name": "Silva",
+          "club": "Bournemouth",
+          "new": true,
+          "price": 5.3
+        },
+        {
+          "id": 572,
+          "name": "Tzolakis",
+          "club": "Hull City",
+          "new": true,
+          "price": 4.8
+        },
+        {
+          "id": 587,
+          "name": "Rulli",
+          "club": "Man City",
+          "new": true,
+          "price": 4.9
         }
       ],
       "watch": [],
-      "roll": null,
-      "defer": null,
-      "gw": 19,
-      "source_utc": "2027-01-01T18:21:36.457327+00:00"
+      "roll": {
+        "points": 427.94,
+        "edge": 3.91,
+        "better": 1816,
+        "tied": 0,
+        "low": -14.789613905194017,
+        "high": 22.428666015128158,
+        "moves": [],
+        "schedule": [
+          {
+            "gw": 21,
+            "chip": "Wildcard"
+          },
+          {
+            "gw": 22,
+            "chip": "Free Hit"
+          },
+          {
+            "gw": 23,
+            "chip": "Bench Boost"
+          },
+          {
+            "gw": 24,
+            "chip": "Triple Captain"
+          }
+        ]
+      },
+      "defer": {
+        "points": 429.71,
+        "edge": 2.14,
+        "better": 1688,
+        "tied": 0,
+        "low": -15.25879386901886,
+        "high": 19.887205546684754,
+        "moves": [
+          "Van den Berg → Van Hecke"
+        ],
+        "schedule": [
+          {
+            "gw": 21,
+            "chip": "Wildcard"
+          },
+          {
+            "gw": 22,
+            "chip": "Free Hit"
+          },
+          {
+            "gw": 23,
+            "chip": "Bench Boost"
+          },
+          {
+            "gw": 24,
+            "chip": "Triple Captain"
+          }
+        ]
+      },
+      "gw": 20,
+      "source_utc": "2027-01-01T23:55:08.289791+00:00"
     },
-    "reason": "Free Hit scenario GW19: 1/5 transfers carry into GW20. All moves that week are temporary. No extra transfer accrues. Review Free Hit for GW19 before making ordinary transfers. Verify prices, availability and the deadline in FPL before activating.",
-    "best_visible_triple_captain": {},
-    "best_visible_bench_boost": {},
-    "portfolio_pressure": "critical",
-    "latest_safe_start_gw": 19
+    "reason": "Review Wildcard for GW20 before making ordinary transfers. The full sequence projects +3.9 points versus banking through GW25. Verify prices, availability and the deadline in FPL before activating.",
+    "best_visible_triple_captain": {
+      "actions": [
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Van den Berg → Van Hecke",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Van den Berg → Van Hecke",
+              "out_id": 85,
+              "in_id": 112,
+              "uplift": 3.69,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 85,
+          "in_id": 112
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Gabriel → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Silva",
+              "out_id": 4,
+              "in_id": 566,
+              "uplift": 2.56,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 566
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Walle Egeli → N.Jackson",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Walle Egeli → N.Jackson",
+              "out_id": 321,
+              "in_id": 166,
+              "uplift": 1.75,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 321,
+          "in_id": 166
+        },
+        {
+          "gw": 23,
+          "action": "TRANSFER",
+          "route": "Szoboszlai → Manzambi",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Szoboszlai → Manzambi",
+              "out_id": 368,
+              "in_id": 53,
+              "uplift": 0.93,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 368,
+          "in_id": 53
+        }
+      ],
+      "chip": "Triple Captain",
+      "chip_gw": 21,
+      "expected_points": 271.59,
+      "chip_incremental_expected_points": 7.47,
+      "p10_points": 230.94,
+      "p90_points": 315.56,
+      "expected_rank_after_path": 1.58,
+      "prob_finish_ahead_each_rival": [
+        0.696,
+        0.722,
+        0.998,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "utility_score": 268.788
+    },
+    "best_visible_bench_boost": {
+      "actions": [
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Van den Berg → Van Hecke",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Van den Berg → Van Hecke",
+              "out_id": 85,
+              "in_id": 112,
+              "uplift": 3.69,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 85,
+          "in_id": 112
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Gabriel → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Silva",
+              "out_id": 4,
+              "in_id": 566,
+              "uplift": 2.56,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 566
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Reed → Manzambi",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Reed → Manzambi",
+              "out_id": 270,
+              "in_id": 53,
+              "uplift": 2.04,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 270,
+          "in_id": 53
+        },
+        {
+          "gw": 23,
+          "action": "TRANSFER",
+          "route": "Hughes → Caicedo",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hughes → Caicedo",
+              "out_id": 212,
+              "in_id": 159,
+              "uplift": 0.39,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 212,
+          "in_id": 159
+        }
+      ],
+      "chip": "Bench Boost",
+      "chip_gw": 23,
+      "expected_points": 274.91,
+      "chip_incremental_expected_points": 11.27,
+      "p10_points": 236.55,
+      "p90_points": 315.14,
+      "expected_rank_after_path": 1.49,
+      "prob_finish_ahead_each_rival": [
+        0.747,
+        0.766,
+        0.999,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "utility_score": 272.862
+    },
+    "portfolio_pressure": "comfortable",
+    "latest_safe_start_gw": 35
   },
   "method_note": "Authoritative decision gate. It synthesises single-step Monte Carlo, same-deadline one/two/three-transfer routes, multi-GW staged paths, probabilistic rival response, the five-transfer rollover ceiling, fixture timing, live transfer-hit state, season maturity and chip option value. Multiple transfers are promoted only when they fit inside the live free-transfer bank, beat rolling by the higher multi-transfer hurdle and retain adaptive-rival support. Fixture difficulty is already priced into projected points; timing is used as context and to scale only the small credit for a transfer that would otherwise expire."
 }

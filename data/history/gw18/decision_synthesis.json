@@ -1,0 +1,632 @@
+{
+  "budget_blocked": null,
+  "budget_step": null,
+  "status": "SUCCESS",
+  "generated_at_utc": "2027-01-01T18:23:15.071642+00:00",
+  "version": 4,
+  "current_gw": 18,
+  "next_gw": 19,
+  "current_action": {
+    "action": "HOLD",
+    "headline": "Review Free Hit before transfers",
+    "confidence": 74,
+    "comparison_incomplete": false,
+    "execution_ready": false,
+    "execution_reason": "Free Hit scenario GW19: 1/5 transfers carry into GW20. All moves that week are temporary. No extra transfer accrues. Confirm chip availability before activation.",
+    "reason": "Free Hit scenario GW19: 1/5 transfers carry into GW20. All moves that week are temporary. No extra transfer accrues. Confirm chip availability before activation.",
+    "completed_transfer": null,
+    "free_transfers_remaining": 1,
+    "free_transfer_cap": 5,
+    "free_transfer_would_expire_on_hold": false,
+    "next_transfer_hit_cost": 0,
+    "transfer_count": 0
+  },
+  "robustness": {
+    "season_maturity_weight": 0.75,
+    "single_step_leader": "Vuskovic → De Cuyper",
+    "single_step_edge_over_hold_6gw": 0.88,
+    "multi_gw_first_action": "ROLL",
+    "adaptive_rival_first_action": "ROLL",
+    "exact_route_consensus_models": 2,
+    "measured_leader_support_models": 1,
+    "same_incoming_target_consensus_models": 2,
+    "measured_target_support_models": 1,
+    "base_required_edge": 2.0,
+    "required_edge": 2.0,
+    "required_consensus_models": 2,
+    "transfer_clears_gate": false,
+    "multi_transfer_clears_gate": false,
+    "multi_transfer_route": null,
+    "multi_transfer_count": 0,
+    "multi_transfer_edge_over_roll": 0.0,
+    "multi_transfer_required_edge": 3.5,
+    "active_route": "Review Free Hit before transfers",
+    "active_route_type": "hold",
+    "active_edge_over_hold_6gw": 0.88,
+    "active_required_edge": 2.0,
+    "active_validation_kind": "model_agreement",
+    "active_validation_label": "Model agreement",
+    "active_validation_clear": false,
+    "active_transfer_gate_clear": false,
+    "free_transfers_before_moves": 1,
+    "free_transfers_before_decision": 1,
+    "free_transfer_cap": 5,
+    "free_transfer_headroom": 4,
+    "hold_next_week_free_transfers": 1,
+    "free_transfer_would_expire_on_hold": false,
+    "rollover_pressure": "none",
+    "rollover_edge_credit": 0,
+    "fixture_timing": {
+      "available": true,
+      "route": "Vuskovic → De Cuyper",
+      "next_fixture_swing": 0.0,
+      "weighted_three_fixture_swing": 0.0,
+      "outgoing_difficulties": [
+        2.0,
+        3.0,
+        4.0
+      ],
+      "incoming_difficulties": [
+        2.0,
+        3.0,
+        4.0
+      ],
+      "timing": "balanced",
+      "summary": "The fixture swing is broadly balanced rather than time-critical."
+    },
+    "hit_timing": {
+      "required": false,
+      "clear": true,
+      "edge_vs_wait": null
+    }
+  },
+  "forward_plan": {
+    "free_hit_scenario": {
+      "gw": 19,
+      "bank": 1,
+      "now": true
+    },
+    "primary_path_first_action": {
+      "gw": 19,
+      "action": "HOLD"
+    },
+    "adaptive_path_first_action": {
+      "gw": 19,
+      "action": "HOLD"
+    },
+    "note": "Forward paths are planning evidence, not instructions to pre-commit future transfers. Re-optimise after each deadline and new information."
+  },
+  "transfer_options": [
+    {
+      "key": "roll",
+      "label": "Permanent route paused for Free Hit review",
+      "available": false,
+      "recommended_path": false,
+      "adaptive_support": false,
+      "first_action": {
+        "gw": 19,
+        "action": "ROLL"
+      },
+      "later_action": null,
+      "transfer_count_now": 0,
+      "free_transfers_before": 1,
+      "free_transfers_after_deadline": 2,
+      "hit_cost": 0,
+      "expected_points": 273.74,
+      "next_gw_expected_points": 67.6,
+      "next_two_gw_expected_points": 133.41,
+      "p10_points": 233.94,
+      "p90_points": 316.69,
+      "edge_vs_roll": 0.0,
+      "ending_bank": 0.7,
+      "ending_free_transfers": 2,
+      "actions": [
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Hill → Van Hecke",
+              "out_id": 60,
+              "in_id": 112,
+              "uplift": 2.02,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 3.13,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 112
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Verbruggen → Rulli",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Verbruggen → Rulli",
+              "out_id": 109,
+              "in_id": 587,
+              "uplift": 0.94,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 109,
+          "in_id": 587
+        },
+        {
+          "gw": 22,
+          "action": "ROLL"
+        }
+      ]
+    },
+    {
+      "key": "one_now",
+      "label": "Permanent route paused for Free Hit review",
+      "available": false,
+      "recommended_path": false,
+      "adaptive_support": false,
+      "first_action": {
+        "gw": 19,
+        "action": "TRANSFER",
+        "route": "Hill → Silva",
+        "transfer_count": 1,
+        "transfers": [
+          {
+            "route": "Hill → Silva",
+            "out_id": 60,
+            "in_id": 566,
+            "uplift": 1.16,
+            "addresses_short_term_risk": false
+          }
+        ],
+        "hit": 0,
+        "out_id": 60,
+        "in_id": 566
+      },
+      "later_action": null,
+      "transfer_count_now": 1,
+      "free_transfers_before": 1,
+      "free_transfers_after_deadline": 1,
+      "hit_cost": 0,
+      "expected_points": 273.49,
+      "next_gw_expected_points": 67.68,
+      "next_two_gw_expected_points": 132.89,
+      "p10_points": 234.41,
+      "p90_points": 316.73,
+      "edge_vs_roll": -0.25,
+      "ending_bank": 0.7,
+      "ending_free_transfers": 1,
+      "actions": [
+        {
+          "gw": 19,
+          "action": "TRANSFER",
+          "route": "Hill → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hill → Silva",
+              "out_id": 60,
+              "in_id": 566,
+              "uplift": 1.16,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 566
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Calvert-Lewin → João Pedro",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 3.46,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 346,
+          "in_id": 165
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Verbruggen → Rulli",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Verbruggen → Rulli",
+              "out_id": 109,
+              "in_id": 587,
+              "uplift": 0.94,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 109,
+          "in_id": 587
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Silva → Van Hecke",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Silva → Van Hecke",
+              "out_id": 566,
+              "in_id": 112,
+              "uplift": 0.52,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 566,
+          "in_id": 112
+        }
+      ]
+    },
+    {
+      "key": "multiple_now",
+      "label": "Permanent route paused for Free Hit review",
+      "available": false,
+      "recommended_path": false,
+      "adaptive_support": false,
+      "later_action": null
+    },
+    {
+      "key": "staged",
+      "label": "Permanent route paused for Free Hit review",
+      "available": false,
+      "recommended_path": false,
+      "adaptive_support": false,
+      "first_action": {
+        "gw": 19,
+        "action": "ROLL"
+      },
+      "later_action": null,
+      "transfer_count_now": 0,
+      "free_transfers_before": 1,
+      "free_transfers_after_deadline": 2,
+      "hit_cost": 0,
+      "expected_points": 273.74,
+      "next_gw_expected_points": 67.6,
+      "next_two_gw_expected_points": 133.41,
+      "p10_points": 233.94,
+      "p90_points": 316.69,
+      "edge_vs_roll": 0.0,
+      "ending_bank": 0.7,
+      "ending_free_transfers": 2,
+      "actions": [
+        {
+          "gw": 19,
+          "action": "ROLL"
+        },
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Hill → Van Hecke + Calvert-Lewin → João Pedro",
+          "transfer_count": 2,
+          "transfers": [
+            {
+              "route": "Hill → Van Hecke",
+              "out_id": 60,
+              "in_id": 112,
+              "uplift": 2.02,
+              "addresses_short_term_risk": false
+            },
+            {
+              "route": "Calvert-Lewin → João Pedro",
+              "out_id": 346,
+              "in_id": 165,
+              "uplift": 3.13,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 60,
+          "in_id": 112
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Verbruggen → Rulli",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Verbruggen → Rulli",
+              "out_id": 109,
+              "in_id": 587,
+              "uplift": 0.94,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 109,
+          "in_id": 587
+        },
+        {
+          "gw": 22,
+          "action": "ROLL"
+        }
+      ]
+    }
+  ],
+  "team_news_review": {
+    "status": "SUCCESS",
+    "generated_at_utc": "2027-01-01T18:21:56.405423+00:00",
+    "next_gw": 19,
+    "risks": [
+      {
+        "player_id": 60,
+        "player": "Hill",
+        "kind": "official_fpl_flag",
+        "summary": "Head injury - 75% chance of playing",
+        "assumption": "Official FPL availability",
+        "availability_by_gw": {},
+        "official_availability": 0.75,
+        "sources": [],
+        "unresolved": true
+      }
+    ],
+    "expired_reviews": [],
+    "squad_players_checked": 15,
+    "reviewed_players": 0,
+    "execution_ready": false,
+    "method_note": "Official FPL availability plus dated, sourced analyst minutes scenarios. Caps are assumptions, not injury probabilities. Minimum of official availability and scenario cap avoids double counting. Missing review is not evidence of fitness.",
+    "news_feed_healthy": true,
+    "news_checked_at_utc": "2027-01-01T18:21:52.948803+00:00",
+    "news_players_checked": 18,
+    "news_query_failures": 0,
+    "first_step_sensitivity": {
+      "method": "Deterministic first-transfer comparison; hold each resulting squad for two GWs, no future transfers or Monte Carlo. Both-cleared and both-miss are hypothetical, not forecasts.",
+      "scenarios": [
+        {
+          "scenario": "review_assumptions",
+          "options": [
+            {
+              "option": "roll",
+              "route": "Roll",
+              "next_gw": 67.6,
+              "next_two_gw": 131.07
+            },
+            {
+              "option": "one_now",
+              "route": "Hill → Silva",
+              "next_gw": 67.68,
+              "next_two_gw": 131.15
+            },
+            {
+              "option": "staged",
+              "route": "Roll",
+              "next_gw": 67.6,
+              "next_two_gw": 131.07
+            }
+          ]
+        },
+        {
+          "scenario": "both_cleared",
+          "options": [
+            {
+              "option": "roll",
+              "route": "Roll",
+              "next_gw": 67.6,
+              "next_two_gw": 131.07
+            },
+            {
+              "option": "one_now",
+              "route": "Hill → Silva",
+              "next_gw": 67.68,
+              "next_two_gw": 131.15
+            },
+            {
+              "option": "staged",
+              "route": "Roll",
+              "next_gw": 67.6,
+              "next_two_gw": 131.07
+            }
+          ]
+        },
+        {
+          "scenario": "both_miss_next_gw",
+          "options": [
+            {
+              "option": "roll",
+              "route": "Roll",
+              "next_gw": 67.6,
+              "next_two_gw": 131.07
+            },
+            {
+              "option": "one_now",
+              "route": "Hill → Silva",
+              "next_gw": 67.68,
+              "next_two_gw": 131.15
+            },
+            {
+              "option": "staged",
+              "route": "Roll",
+              "next_gw": 67.6,
+              "next_two_gw": 131.07
+            }
+          ]
+        }
+      ]
+    },
+    "chip_incoming_checked": [
+      "Van den Berg",
+      "De Cuyper",
+      "João Pedro",
+      "Hughes",
+      "Reed",
+      "Palmer",
+      "Walle Egeli",
+      "Wirtz",
+      "Szoboszlai"
+    ],
+    "excluded_boost_buys": []
+  },
+  "chips": {
+    "action": "CONSIDER",
+    "review": {
+      "chip": "Free Hit",
+      "price_review": null,
+      "boost_alternatives": [],
+      "excluded_buys": [],
+      "points": 401.35,
+      "bank": 3.1,
+      "after": 1,
+      "trials": 3000,
+      "through": 24,
+      "expiry": 19,
+      "slack": 0,
+      "remaining": [
+        "Free Hit"
+      ],
+      "schedule": [
+        {
+          "gw": 19,
+          "chip": "Free Hit"
+        }
+      ],
+      "moves": [],
+      "squad": [
+        {
+          "id": 4,
+          "name": "Gabriel",
+          "club": "Arsenal",
+          "new": false,
+          "price": 8.4
+        },
+        {
+          "id": 40,
+          "name": "Rogers",
+          "club": "Chelsea",
+          "new": false,
+          "price": 8.2
+        },
+        {
+          "id": 85,
+          "name": "Van den Berg",
+          "club": "Brentford",
+          "new": true,
+          "price": 4.9
+        },
+        {
+          "id": 109,
+          "name": "Verbruggen",
+          "club": "Brighton",
+          "new": false,
+          "price": 5.0
+        },
+        {
+          "id": 115,
+          "name": "De Cuyper",
+          "club": "Brighton",
+          "new": true,
+          "price": 5.9
+        },
+        {
+          "id": 165,
+          "name": "João Pedro",
+          "club": "Chelsea",
+          "new": true,
+          "price": 7.8
+        },
+        {
+          "id": 212,
+          "name": "Hughes",
+          "club": "Crystal Palace",
+          "new": true,
+          "price": 4.1
+        },
+        {
+          "id": 270,
+          "name": "Reed",
+          "club": "Fulham",
+          "new": true,
+          "price": 4.2
+        },
+        {
+          "id": 301,
+          "name": "Palmer",
+          "club": "Ipswich Town",
+          "new": true,
+          "price": 3.8
+        },
+        {
+          "id": 321,
+          "name": "Walle Egeli",
+          "club": "Ipswich Town",
+          "new": true,
+          "price": 4.2
+        },
+        {
+          "id": 334,
+          "name": "Muharemović",
+          "club": "Leeds",
+          "new": false,
+          "price": 5.6
+        },
+        {
+          "id": 366,
+          "name": "Wirtz",
+          "club": "Liverpool",
+          "new": true,
+          "price": 8.1
+        },
+        {
+          "id": 368,
+          "name": "Szoboszlai",
+          "club": "Liverpool",
+          "new": true,
+          "price": 6.9
+        },
+        {
+          "id": 411,
+          "name": "Haaland",
+          "club": "Man City",
+          "new": false,
+          "price": 15.9
+        },
+        {
+          "id": 504,
+          "name": "Vuskovic",
+          "club": "Brighton",
+          "new": false,
+          "price": 5.7
+        }
+      ],
+      "watch": [],
+      "roll": null,
+      "defer": null,
+      "gw": 19,
+      "source_utc": "2027-01-01T18:21:36.457327+00:00"
+    },
+    "reason": "Free Hit scenario GW19: 1/5 transfers carry into GW20. All moves that week are temporary. No extra transfer accrues. Review Free Hit for GW19 before making ordinary transfers. Verify prices, availability and the deadline in FPL before activating.",
+    "best_visible_triple_captain": {},
+    "best_visible_bench_boost": {},
+    "portfolio_pressure": "critical",
+    "latest_safe_start_gw": 19
+  },
+  "method_note": "Authoritative decision gate. It synthesises single-step Monte Carlo, same-deadline one/two/three-transfer routes, multi-GW staged paths, probabilistic rival response, the five-transfer rollover ceiling, fixture timing, live transfer-hit state, season maturity and chip option value. Multiple transfers are promoted only when they fit inside the live free-transfer bank, beat rolling by the higher multi-transfer hurdle and retain adaptive-rival support. Fixture difficulty is already priced into projected points; timing is used as context and to scale only the small credit for a transfer that would otherwise expire."
+}
