@@ -1,6 +1,6 @@
 {
   "status": "SUCCESS",
-  "generated_at_utc": "2027-01-02T04:34:17.731637+00:00",
+  "generated_at_utc": "2027-01-02T11:45:53.936548+00:00",
   "engine_version": 7,
   "planner": "bounded same-deadline multi-transfer beam search + GW-specific shared-outcome Monte Carlo + live FT state + season calibration + shared captaincy + deadline-aware sampling + enabling-downgrade retention",
   "projection_model": "season-maturity calibrated + shared captaincy model",
@@ -16,7 +16,7 @@
   "iteration_policy": {
     "layer": "path",
     "deadline_phase": "normal",
-    "hours_to_deadline": 85.47,
+    "hours_to_deadline": 78.28,
     "iterations": 1200,
     "policy": "lighter normal-week sampling; higher precision inside 72h/24h/6h of official FPL deadline"
   },
@@ -134,20 +134,20 @@
       {
         "gw": 20,
         "action": "TRANSFER",
-        "route": "Van den Berg → Van Hecke",
+        "route": "Hughes → Caicedo",
         "transfer_count": 1,
         "transfers": [
           {
-            "route": "Van den Berg → Van Hecke",
-            "out_id": 85,
-            "in_id": 112,
-            "uplift": 3.69,
+            "route": "Hughes → Caicedo",
+            "out_id": 212,
+            "in_id": 159,
+            "uplift": 4.26,
             "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
-        "out_id": 85,
-        "in_id": 112,
+        "out_id": 212,
+        "in_id": 159,
         "enabler": false,
         "bank_released": 0.0
       },
@@ -174,68 +174,75 @@
       {
         "gw": 22,
         "action": "TRANSFER",
-        "route": "Walle Egeli → Calvert-Lewin",
+        "route": "Gabriel → Bogle",
         "transfer_count": 1,
         "transfers": [
           {
-            "route": "Walle Egeli → Calvert-Lewin",
-            "out_id": 321,
-            "in_id": 346,
-            "uplift": 2.26,
-            "addresses_short_term_risk": false
-          }
-        ],
-        "hit": 0,
-        "out_id": 321,
-        "in_id": 346,
-        "enabler": false,
-        "bank_released": 0.0
-      },
-      {
-        "gw": 23,
-        "action": "TRANSFER",
-        "route": "Gabriel → Silva",
-        "transfer_count": 1,
-        "transfers": [
-          {
-            "route": "Gabriel → Silva",
+            "route": "Gabriel → Bogle",
             "out_id": 4,
-            "in_id": 566,
-            "uplift": 0.59,
+            "in_id": 330,
+            "uplift": 0.03,
             "addresses_short_term_risk": false
           }
         ],
         "hit": 0,
         "out_id": 4,
-        "in_id": 566,
-        "enabler": false,
-        "bank_released": 2.9
+        "in_id": 330,
+        "enabler": true,
+        "bank_released": 3.2
+      },
+      {
+        "gw": 23,
+        "action": "TRANSFER",
+        "route": "Haaland → Calvert-Lewin",
+        "transfer_count": 1,
+        "transfers": [
+          {
+            "route": "Haaland → Calvert-Lewin",
+            "out_id": 411,
+            "in_id": 346,
+            "uplift": -0.07,
+            "addresses_short_term_risk": false
+          }
+        ],
+        "hit": 0,
+        "out_id": 411,
+        "in_id": 346,
+        "enabler": true,
+        "bank_released": 9.1
       }
     ],
-    "expected_points": 267.42,
-    "p10_points": 229.31,
-    "p90_points": 308.45,
-    "expected_rank_after_path": 1.67,
-    "prob_gain_league_place": 0.538,
+    "expected_points": 263.81,
+    "p10_points": 226.73,
+    "p90_points": 303.57,
+    "expected_rank_after_path": 1.8,
+    "prob_gain_league_place": 0.484,
     "prob_finish_ahead_each_rival": [
-      0.642,
-      0.695,
-      0.997,
-      1.0,
+      0.599,
+      0.615,
+      0.99,
+      0.999,
       1.0,
       1.0,
       1.0,
       1.0
     ],
-    "next_gw_expected_points": 65.1,
-    "next_two_gw_expected_points": 132.54,
-    "ending_bank": 3.2,
+    "next_gw_expected_points": 64.09,
+    "next_two_gw_expected_points": 131.68,
+    "ending_bank": 14.0,
     "ending_free_transfers": 1,
     "first_transfer_incoming_starts": true,
     "first_deadline_transfer_count": 1,
-    "utility_score": 264.86,
-    "contains_enabler": false,
-    "unlock_sequence": null
+    "utility_score": 260.729,
+    "contains_enabler": true,
+    "unlock_sequence": {
+      "enabler_gw": 22,
+      "enabler_route": "Gabriel → Bogle",
+      "bank_released": 3.2,
+      "follow_up_gw": 23,
+      "follow_up_route": "Haaland → Calvert-Lewin",
+      "completed_unlock": true
+    }
   },
   "paths": [
     {
@@ -243,20 +250,20 @@
         {
           "gw": 20,
           "action": "TRANSFER",
-          "route": "Van den Berg → Van Hecke",
+          "route": "Hughes → Caicedo",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Van den Berg → Van Hecke",
-              "out_id": 85,
-              "in_id": 112,
-              "uplift": 3.69,
+              "route": "Hughes → Caicedo",
+              "out_id": 212,
+              "in_id": 159,
+              "uplift": 4.26,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
-          "out_id": 85,
-          "in_id": 112,
+          "out_id": 212,
+          "in_id": 159,
           "enabler": false,
           "bank_released": 0.0
         },
@@ -282,133 +289,6 @@
         },
         {
           "gw": 22,
-          "action": "TRANSFER",
-          "route": "Walle Egeli → Calvert-Lewin",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Walle Egeli → Calvert-Lewin",
-              "out_id": 321,
-              "in_id": 346,
-              "uplift": 2.26,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 321,
-          "in_id": 346,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 23,
-          "action": "TRANSFER",
-          "route": "Gabriel → Silva",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Silva",
-              "out_id": 4,
-              "in_id": 566,
-              "uplift": 0.59,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 566,
-          "enabler": false,
-          "bank_released": 2.9
-        }
-      ],
-      "expected_points": 267.42,
-      "p10_points": 229.31,
-      "p90_points": 308.45,
-      "expected_rank_after_path": 1.67,
-      "prob_gain_league_place": 0.538,
-      "prob_finish_ahead_each_rival": [
-        0.642,
-        0.695,
-        0.997,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 65.1,
-      "next_two_gw_expected_points": 132.54,
-      "ending_bank": 3.2,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 264.86,
-      "contains_enabler": false
-    },
-    {
-      "actions": [
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Van den Berg → Van Hecke",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Van den Berg → Van Hecke",
-              "out_id": 85,
-              "in_id": 112,
-              "uplift": 3.69,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 85,
-          "in_id": 112,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Wirtz → Manzambi",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Wirtz → Manzambi",
-              "out_id": 366,
-              "in_id": 53,
-              "uplift": 2.29,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 366,
-          "in_id": 53,
-          "enabler": false,
-          "bank_released": 1.7
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "Walle Egeli → Calvert-Lewin",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Walle Egeli → Calvert-Lewin",
-              "out_id": 321,
-              "in_id": 346,
-              "uplift": 2.26,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 321,
-          "in_id": 346,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 23,
           "action": "TRANSFER",
           "route": "Gabriel → Bogle",
           "transfer_count": 1,
@@ -417,7 +297,7 @@
               "route": "Gabriel → Bogle",
               "out_id": 4,
               "in_id": 330,
-              "uplift": 0.14,
+              "uplift": 0.03,
               "addresses_short_term_risk": false
             }
           ],
@@ -426,268 +306,58 @@
           "in_id": 330,
           "enabler": true,
           "bank_released": 3.2
+        },
+        {
+          "gw": 23,
+          "action": "TRANSFER",
+          "route": "Haaland → Calvert-Lewin",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Haaland → Calvert-Lewin",
+              "out_id": 411,
+              "in_id": 346,
+              "uplift": -0.07,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 411,
+          "in_id": 346,
+          "enabler": true,
+          "bank_released": 9.1
         }
       ],
-      "expected_points": 266.88,
-      "p10_points": 228.29,
-      "p90_points": 307.29,
-      "expected_rank_after_path": 1.67,
-      "prob_gain_league_place": 0.533,
+      "expected_points": 263.81,
+      "p10_points": 226.73,
+      "p90_points": 303.57,
+      "expected_rank_after_path": 1.8,
+      "prob_gain_league_place": 0.484,
       "prob_finish_ahead_each_rival": [
-        0.636,
-        0.697,
-        0.994,
-        1.0,
+        0.599,
+        0.615,
+        0.99,
+        0.999,
         1.0,
         1.0,
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 65.1,
-      "next_two_gw_expected_points": 132.54,
-      "ending_bank": 3.5,
+      "next_gw_expected_points": 64.09,
+      "next_two_gw_expected_points": 131.68,
+      "ending_bank": 14.0,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": true,
       "first_deadline_transfer_count": 1,
-      "utility_score": 264.236,
+      "utility_score": 260.729,
       "contains_enabler": true,
       "unlock_sequence": {
-        "enabler_gw": 23,
+        "enabler_gw": 22,
         "enabler_route": "Gabriel → Bogle",
         "bank_released": 3.2,
-        "follow_up_gw": null,
-        "follow_up_route": null,
-        "completed_unlock": false
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Van den Berg → Van Hecke",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Van den Berg → Van Hecke",
-              "out_id": 85,
-              "in_id": 112,
-              "uplift": 3.69,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 85,
-          "in_id": 112,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Gabriel → Silva",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Silva",
-              "out_id": 4,
-              "in_id": 566,
-              "uplift": 2.56,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 566,
-          "enabler": false,
-          "bank_released": 2.9
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "Hughes → Manzambi",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Hughes → Manzambi",
-              "out_id": 212,
-              "in_id": 53,
-              "uplift": 2.04,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 212,
-          "in_id": 53,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 23,
-          "action": "TRANSFER",
-          "route": "Wirtz → Hughes",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Wirtz → Hughes",
-              "out_id": 366,
-              "in_id": 212,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 366,
-          "in_id": 212,
-          "enabler": true,
-          "bank_released": 4.0
-        }
-      ],
-      "expected_points": 265.92,
-      "p10_points": 228.62,
-      "p90_points": 304.19,
-      "expected_rank_after_path": 1.7,
-      "prob_gain_league_place": 0.515,
-      "prob_finish_ahead_each_rival": [
-        0.63,
-        0.671,
-        0.996,
-        0.999,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 65.1,
-      "next_two_gw_expected_points": 132.93,
-      "ending_bank": 5.6,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 263.269,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 23,
-        "enabler_route": "Wirtz → Hughes",
-        "bank_released": 4.0,
-        "follow_up_gw": null,
-        "follow_up_route": null,
-        "completed_unlock": false
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Van den Berg → Van Hecke",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Van den Berg → Van Hecke",
-              "out_id": 85,
-              "in_id": 112,
-              "uplift": 3.69,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 85,
-          "in_id": 112,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Gabriel → Silva",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Silva",
-              "out_id": 4,
-              "in_id": 566,
-              "uplift": 2.56,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 566,
-          "enabler": false,
-          "bank_released": 2.9
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "Reed → Manzambi",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Reed → Manzambi",
-              "out_id": 270,
-              "in_id": 53,
-              "uplift": 2.04,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 270,
-          "in_id": 53,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 23,
-          "action": "TRANSFER",
-          "route": "Wirtz → George Hemmings",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Wirtz → George Hemmings",
-              "out_id": 366,
-              "in_id": 51,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 366,
-          "in_id": 51,
-          "enabler": true,
-          "bank_released": 3.9
-        }
-      ],
-      "expected_points": 265.9,
-      "p10_points": 228.5,
-      "p90_points": 304.19,
-      "expected_rank_after_path": 1.7,
-      "prob_gain_league_place": 0.515,
-      "prob_finish_ahead_each_rival": [
-        0.63,
-        0.671,
-        0.996,
-        0.999,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 65.1,
-      "next_two_gw_expected_points": 132.93,
-      "ending_bank": 5.6,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 263.239,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 23,
-        "enabler_route": "Wirtz → George Hemmings",
-        "bank_released": 3.9,
-        "follow_up_gw": null,
-        "follow_up_route": null,
-        "completed_unlock": false
+        "follow_up_gw": 23,
+        "follow_up_route": "Haaland → Calvert-Lewin",
+        "completed_unlock": true
       }
     },
     {
@@ -755,283 +425,53 @@
         {
           "gw": 23,
           "action": "TRANSFER",
-          "route": "Haaland → N.Jackson",
+          "route": "Haaland → Calvert-Lewin",
           "transfer_count": 1,
           "transfers": [
             {
-              "route": "Haaland → N.Jackson",
+              "route": "Haaland → Calvert-Lewin",
               "out_id": 411,
-              "in_id": 166,
-              "uplift": -0.23,
+              "in_id": 346,
+              "uplift": -0.07,
               "addresses_short_term_risk": false
             }
           ],
           "hit": 0,
           "out_id": 411,
-          "in_id": 166,
+          "in_id": 346,
           "enabler": true,
-          "bank_released": 8.7
+          "bank_released": 9.1
         }
       ],
-      "expected_points": 265.86,
-      "p10_points": 227.14,
-      "p90_points": 305.67,
-      "expected_rank_after_path": 1.71,
-      "prob_gain_league_place": 0.537,
+      "expected_points": 263.81,
+      "p10_points": 226.73,
+      "p90_points": 303.36,
+      "expected_rank_after_path": 1.8,
+      "prob_gain_league_place": 0.483,
       "prob_finish_ahead_each_rival": [
-        0.635,
-        0.663,
-        0.988,
+        0.598,
+        0.615,
+        0.99,
         0.999,
         1.0,
         1.0,
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 64.89,
-      "next_two_gw_expected_points": 132.64,
-      "ending_bank": 13.7,
+      "next_gw_expected_points": 64.09,
+      "next_two_gw_expected_points": 131.68,
+      "ending_bank": 14.1,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": true,
       "first_deadline_transfer_count": 1,
-      "utility_score": 262.989,
+      "utility_score": 260.725,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 22,
         "enabler_route": "Gabriel → Bogle",
         "bank_released": 3.2,
         "follow_up_gw": 23,
-        "follow_up_route": "Haaland → N.Jackson",
-        "completed_unlock": true
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Hughes → Caicedo",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Hughes → Caicedo",
-              "out_id": 212,
-              "in_id": 159,
-              "uplift": 4.26,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 212,
-          "in_id": 159,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Wirtz → Manzambi",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Wirtz → Manzambi",
-              "out_id": 366,
-              "in_id": 53,
-              "uplift": 2.29,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 366,
-          "in_id": 53,
-          "enabler": false,
-          "bank_released": 1.7
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "Gabriel → Bogle",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Bogle",
-              "out_id": 4,
-              "in_id": 330,
-              "uplift": 0.03,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 330,
-          "enabler": true,
-          "bank_released": 3.2
-        },
-        {
-          "gw": 23,
-          "action": "TRANSFER",
-          "route": "Haaland → N.Jackson",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Haaland → N.Jackson",
-              "out_id": 411,
-              "in_id": 166,
-              "uplift": -0.23,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 411,
-          "in_id": 166,
-          "enabler": true,
-          "bank_released": 8.7
-        }
-      ],
-      "expected_points": 265.86,
-      "p10_points": 227.14,
-      "p90_points": 305.67,
-      "expected_rank_after_path": 1.72,
-      "prob_gain_league_place": 0.536,
-      "prob_finish_ahead_each_rival": [
-        0.634,
-        0.663,
-        0.988,
-        0.999,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 64.89,
-      "next_two_gw_expected_points": 132.64,
-      "ending_bank": 13.6,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 262.989,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 22,
-        "enabler_route": "Gabriel → Bogle",
-        "bank_released": 3.2,
-        "follow_up_gw": 23,
-        "follow_up_route": "Haaland → N.Jackson",
-        "completed_unlock": true
-      }
-    },
-    {
-      "actions": [
-        {
-          "gw": 20,
-          "action": "TRANSFER",
-          "route": "Wirtz → Manzambi",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Wirtz → Manzambi",
-              "out_id": 366,
-              "in_id": 53,
-              "uplift": 2.67,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 366,
-          "in_id": 53,
-          "enabler": false,
-          "bank_released": 1.7
-        },
-        {
-          "gw": 21,
-          "action": "TRANSFER",
-          "route": "Walle Egeli → N.Jackson",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Walle Egeli → N.Jackson",
-              "out_id": 321,
-              "in_id": 166,
-              "uplift": 4.46,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 321,
-          "in_id": 166,
-          "enabler": false,
-          "bank_released": 0.0
-        },
-        {
-          "gw": 22,
-          "action": "TRANSFER",
-          "route": "Gabriel → Bogle",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Gabriel → Bogle",
-              "out_id": 4,
-              "in_id": 330,
-              "uplift": 0.03,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 4,
-          "in_id": 330,
-          "enabler": true,
-          "bank_released": 3.2
-        },
-        {
-          "gw": 23,
-          "action": "TRANSFER",
-          "route": "Szoboszlai → George Hemmings",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Szoboszlai → George Hemmings",
-              "out_id": 368,
-              "in_id": 51,
-              "uplift": 0.0,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 368,
-          "in_id": 51,
-          "enabler": true,
-          "bank_released": 2.7
-        }
-      ],
-      "expected_points": 265.84,
-      "p10_points": 226.56,
-      "p90_points": 305.48,
-      "expected_rank_after_path": 1.71,
-      "prob_gain_league_place": 0.535,
-      "prob_finish_ahead_each_rival": [
-        0.635,
-        0.666,
-        0.993,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "next_gw_expected_points": 63.71,
-      "next_two_gw_expected_points": 131.85,
-      "ending_bank": 6.0,
-      "ending_free_transfers": 1,
-      "first_transfer_incoming_starts": true,
-      "first_deadline_transfer_count": 1,
-      "utility_score": 262.945,
-      "contains_enabler": true,
-      "unlock_sequence": {
-        "enabler_gw": 22,
-        "enabler_route": "Gabriel → Bogle",
-        "bank_released": 3.2,
-        "follow_up_gw": 23,
-        "follow_up_route": "Szoboszlai → George Hemmings",
+        "follow_up_route": "Haaland → Calvert-Lewin",
         "completed_unlock": true
       }
     },
@@ -1118,28 +558,28 @@
           "bank_released": 4.0
         }
       ],
-      "expected_points": 265.72,
-      "p10_points": 226.17,
-      "p90_points": 304.6,
-      "expected_rank_after_path": 1.74,
-      "prob_gain_league_place": 0.509,
+      "expected_points": 263.62,
+      "p10_points": 224.45,
+      "p90_points": 304.41,
+      "expected_rank_after_path": 1.75,
+      "prob_gain_league_place": 0.491,
       "prob_finish_ahead_each_rival": [
-        0.618,
-        0.652,
-        0.988,
-        1.0,
+        0.611,
+        0.639,
+        0.997,
+        0.999,
         1.0,
         1.0,
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 64.89,
-      "next_two_gw_expected_points": 132.63,
+      "next_gw_expected_points": 64.09,
+      "next_two_gw_expected_points": 131.67,
       "ending_bank": 7.7,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": true,
       "first_deadline_transfer_count": 1,
-      "utility_score": 262.623,
+      "utility_score": 260.502,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 22,
@@ -1233,28 +673,28 @@
           "bank_released": 3.9
         }
       ],
-      "expected_points": 265.7,
-      "p10_points": 225.76,
-      "p90_points": 304.77,
-      "expected_rank_after_path": 1.74,
-      "prob_gain_league_place": 0.509,
+      "expected_points": 263.62,
+      "p10_points": 224.39,
+      "p90_points": 304.42,
+      "expected_rank_after_path": 1.75,
+      "prob_gain_league_place": 0.491,
       "prob_finish_ahead_each_rival": [
-        0.619,
-        0.652,
-        0.988,
-        1.0,
+        0.611,
+        0.638,
+        0.997,
+        0.999,
         1.0,
         1.0,
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 64.89,
-      "next_two_gw_expected_points": 132.63,
+      "next_gw_expected_points": 64.09,
+      "next_two_gw_expected_points": 131.67,
       "ending_bank": 7.7,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": true,
       "first_deadline_transfer_count": 1,
-      "utility_score": 262.556,
+      "utility_score": 260.487,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 22,
@@ -1262,6 +702,581 @@
         "bank_released": 3.2,
         "follow_up_gw": 23,
         "follow_up_route": "Wirtz → George Hemmings",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Wirtz → Manzambi",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Wirtz → Manzambi",
+              "out_id": 366,
+              "in_id": 53,
+              "uplift": 2.67,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 366,
+          "in_id": 53,
+          "enabler": false,
+          "bank_released": 1.7
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Walle Egeli → N.Jackson",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Walle Egeli → N.Jackson",
+              "out_id": 321,
+              "in_id": 166,
+              "uplift": 4.46,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 321,
+          "in_id": 166,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Gabriel → Bogle",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Bogle",
+              "out_id": 4,
+              "in_id": 330,
+              "uplift": 0.03,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 330,
+          "enabler": true,
+          "bank_released": 3.2
+        },
+        {
+          "gw": 23,
+          "action": "TRANSFER",
+          "route": "Haaland → Calvert-Lewin",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Haaland → Calvert-Lewin",
+              "out_id": 411,
+              "in_id": 346,
+              "uplift": -0.07,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 411,
+          "in_id": 346,
+          "enabler": true,
+          "bank_released": 9.1
+        }
+      ],
+      "expected_points": 263.43,
+      "p10_points": 226.46,
+      "p90_points": 302.53,
+      "expected_rank_after_path": 1.78,
+      "prob_gain_league_place": 0.49,
+      "prob_finish_ahead_each_rival": [
+        0.6,
+        0.624,
+        0.993,
+        0.999,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 62.91,
+      "next_two_gw_expected_points": 130.89,
+      "ending_bank": 12.4,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 260.424,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 22,
+        "enabler_route": "Gabriel → Bogle",
+        "bank_released": 3.2,
+        "follow_up_gw": 23,
+        "follow_up_route": "Haaland → Calvert-Lewin",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Van den Berg → Van Hecke",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Van den Berg → Van Hecke",
+              "out_id": 85,
+              "in_id": 112,
+              "uplift": 3.69,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 85,
+          "in_id": 112,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Gabriel → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Silva",
+              "out_id": 4,
+              "in_id": 566,
+              "uplift": 2.56,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 566,
+          "enabler": false,
+          "bank_released": 2.9
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Hughes → Manzambi",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hughes → Manzambi",
+              "out_id": 212,
+              "in_id": 53,
+              "uplift": 2.04,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 212,
+          "in_id": 53,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 23,
+          "action": "TRANSFER",
+          "route": "Wirtz → Hughes",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Wirtz → Hughes",
+              "out_id": 366,
+              "in_id": 212,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 366,
+          "in_id": 212,
+          "enabler": true,
+          "bank_released": 4.0
+        }
+      ],
+      "expected_points": 263.53,
+      "p10_points": 223.88,
+      "p90_points": 303.86,
+      "expected_rank_after_path": 1.76,
+      "prob_gain_league_place": 0.477,
+      "prob_finish_ahead_each_rival": [
+        0.601,
+        0.646,
+        0.998,
+        0.999,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 64.3,
+      "next_two_gw_expected_points": 131.97,
+      "ending_bank": 5.6,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 260.339,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 23,
+        "enabler_route": "Wirtz → Hughes",
+        "bank_released": 4.0,
+        "follow_up_gw": null,
+        "follow_up_route": null,
+        "completed_unlock": false
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Van den Berg → Van Hecke",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Van den Berg → Van Hecke",
+              "out_id": 85,
+              "in_id": 112,
+              "uplift": 3.69,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 85,
+          "in_id": 112,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Gabriel → Silva",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Silva",
+              "out_id": 4,
+              "in_id": 566,
+              "uplift": 2.56,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 566,
+          "enabler": false,
+          "bank_released": 2.9
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Reed → Manzambi",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Reed → Manzambi",
+              "out_id": 270,
+              "in_id": 53,
+              "uplift": 2.04,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 270,
+          "in_id": 53,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 23,
+          "action": "TRANSFER",
+          "route": "Wirtz → George Hemmings",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Wirtz → George Hemmings",
+              "out_id": 366,
+              "in_id": 51,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 366,
+          "in_id": 51,
+          "enabler": true,
+          "bank_released": 3.9
+        }
+      ],
+      "expected_points": 263.52,
+      "p10_points": 223.89,
+      "p90_points": 303.86,
+      "expected_rank_after_path": 1.75,
+      "prob_gain_league_place": 0.477,
+      "prob_finish_ahead_each_rival": [
+        0.603,
+        0.645,
+        0.998,
+        0.999,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 64.3,
+      "next_two_gw_expected_points": 131.97,
+      "ending_bank": 5.6,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 260.336,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 23,
+        "enabler_route": "Wirtz → George Hemmings",
+        "bank_released": 3.9,
+        "follow_up_gw": null,
+        "follow_up_route": null,
+        "completed_unlock": false
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Gabriel → Van Hecke",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Van Hecke",
+              "out_id": 4,
+              "in_id": 112,
+              "uplift": 3.03,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 112,
+          "enabler": false,
+          "bank_released": 3.1
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Reed → Manzambi",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Reed → Manzambi",
+              "out_id": 270,
+              "in_id": 53,
+              "uplift": 3.68,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 270,
+          "in_id": 53,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Haaland → N.Jackson",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Haaland → N.Jackson",
+              "out_id": 411,
+              "in_id": 166,
+              "uplift": -0.13,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 411,
+          "in_id": 166,
+          "enabler": true,
+          "bank_released": 8.7
+        },
+        {
+          "gw": 23,
+          "action": "TRANSFER",
+          "route": "Wirtz → George Hemmings",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Wirtz → George Hemmings",
+              "out_id": 366,
+              "in_id": 51,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 366,
+          "in_id": 51,
+          "enabler": true,
+          "bank_released": 3.9
+        }
+      ],
+      "expected_points": 262.44,
+      "p10_points": 222.8,
+      "p90_points": 300.61,
+      "expected_rank_after_path": 1.79,
+      "prob_gain_league_place": 0.489,
+      "prob_finish_ahead_each_rival": [
+        0.604,
+        0.617,
+        0.986,
+        0.999,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 62.98,
+      "next_two_gw_expected_points": 130.99,
+      "ending_bank": 14.7,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 259.065,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 22,
+        "enabler_route": "Haaland → N.Jackson",
+        "bank_released": 8.7,
+        "follow_up_gw": 23,
+        "follow_up_route": "Wirtz → George Hemmings",
+        "completed_unlock": true
+      }
+    },
+    {
+      "actions": [
+        {
+          "gw": 20,
+          "action": "TRANSFER",
+          "route": "Gabriel → Van Hecke",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Gabriel → Van Hecke",
+              "out_id": 4,
+              "in_id": 112,
+              "uplift": 3.03,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 4,
+          "in_id": 112,
+          "enabler": false,
+          "bank_released": 3.1
+        },
+        {
+          "gw": 21,
+          "action": "TRANSFER",
+          "route": "Hughes → Manzambi",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Hughes → Manzambi",
+              "out_id": 212,
+              "in_id": 53,
+              "uplift": 3.68,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 212,
+          "in_id": 53,
+          "enabler": false,
+          "bank_released": 0.0
+        },
+        {
+          "gw": 22,
+          "action": "TRANSFER",
+          "route": "Haaland → N.Jackson",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Haaland → N.Jackson",
+              "out_id": 411,
+              "in_id": 166,
+              "uplift": -0.13,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 411,
+          "in_id": 166,
+          "enabler": true,
+          "bank_released": 8.7
+        },
+        {
+          "gw": 23,
+          "action": "TRANSFER",
+          "route": "Wirtz → Hughes",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Wirtz → Hughes",
+              "out_id": 366,
+              "in_id": 212,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 366,
+          "in_id": 212,
+          "enabler": true,
+          "bank_released": 4.0
+        }
+      ],
+      "expected_points": 262.45,
+      "p10_points": 222.8,
+      "p90_points": 300.61,
+      "expected_rank_after_path": 1.8,
+      "prob_gain_league_place": 0.489,
+      "prob_finish_ahead_each_rival": [
+        0.603,
+        0.617,
+        0.986,
+        0.999,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "next_gw_expected_points": 62.98,
+      "next_two_gw_expected_points": 130.99,
+      "ending_bank": 14.7,
+      "ending_free_transfers": 1,
+      "first_transfer_incoming_starts": true,
+      "first_deadline_transfer_count": 1,
+      "utility_score": 259.06,
+      "contains_enabler": true,
+      "unlock_sequence": {
+        "enabler_gw": 22,
+        "enabler_route": "Haaland → N.Jackson",
+        "bank_released": 8.7,
+        "follow_up_gw": 23,
+        "follow_up_route": "Wirtz → Hughes",
         "completed_unlock": true
       }
     },
@@ -1339,28 +1354,28 @@
           "bank_released": 4.0
         }
       ],
-      "expected_points": 265.32,
-      "p10_points": 227.44,
-      "p90_points": 303.41,
-      "expected_rank_after_path": 1.75,
-      "prob_gain_league_place": 0.497,
+      "expected_points": 262.16,
+      "p10_points": 225.04,
+      "p90_points": 303.15,
+      "expected_rank_after_path": 1.81,
+      "prob_gain_league_place": 0.454,
       "prob_finish_ahead_each_rival": [
-        0.611,
-        0.646,
-        0.991,
+        0.576,
+        0.615,
+        0.998,
         0.999,
         1.0,
         1.0,
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 63.33,
-      "next_two_gw_expected_points": 132.0,
+      "next_gw_expected_points": 62.53,
+      "next_two_gw_expected_points": 131.04,
       "ending_bank": 6.6,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 262.36,
+      "utility_score": 258.991,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 23,
@@ -1445,28 +1460,28 @@
           "bank_released": 3.9
         }
       ],
-      "expected_points": 265.3,
-      "p10_points": 227.44,
-      "p90_points": 303.41,
-      "expected_rank_after_path": 1.75,
-      "prob_gain_league_place": 0.497,
+      "expected_points": 262.15,
+      "p10_points": 225.17,
+      "p90_points": 303.15,
+      "expected_rank_after_path": 1.82,
+      "prob_gain_league_place": 0.452,
       "prob_finish_ahead_each_rival": [
-        0.611,
-        0.647,
-        0.991,
+        0.574,
+        0.614,
+        0.997,
         0.999,
         1.0,
         1.0,
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 63.33,
-      "next_two_gw_expected_points": 132.0,
+      "next_gw_expected_points": 62.53,
+      "next_two_gw_expected_points": 131.04,
       "ending_bank": 6.6,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 262.346,
+      "utility_score": 258.982,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 23,
@@ -1513,26 +1528,6 @@
         {
           "gw": 22,
           "action": "TRANSFER",
-          "route": "Wirtz → George Hemmings",
-          "transfer_count": 1,
-          "transfers": [
-            {
-              "route": "Wirtz → George Hemmings",
-              "out_id": 366,
-              "in_id": 51,
-              "uplift": -0.2,
-              "addresses_short_term_risk": false
-            }
-          ],
-          "hit": 0,
-          "out_id": 366,
-          "in_id": 51,
-          "enabler": true,
-          "bank_released": 3.9
-        },
-        {
-          "gw": 23,
-          "action": "TRANSFER",
           "route": "Haaland → N.Jackson",
           "transfer_count": 1,
           "transfers": [
@@ -1540,7 +1535,7 @@
               "route": "Haaland → N.Jackson",
               "out_id": 411,
               "in_id": 166,
-              "uplift": -0.23,
+              "uplift": -0.13,
               "addresses_short_term_risk": false
             }
           ],
@@ -1549,37 +1544,57 @@
           "in_id": 166,
           "enabler": true,
           "bank_released": 8.7
+        },
+        {
+          "gw": 23,
+          "action": "TRANSFER",
+          "route": "Wirtz → George Hemmings",
+          "transfer_count": 1,
+          "transfers": [
+            {
+              "route": "Wirtz → George Hemmings",
+              "out_id": 366,
+              "in_id": 51,
+              "uplift": 0.0,
+              "addresses_short_term_risk": false
+            }
+          ],
+          "hit": 0,
+          "out_id": 366,
+          "in_id": 51,
+          "enabler": true,
+          "bank_released": 3.9
         }
       ],
-      "expected_points": 263.84,
-      "p10_points": 226.12,
-      "p90_points": 303.81,
-      "expected_rank_after_path": 1.77,
-      "prob_gain_league_place": 0.504,
+      "expected_points": 260.96,
+      "p10_points": 221.55,
+      "p90_points": 300.47,
+      "expected_rank_after_path": 1.87,
+      "prob_gain_league_place": 0.451,
       "prob_finish_ahead_each_rival": [
-        0.603,
-        0.637,
-        0.993,
-        1.0,
+        0.563,
+        0.583,
+        0.988,
+        0.998,
         1.0,
         1.0,
         1.0,
         1.0
       ],
-      "next_gw_expected_points": 63.33,
-      "next_two_gw_expected_points": 132.0,
+      "next_gw_expected_points": 62.53,
+      "next_two_gw_expected_points": 131.04,
       "ending_bank": 14.5,
       "ending_free_transfers": 1,
       "first_transfer_incoming_starts": null,
       "first_deadline_transfer_count": 0,
-      "utility_score": 260.83,
+      "utility_score": 257.239,
       "contains_enabler": true,
       "unlock_sequence": {
         "enabler_gw": 22,
-        "enabler_route": "Wirtz → George Hemmings",
-        "bank_released": 3.9,
+        "enabler_route": "Haaland → N.Jackson",
+        "bank_released": 8.7,
         "follow_up_gw": 23,
-        "follow_up_route": "Haaland → N.Jackson",
+        "follow_up_route": "Wirtz → George Hemmings",
         "completed_unlock": true
       }
     }
